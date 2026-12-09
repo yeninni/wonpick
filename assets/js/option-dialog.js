@@ -1,4 +1,4 @@
-/* WONCOVERY option sheet: size, player marking, quantity, add to pickup cart. */
+/* WONPICK option sheet: size, player marking, quantity, add to pickup cart. */
 (function () {
   'use strict';
 

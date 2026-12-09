@@ -1,9 +1,9 @@
-/* WONCOVERY shared store data, scenario state, and pickup cart. No build step. */
+/* WONPICK shared store data, scenario state, and pickup cart. No build step. */
 (function () {
   'use strict';
 
-  var SCENARIO_KEY = 'woncovery.scenario';
-  var CART_KEY = 'woncovery.cart';
+  var SCENARIO_KEY = 'wonpick.scenario';
+  var CART_KEY = 'wonpick.cart';
 
   var GAME = {
     date: '2026-12-05',

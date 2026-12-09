@@ -1,4 +1,4 @@
-/* WONCOVERY goods catalog and pickup cart */
+/* WONPICK goods catalog and pickup cart */
 (function () {
   'use strict';
 

@@ -1,6 +1,6 @@
-# WONCOVERY
+# WONPICK
 
-라이브: https://yeninni.github.io/woncovery/
+라이브: https://yeninni.github.io/wonpick/
 
 서울 우리카드 우리WON 배구단의 굿즈 스토어와 장충 픽업 서비스 제안용 웹 프로토타입입니다.
 

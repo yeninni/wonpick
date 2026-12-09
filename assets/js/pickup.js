@@ -1,4 +1,4 @@
-/* WONCOVERY pickup booking flow */
+/* WONPICK pickup booking flow */
 (function () {
   'use strict';
 

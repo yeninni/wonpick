@@ -1,4 +1,4 @@
-/* WONCOVERY virtual goods zone: pixel floor plan, walking guide character, zone panel. */
+/* WONPICK virtual goods zone: pixel floor plan, walking guide character, zone panel. */
 (function () {
   'use strict';
 

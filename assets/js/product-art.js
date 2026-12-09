@@ -1,4 +1,4 @@
-/* WONCOVERY product illustrations. Flat vector goods, drawn inline so nothing can break. */
+/* WONPICK product illustrations. Flat vector goods, drawn inline so nothing can break. */
 (function () {
   'use strict';
 
