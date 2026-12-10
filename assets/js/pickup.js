@@ -117,6 +117,7 @@
 
   function confirm() {
     if (confirmBtn.disabled) return;
+    var hasMarking = WON.cart.list().some(function (i) { return i.marking || i.id === 'marking-kit'; });
     order = {
       code: makeCode(),
       slot: selectedSlot,
@@ -138,6 +139,8 @@
     document.querySelector('[data-step="2"]').classList.remove('is-active');
     document.querySelector('[data-step="1"]').classList.add('is-done');
     document.querySelector('[data-step="2"]').classList.add('is-done');
+    var mkLink = document.getElementById('markingLink');
+    if (mkLink) mkLink.hidden = !hasMarking;
     window.scrollTo({ top: 0, behavior: 'smooth' });
     WON.cart.clear();
   }
@@ -150,6 +153,8 @@
     document.querySelector('[data-step="2"]').classList.remove('is-done');
     selectedSlot = null;
     agree.checked = false;
+    var mkLink = document.getElementById('markingLink');
+    if (mkLink) mkLink.hidden = true;
     renderItems();
     renderSlots();
     updateSummary();

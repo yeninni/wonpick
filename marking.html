@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마킹 진행 상태 | WONPICK</title>
+<meta name="description" content="유니폼 마킹 작업이 어디까지 진행됐는지 확인하고, 수령 가능 시점을 미리 알 수 있습니다.">
+<meta name="theme-color" content="#063671">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마킹 진행 상태 | WONPICK">
+<meta property="og:description" content="유니폼 마킹 작업 진행 단계를 실시간으로 확인하세요.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/marking.css">
+</head>
+<body data-page="marking">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WONPICK 홈">
+      <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
+        <rect x="2" y="2" width="16" height="16" fill="#063671"/>
+        <rect x="4" y="4" width="5" height="5" fill="#ffffff"/>
+        <rect x="11" y="4" width="5" height="5" fill="#67d8ff"/>
+        <rect x="4" y="11" width="5" height="5" fill="#67d8ff"/>
+        <rect x="11" y="11" width="5" height="5" fill="#ffffff"/>
+      </svg>
+      WONPICK
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="index.html">가상 굿즈존</a>
+      <a href="goods.html">굿즈 목록</a>
+      <a href="pickup.html">장충 픽업</a>
+      <a href="marking.html" aria-current="page">마킹 진행</a>
+    </nav>
+    <span class="venue-badge"><span class="dot" aria-hidden="true"></span>서울 장충체육관</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap page-head">
+    <div class="page-head-row">
+      <div>
+        <p class="eyebrow">MARKING STATUS</p>
+        <h1>마킹 진행 상태</h1>
+        <p class="desc">마킹을 신청한 유니폼이 지금 어느 단계에 있는지 확인합니다. 데스크에서 기다리지 않고, 준비되는 시점에 맞춰 수령할 수 있습니다.</p>
+      </div>
+      <div class="pickup-sim">
+        <span class="eyebrow">SIMULATION</span>
+        <div class="seg" role="group" aria-label="시간 흐름 선택">
+          <button type="button" data-clock="0" aria-pressed="true">접수 직후</button>
+          <button type="button" data-clock="8" aria-pressed="false">8분 후</button>
+          <button type="button" data-clock="17" aria-pressed="false">17분 후</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap mk-summary" aria-label="작업 현황 요약">
+    <div class="mk-stat"><span class="mk-stat-label">작업 대기</span><strong data-stat="wait">0</strong><span class="mk-stat-unit">건</span></div>
+    <div class="mk-stat"><span class="mk-stat-label">마킹 중</span><strong data-stat="doing">0</strong><span class="mk-stat-unit">건</span></div>
+    <div class="mk-stat"><span class="mk-stat-label">수령 가능</span><strong data-stat="ready">0</strong><span class="mk-stat-unit">건</span></div>
+    <div class="mk-stat"><span class="mk-stat-label">평균 작업 시간</span><strong>15</strong><span class="mk-stat-unit">분</span></div>
+  </section>
+
+  <section class="wrap mk-list" id="orderList" aria-live="polite"></section>
+
+  <section class="wrap mk-guide">
+    <h2>이렇게 진행됩니다</h2>
+    <ol class="mk-guide-list">
+      <li><b>01 접수</b><span>픽업 예약이 확정되면 작업 대기열에 들어갑니다.</span></li>
+      <li><b>02 마킹</b><span>데스크에서 등번호와 이름을 인쇄해 유니폼에 부착합니다.</span></li>
+      <li><b>03 수령 가능</b><span>준비가 끝나면 알림이 뜨고, 픽업 코드로 바로 받아 갈 수 있습니다.</span></li>
+    </ol>
+    <p class="mk-note">제안용 시뮬레이션입니다. 실제 주문과 마킹 작업은 이루어지지 않습니다.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">WONPICK</p>
+      <p class="footer-copy">서울 우리카드 우리WON 배구단 굿즈존과 픽업 서비스 제안</p>
+    </div>
+    <p class="footer-note">본 사이트는 제안용 시뮬레이션입니다. 실제 결제와 상품 수령은 이루어지지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/product-art.js"></script>
+<script src="assets/js/marking.js"></script>
+</body>
+</html>
