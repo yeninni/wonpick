@@ -41,6 +41,8 @@
     var selectedPlayer = options.player || (playerChoices ? playerChoices[0] : '');
     var marking = !!(options.marking && product.marking);
     var qty = 1;
+    var stockState = WON.stockFor(product, sc.id).state;
+    var outToday = stockState === 'out';
 
     var html = '';
     html += '<button type="button" class="opt-close" aria-label="닫기"><span aria-hidden="true">&times;</span></button>';
@@ -58,7 +60,8 @@
       html += '<div class="opt-field"><span class="opt-label">사이즈</span><div class="size-chips" role="group" aria-label="사이즈 선택">';
       product.sizes.forEach(function (s) {
         var left = WON.sizeStock(product, s, sc.id);
-        var out = left === 0 || WON.stockFor(product, sc.id).state === 'out';
+        // 오늘 품절이면 다음 경기일 예약으로 담을 수 있게 사이즈는 열어 둔다
+        var out = !outToday && left === 0;
         html += '<button type="button" class="size-chip' + (out ? ' is-out' : '') + '" data-size="' + s + '"' + (out ? ' disabled' : '') + '>' + s + (left !== null && left > 0 ? '<i>' + left + '</i>' : '') + '</button>';
       });
       html += '</div></div>';
@@ -120,7 +123,7 @@
       var needSize = hasSizes && !selectedSize;
       var needPlayer = (product.playerPick || (product.marking && marking)) && !selectedPlayer;
       addBtn.disabled = !!(needSize || needPlayer);
-      addBtn.textContent = needSize ? '사이즈를 선택하세요' : needPlayer ? '선수를 선택하세요' : '장바구니 담기';
+      addBtn.textContent = needSize ? '사이즈를 선택하세요' : needPlayer ? '선수를 선택하세요' : (outToday || stockState === 'reserve' ? '다음 경기일 예약' : '장바구니 담기');
       var wrap = sheet.querySelector('#opt-player-wrap');
       if (wrap) wrap.classList.toggle('is-off', !marking);
     }
