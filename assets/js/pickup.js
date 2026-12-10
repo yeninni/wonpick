@@ -69,7 +69,7 @@
     } else if (sc.id === 'rush') {
       slotNote.textContent = '경기 시작 30분 전에는 마킹 준비가 끝나지 않습니다. 지금 예약하면 경기 종료 후 16:30에 바로 받습니다.';
     } else if (sc.id === 'closed') {
-      slotNote.textContent = '비경기일에는 픽업 데스크를 운영하지 않습니다. 다음 홈경기 12월 5일 수령으로 미리 예약합니다.';
+      slotNote.textContent = '비경기일에는 픽업 데스크를 운영하지 않습니다. 다음 홈경기 ' + WON.GAME.dateLabel + ' 수령으로 미리 예약합니다.';
     } else {
       slotNote.textContent = '선택한 시간 30분 전부터 데스크에서 상품을 준비합니다. 경기 시작 전에 여유 있게 받아 가세요.';
     }
@@ -98,7 +98,8 @@
 
   function makeCode() {
     var n = Math.floor(1000 + Math.random() * 9000);
-    return 'WON-1205-' + n;
+    var d = WON.GAME.date.slice(5, 7) + WON.GAME.date.slice(8, 10);
+    return 'WON-' + d + '-' + n;
   }
 
   function drawQr(code) {

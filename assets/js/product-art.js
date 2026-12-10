@@ -39,7 +39,7 @@
     s += '<path d="M' + (-r + 5) + ' ' + (-r * 0.25) + ' Q0 ' + (r * 0.45) + ' ' + (r - 5) + ' ' + (-r * 0.25) + '" fill="none" stroke="#0067ac" stroke-width="2.4"/>';
     s += '<path d="M' + (-r * 0.62) + ' ' + (r * 0.34) + ' Q0 ' + (-r * 0.5) + ' ' + (r * 0.62) + ' ' + (r * 0.34) + '" fill="none" stroke="#0067ac" stroke-width="2.4"/>';
     s += '<path d="M0 ' + (-r + 4) + ' L' + (r * 0.34) + ' ' + (r - 4) + ' M0 ' + (-r + 4) + ' L' + (-r * 0.34) + ' ' + (r - 4) + '" stroke="#0067ac" stroke-width="2.2" fill="none"/>';
-    s += '<text x="0" y="' + (r * 0.18) + '" text-anchor="middle" font-size="' + (r * 0.52) + '" font-weight="800" fill="#003b73" font-family="Pretendard, sans-serif">W</text>';
+    s += '<text x="0" y="' + (r * 0.18) + '" text-anchor="middle" font-size="' + (r * 0.52) + '" font-weight="800" fill="#003b73" font-family="NanumSquareNeo, sans-serif">W</text>';
     s += '</g>';
     return s;
   }
@@ -85,8 +85,8 @@
     s += '</g>';
     s += '<path d="M106 56 Q120 73 134 56" fill="none" stroke="' + c.trim + '" stroke-width="5" stroke-linecap="round"/>';
     s += '<path d="M106 56 Q120 73 134 56" fill="none" stroke="' + c.body + '" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>';
-    s += '<text x="121" y="164" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="52" font-weight="800" fill="' + c.number + '" letter-spacing="-2">' + number + '</text>';
-    s += '<text x="121" y="187" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9.5" font-weight="700" fill="' + c.number + '" opacity="0.8" letter-spacing="0.8">WOORI WON</text>';
+    s += '<text x="121" y="164" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="52" font-weight="800" fill="' + c.number + '" letter-spacing="-2">' + number + '</text>';
+    s += '<text x="121" y="187" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="9.5" font-weight="700" fill="' + c.number + '" opacity="0.8" letter-spacing="0.8">WOORI WON</text>';
     s += clubMark(88, 100, 14, c.trim === '#003b73' ? c.number : c.trim, c.accent);
     return svg(s, label || '우리카드 우리WON 유니폼');
   }
@@ -99,12 +99,12 @@
     s += '<rect x="50" y="68" width="140" height="4" fill="#6fd0bb"/>';
     s += '<rect x="50" y="168" width="140" height="8" fill="#0067ac"/>';
     if (player) {
-      s += '<text x="120" y="130" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="46" font-weight="800" fill="#003b73">' + (number || '2') + '</text>';
-      s += '<text x="120" y="152" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="800" fill="#0067ac">' + (name || '한태준') + '</text>';
-      s += '<text x="120" y="86" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="8" font-weight="700" fill="#5d6a78" letter-spacing="1.2">PLAYER TOWEL</text>';
+      s += '<text x="120" y="130" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="46" font-weight="800" fill="#003b73">' + (number || '2') + '</text>';
+      s += '<text x="120" y="152" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="15" font-weight="800" fill="#0067ac">' + (name || '한태준') + '</text>';
+      s += '<text x="120" y="86" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="8" font-weight="700" fill="#5d6a78" letter-spacing="1.2">PLAYER TOWEL</text>';
     } else {
       s += emblem(120, 116, 34, '#003b73');
-      s += '<text x="120" y="164" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="8" font-weight="700" fill="#5d6a78" letter-spacing="1.6">SEOUL JANGCHUNG</text>';
+      s += '<text x="120" y="164" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="8" font-weight="700" fill="#5d6a78" letter-spacing="1.6">SEOUL JANGCHUNG</text>';
     }
     for (var i = 0; i < 12; i++) {
       s += '<rect x="' + (56 + i * 11) + '" y="184" width="5" height="10" fill="#eef2f5" stroke="#d7dde4" stroke-width="1"/>';
@@ -117,7 +117,7 @@
     s += '<rect x="66" y="76" width="108" height="106" rx="3" fill="#ffffff" stroke="#d7dde4" stroke-width="2"/>';
     s += '<rect x="66" y="76" width="108" height="8" fill="#0067ac"/>';
     s += emblem(120, 124, 24, '#003b73');
-    s += '<text x="120" y="166" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="8" font-weight="700" fill="#7b8591" letter-spacing="1.4">HAND TOWEL</text>';
+    s += '<text x="120" y="166" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="8" font-weight="700" fill="#7b8591" letter-spacing="1.4">HAND TOWEL</text>';
     return svg(s, '엠블럼 핸드타월');
   }
 
@@ -136,7 +136,7 @@
       }
     }
     s += st;
-    s += '<text x="120" y="168" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" font-weight="800" fill="#003b73" letter-spacing="0.4">WOORI WON</text>';
+    s += '<text x="120" y="168" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="11" font-weight="800" fill="#003b73" letter-spacing="0.4">WOORI WON</text>';
     for (var i = 0; i < 5; i++) {
       s += '<rect x="' + (99 + i * 9) + '" y="208" width="5" height="14" fill="#dfe6ee"/>';
     }
@@ -174,8 +174,8 @@
     s += '<rect x="180" y="86" width="16" height="12" fill="#6fd0bb" transform="rotate(32 188 92)"/>';
     s += '<path d="M104 58 L120 86 L136 58" fill="#0d3a66"/>';
     s += '<path d="M104 58 L120 86 L136 58" fill="none" stroke="#6fd0bb" stroke-width="2"/>';
-    s += '<text x="120" y="126" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="19" font-weight="800" fill="#0d3a66" letter-spacing="2">SEOUL</text>';
-    s += '<text x="120" y="146" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9" font-weight="700" fill="#8b8a80" letter-spacing="1.6">SPIKE THE SEOUL</text>';
+    s += '<text x="120" y="126" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="19" font-weight="800" fill="#0d3a66" letter-spacing="2">SEOUL</text>';
+    s += '<text x="120" y="146" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="9" font-weight="700" fill="#8b8a80" letter-spacing="1.6">SPIKE THE SEOUL</text>';
     s += emblem(120, 172, 15, '#0d3a66');
     for (var i = 0; i < 4; i++) s += '<circle cx="120" cy="' + (92 + i * 0) + '" r="0" fill="none"/>';
     s += '<g fill="#c9c4b6">';
@@ -198,19 +198,19 @@
       }
     }
     s += '</g>';
-    s += '<text x="120" y="188" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9" font-weight="800" fill="#003b73" letter-spacing="2">WON</text>';
-    s += '<text x="120" y="200" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="6" font-weight="700" fill="#8b949f" letter-spacing="1.2">PIXPOT</text>';
+    s += '<text x="120" y="188" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="9" font-weight="800" fill="#003b73" letter-spacing="2">WON</text>';
+    s += '<text x="120" y="200" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="6" font-weight="700" fill="#8b949f" letter-spacing="1.2">PIXPOT</text>';
     return svg(s, '픽스팟 커스텀 폰케이스');
   }
 
   function markingSheet(number, name) {
     var s = shadow(120, 212, 54);
     s += '<rect x="58" y="38" width="124" height="166" rx="4" fill="#ffffff" stroke="#d7dde4" stroke-width="2" stroke-dasharray="6 4"/>';
-    s += '<text x="120" y="62" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="8" font-weight="700" fill="#8b949f" letter-spacing="1.4">MARKING PACKAGE</text>';
-    s += '<text x="120" y="142" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="66" font-weight="800" fill="#003b73" letter-spacing="-3">' + (number || '2') + '</text>';
-    s += '<text x="120" y="168" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="16" font-weight="800" fill="#0067ac">' + (name || '한태준') + '</text>';
+    s += '<text x="120" y="62" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="8" font-weight="700" fill="#8b949f" letter-spacing="1.4">MARKING PACKAGE</text>';
+    s += '<text x="120" y="142" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="66" font-weight="800" fill="#003b73" letter-spacing="-3">' + (number || '2') + '</text>';
+    s += '<text x="120" y="168" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="16" font-weight="800" fill="#0067ac">' + (name || '한태준') + '</text>';
     s += '<rect x="82" y="182" width="76" height="3" fill="#e5e9ed"/>';
-    s += '<text x="120" y="196" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="7" font-weight="600" fill="#9aa4ae" letter-spacing="1">WOORI WON 2026-27</text>';
+    s += '<text x="120" y="196" text-anchor="middle" font-family="NanumSquareNeo, sans-serif" font-size="7" font-weight="600" fill="#9aa4ae" letter-spacing="1">WOORI WON 2026-27</text>';
     return svg(s, '선수 마킹 패키지');
   }
 

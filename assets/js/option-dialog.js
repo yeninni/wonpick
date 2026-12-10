@@ -43,7 +43,7 @@
     var qty = 1;
 
     var html = '';
-    html += '<button type="button" class="opt-close" aria-label="닫기">닫기</button>';
+    html += '<button type="button" class="opt-close" aria-label="닫기"><span aria-hidden="true">&times;</span></button>';
     html += '<div class="opt-head">';
     html += '<div class="opt-art">' + WONArt.render(product, { number: options.number, name: options.player }) + '</div>';
     html += '<div class="opt-head-copy">';

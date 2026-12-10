@@ -80,6 +80,8 @@
 
   function drawZoneBase(ctx, z, i) {
     var r = z.rect;
+    ctx.fillStyle = 'rgba(40, 96, 150, 0.10)';
+    ctx.fillRect(r.x, r.y + 2, r.w, r.h);
     rect(ctx, r.x, r.y, r.w, r.h, PAL.zone[i], PAL.zoneEdge[i]);
     ctx.strokeStyle = 'rgba(255,255,255,0.85)';
     ctx.strokeRect(r.x + 2.5, r.y + 2.5, r.w - 5, r.h - 5);
@@ -215,6 +217,8 @@
   function ZoneMap(root) {
     var canvas = root.querySelector('canvas');
     var ctx = canvas.getContext('2d');
+    // draw in 300x200 units on a 2x backing store so the pixel art stays sharp
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
     var guide = root.querySelector('.map-guide');
     var chips = root.querySelector('.map-zones');
     var tabsEl = root.querySelector('.zone-tabs');
@@ -439,7 +443,8 @@
       var html = '';
       html += '<div class="zone-panel-head">';
       html += '<span class="zone-no">' + zone.no + '</span>';
-      html += '<div><h3>' + zone.name + '</h3><p>' + zone.desc + '</p></div>';
+      html += '<h3>' + zone.name + '</h3>';
+      html += '<p class="zone-desc">' + zone.desc + '</p>';
       html += '</div>';
 
       html += '<dl class="zone-stats">';
@@ -467,7 +472,7 @@
                 '<span class="stock-tag ok">' + st.label + '</span>';
           html += '<li class="zone-item">';
           html += '<span class="zone-item-art">' + WONArt.render(p) + '</span>';
-          html += '<span class="zone-item-copy"><strong>' + p.name + '</strong><span>' + WON.formatPrice(p.price) + '</span>' + badge + '</span>';
+          html += '<span class="zone-item-copy"><strong>' + p.name + '</strong><span class="zi-meta"><span class="zi-price">' + WON.formatPrice(p.price) + '</span>' + badge + '</span></span>';
           html += '<button class="btn btn-outline btn-sm" type="button" data-add="' + p.id + '">담기</button>';
           html += '</li>';
         });
@@ -555,6 +560,7 @@
       b.setAttribute('data-zone', z.id);
       b.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-label', z.no + ' ' + z.name + '으로 캐릭터 이동');
+      b.innerHTML = '<span class="mz-label"><b>' + z.no + '</b>' + z.short + '</span>';
       b.style.left = (z.rect.x / W) * 100 + '%';
       b.style.top = (z.rect.y / H) * 100 + '%';
       b.style.width = (z.rect.w / W) * 100 + '%';

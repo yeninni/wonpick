@@ -6,9 +6,9 @@
   var CART_KEY = 'wonpick.cart';
 
   var GAME = {
-    date: '2026-12-05',
-    dateLabel: '12월 5일 토요일',
-    shortDate: '12.05 SAT',
+    date: '2026-12-19',
+    dateLabel: '12월 19일 토요일',
+    shortDate: '12.19 SAT',
     time: '14:00',
     venue: '서울 장충체육관',
     home: '우리카드 우리WON',
@@ -53,12 +53,12 @@
       clock: '10:00',
       open: false,
       avgWait: 0,
-      summary: '비경기일, 다음 홈경기 12.05 12:00에 굿즈존이 열립니다',
+      summary: '비경기일, 다음 홈경기 12.19 12:00에 굿즈존이 열립니다',
       note: '경기일이 아니면 현장 판매를 하지 않습니다. 다음 경기 수령으로 미리 예약할 수 있습니다.',
       slots: [
-        { t: '12.05 12:30', left: 12, next: true },
-        { t: '12.05 13:00', left: 12, next: true },
-        { t: '12.05 16:30', left: 20, next: true, after: true }
+        { t: '12.19 12:30', left: 12, next: true },
+        { t: '12.19 13:00', left: 12, next: true },
+        { t: '12.19 16:30', left: 20, next: true, after: true }
       ]
     }
   };

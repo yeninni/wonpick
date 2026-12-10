@@ -7,16 +7,16 @@
 
   // 데모용 주문 큐. 실제 주문이 없으면 이 표본을 보여 준다.
   var SEED = [
-    { code: 'WON-1205-2351', player: '김지한', no: 99, size: '100', qty: 1 },
-    { code: 'WON-1205-5101', player: '한태준', no: 2, size: '95', qty: 1 },
-    { code: 'WON-1205-7742', player: '박진우', no: 7, size: '105', qty: 2 }
+    { code: 'WON-1219-2351', player: '김지한', no: 99, size: '100', qty: 1 },
+    { code: 'WON-1219-5101', player: '한태준', no: 2, size: '95', qty: 1 },
+    { code: 'WON-1219-7742', player: '박진우', no: 7, size: '105', qty: 2 }
   ];
 
   var WORK_MIN = 15;   // 마킹 1건 작업 시간
   var QUEUE_GAP = 2;   // 대기열 간격
 
   var STAGE = {
-    queued: { label: '접수 완료', desc: '작업 대기열에 들어갔습니다' },
+    queued: { label: '작업 대기', desc: '작업 대기열에 들어갔습니다' },
     doing: { label: '마킹 중', desc: '데스크에서 등번호를 인쇄하고 있습니다' },
     ready: { label: '수령 가능', desc: '픽업 데스크에서 받아 가세요' }
   };
@@ -84,12 +84,15 @@
       '<div class="mk-card-body">' +
         '<div class="mk-player">' +
           '<span class="mk-number">' + r.no + '</span>' +
-          '<span class="mk-player-copy"><strong>' + r.player + '</strong><span>사이즈 ' + r.size + ' · 수량 ' + r.qty + '</span></span>' +
+          '<span class="mk-player-copy"><strong>' + r.player + '</strong><span>사이즈 ' + r.size + ' / 수량 ' + r.qty + '</span></span>' +
         '</div>' +
         '<ol class="mk-steps">' + steps + '</ol>' +
       '</div>' +
-      '<div class="mk-bar" role="progressbar" aria-valuenow="' + r.progress + '" aria-valuemin="0" aria-valuemax="100" aria-label="마킹 진행률">' +
-        '<span style="width:' + r.progress + '%"></span>' +
+      '<div class="mk-progress">' +
+        '<div class="mk-bar" role="progressbar" aria-valuenow="' + r.progress + '" aria-valuemin="0" aria-valuemax="100" aria-label="마킹 진행률">' +
+          '<span style="width:' + (r.status === 'queued' ? 6 : r.progress) + '%"></span>' +
+        '</div>' +
+        '<span class="mk-pct">' + (r.status === 'queued' ? '대기' : r.status === 'ready' ? '완료' : r.progress + '%') + '</span>' +
       '</div>' +
       '<p class="mk-desc">' + STAGE[r.status].desc + '</p>' +
     '</article>';
