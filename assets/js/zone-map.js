@@ -13,12 +13,26 @@
     steel: '#dbe4ec'
   };
 
-  var WAIT = {
-    uniform: { calm: 2, rush: 16, closed: 0 },
-    cheer: { calm: 1, rush: 9, closed: 0 },
-    collab: { calm: 3, rush: 14, closed: 0 },
-    pickup: { calm: 2, rush: 11, closed: 0 }
-  };
+  var CONGEST = ['#d6f1e4', '#d6ecff', '#ffe6c4', '#ffd7cf'];
+  var CONGEST_EDGE = ['#a9d9c2', '#a9cdec', '#e2bc82', '#e2a295'];
+  var QUEUE_COLORS = ['#0a4f95', '#1b6fb8', '#67c6ef', '#063671'];
+
+  function drawQueue(ctx, z, count) {
+    if (!count) return;
+    var r = z.rect;
+    var n = Math.min(5, count + 1);
+    for (var k = 0; k < n; k++) {
+      var qx = r.x + 8 + k * 8;
+      var qy = r.y + r.h - 9;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(qx, qy, 5, 6);
+      ctx.fillStyle = QUEUE_COLORS[k % QUEUE_COLORS.length];
+      ctx.fillRect(qx, qy + 5, 5, 1);
+      ctx.fillRect(qx + 1, qy + 1, 3, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(qx + 2, qy + 1, 1, 1);
+    }
+  }
 
   function rect(ctx, x, y, w, h, fill, stroke) {
     ctx.fillStyle = fill;
@@ -78,11 +92,15 @@
     ctx.fillRect(141, 8, 3, 2);
   }
 
-  function drawZoneBase(ctx, z, i) {
+  function drawZoneBase(ctx, z, i, level) {
     var r = z.rect;
     ctx.fillStyle = 'rgba(40, 96, 150, 0.10)';
     ctx.fillRect(r.x, r.y + 2, r.w, r.h);
-    rect(ctx, r.x, r.y, r.w, r.h, PAL.zone[i], PAL.zoneEdge[i]);
+    if (level === null || level === undefined || level < 0) {
+      rect(ctx, r.x, r.y, r.w, r.h, PAL.zone[i], PAL.zoneEdge[i]);
+    } else {
+      rect(ctx, r.x, r.y, r.w, r.h, CONGEST[level], CONGEST_EDGE[level]);
+    }
     ctx.strokeStyle = 'rgba(255,255,255,0.85)';
     ctx.strokeRect(r.x + 2.5, r.y + 2.5, r.w - 5, r.h - 5);
   }
@@ -240,17 +258,29 @@
 
     function bubbleFor(zone) {
       var sc = WON.currentScenario();
-      if (!sc.open) return '오늘은 운영 전이에요. 다음 경기일에 만나요.';
-      if (!zone) return '입구에서 기다리고 있어요.';
-      if (zone.id === 'pickup') return '픽업 데스크예요. 예약 주문은 QR로 바로 확인해요.';
+      if (!sc.open) return '오늘은 비경기일이에요. 다음 홈경기 수요일 17시에 열려요.';
+      if (!zone) return '입구에서 기다리고 있어요. 구역을 눌러 주세요.';
+      if (zone.id === 'pickup') {
+        if (sc.id === 'pre30') return '픽업 데스크도 붐비네요. 예약하면 19:30 이후는 바로 받아요.';
+        if (sc.id === 'after') return '종료 후 픽업이 몰려요. 21:30 슬롯을 쓰면 줄이 없어요.';
+        return '픽업 데스크예요. 예약 주문은 QR로 40초면 받아요.';
+      }
       if (zone.id === 'uniform') {
-        return sc.id === 'rush' ? '유니폼 존이 붐비네요. 인기 사이즈는 1벌씩 남았어요.' : '유니폼 존이에요. 마킹은 15분이면 끝나요.';
+        if (sc.id === 'pre30') return '유니폼 존 대기 16분. 인기 사이즈는 1벌씩 남았어요.';
+        if (sc.id === 'break') return '휴식 시간에는 마킹 접수가 밀려요. 온라인으로 미리 담아 두세요.';
+        if (sc.id === 'after') return '종료 후에는 마킹 없이 바로 수령할 수 있어요.';
+        return '유니폼 존이에요. 마킹은 15분이면 끝나요.';
       }
       if (zone.id === 'cheer') {
-        return sc.id === 'rush' ? '응원봉 재고가 얼마 없어요. 먼저 챙기세요.' : '응원용품 존이에요. 선수 타월은 현장 수량만 있어요.';
+        if (sc.id === 'pre30') return '응원봉 재고 6개. 먼저 챙기는 편이 좋아요.';
+        if (sc.id === 'break') return '휴식 시간에 응원용품이 잘 팔려요.';
+        return '응원용품 존이에요. 선수 타월은 현장 수량만 있어요.';
       }
       if (zone.id === 'collab') {
-        return sc.id === 'rush' ? '폰케이스는 오늘 2건만 남았어요.' : '콜라보 존이에요. 케이스는 20분이면 출력돼요.';
+        if (sc.id === 'pre30') return '폰케이스는 오늘 2건만 남았어요.';
+        if (sc.id === 'break') return '휴식 시간 콜라보 존 대기 12분이에요.';
+        if (sc.id === 'after') return '폰케이스 출력은 오늘 마감됐어요. 다음 경기로 예약할 수 있어요.';
+        return '콜라보 존이에요. 케이스는 20분이면 출력돼요.';
       }
       return '구경하고 싶은 구역을 눌러 주세요.';
     }
@@ -271,17 +301,26 @@
       var sc = WON.currentScenario();
       var zone = currentZone();
       if (zone) {
+        var zs = WON.zoneState(zone.id, sc);
         statusEl.innerHTML = '<span class="status-dot"></span>' + zone.no + ' ' + zone.name + ', ' +
-          (sc.open ? '대기 ' + WAIT[zone.id][sc.id] + '분' : '운영 전') + ', ' + sc.clock + ' 기준';
+          (sc.open ? '대기 ' + zs.wait + '분, ' + WON.LEVELS[zs.level].label : '운영 전') + ', ' + sc.clock + ' 기준';
       } else {
         statusEl.innerHTML = '<span class="status-dot"></span>' + sc.summary;
       }
     }
 
     function draw() {
+      var sc = WON.currentScenario();
       drawFloor(ctx);
       drawWalls(ctx);
-      WON.ZONES.forEach(function (z, i) { drawZoneBase(ctx, z, i); });
+      WON.ZONES.forEach(function (z, i) {
+        var zs = WON.zoneState(z.id, sc);
+        drawZoneBase(ctx, z, i, zs.level);
+      });
+      WON.ZONES.forEach(function (z) {
+        var zs = WON.zoneState(z.id, sc);
+        if (zs.level >= 0) drawQueue(ctx, z, zs.queue);
+      });
       drawUniformZone(ctx, WON.ZONES[0]);
       drawCheerZone(ctx, WON.ZONES[1]);
       drawCollabZone(ctx, WON.ZONES[2]);
@@ -439,7 +478,10 @@
     function renderPanel(zone) {
       if (!panelEl || !zone) return;
       var sc = WON.currentScenario();
-      var wait = WAIT[zone.id][sc.id];
+      var zs = WON.zoneState(zone.id, sc);
+      var rec = WON.recommendedSlot(sc);
+      var levelLabel = zs.level >= 0 ? WON.LEVELS[zs.level].label : '운영 전';
+      var pct = zs.level < 0 ? 0 : Math.min(100, Math.round(zs.wait / 16 * 100));
       var html = '';
       html += '<div class="zone-panel-head">';
       html += '<span class="zone-no">' + zone.no + '</span>';
@@ -448,11 +490,23 @@
       html += '</div>';
 
       html += '<dl class="zone-stats">';
-      html += '<div><dt>대기</dt><dd>' + (sc.open ? wait + '분' : '운영 전') + '</dd></div>';
-      Object.keys(zone.meta).slice(0, 2).forEach(function (k) {
+      html += '<div><dt>예상 대기</dt><dd>' + (sc.open ? zs.wait + '분' : '운영 전') + '</dd></div>';
+      html += '<div><dt>혼잡도</dt><dd class="cong-text" data-level="' + zs.level + '">' + levelLabel + '</dd></div>';
+      Object.keys(zone.meta).slice(0, 1).forEach(function (k) {
         html += '<div><dt>' + labelFor(k) + '</dt><dd>' + zone.meta[k] + '</dd></div>';
       });
       html += '</dl>';
+
+      html += '<div class="cong-meter" aria-hidden="true"><span data-level="' + zs.level + '" style="width:' + pct + '%"></span></div>';
+
+      if (rec) {
+        html += '<div class="zone-rec">';
+        html += '<span class="zone-rec-label">' + (rec.next ? '다음 홈경기 추천 슬롯' : '지금 추천 픽업 슬롯') + '</span>';
+        html += '<strong>' + rec.t + '</strong>';
+        html += '<span class="zone-rec-left">잔여 ' + rec.left + '</span>';
+        html += '<a class="text-link" href="pickup.html">예약 <span class="arrow">→</span></a>';
+        html += '</div>';
+      }
 
       if (zone.id === 'pickup') {
         html += '<div class="pickup-mini">';
@@ -473,7 +527,7 @@
           html += '<li class="zone-item">';
           html += '<span class="zone-item-art">' + WONArt.render(p) + '</span>';
           html += '<span class="zone-item-copy"><strong>' + p.name + '</strong><span class="zi-meta"><span class="zi-price">' + WON.formatPrice(p.price) + '</span>' + badge + '</span></span>';
-          html += '<button class="btn btn-outline btn-sm" type="button" data-add="' + p.id + '">담기</button>';
+          html += '<button class="btn btn-outline btn-sm" type="button" data-add="' + p.id + '">' + (st.state === 'out' ? '예약' : '담기') + '</button>';
           html += '</li>';
         });
         html += '</ul>';
@@ -560,7 +614,7 @@
       b.setAttribute('data-zone', z.id);
       b.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-label', z.no + ' ' + z.name + '으로 캐릭터 이동');
-      b.innerHTML = '<span class="mz-label"><b>' + z.no + '</b>' + z.short + '</span>';
+      b.innerHTML = '<span class="mz-label"><b>' + z.no + '</b>' + z.short + '<i class="mz-wait"></i></span>';
       b.style.left = (z.rect.x / W) * 100 + '%';
       b.style.top = (z.rect.y / H) * 100 + '%';
       b.style.width = (z.rect.w / W) * 100 + '%';
@@ -591,6 +645,7 @@
     function syncChips() {
       var sc = WON.currentScenario();
       WON.ZONES.forEach(function (z, i) {
+        var zs = WON.zoneState(z.id, sc);
         var alert = z.items.some(function (id) {
           var p = WON.productById(id);
           return p && WON.stockFor(p, sc.id).state === 'out';
@@ -602,11 +657,14 @@
             dot.classList.toggle('is-alert', alert);
             dot.classList.toggle('is-off', !sc.open);
           }
+          b.setAttribute('data-level', sc.open ? zs.level : -1);
         });
+        var wz = zoneButtons[i] && zoneButtons[i].querySelector('.mz-wait');
+        if (wz) wz.textContent = sc.open ? zs.wait + '분' : '휴무';
         var t = tabButtons[i];
         if (t) {
           var wait = t.querySelector('.zt-wait');
-          if (wait) wait.textContent = sc.open ? '대기 ' + WAIT[z.id][sc.id] + '분' : '운영 전';
+          if (wait) wait.textContent = sc.open ? '대기 ' + zs.wait + '분' : '운영 전';
         }
       });
     }

@@ -334,3 +334,157 @@
   .ticket-actions .btn { flex: 1; }
   .qr-box { width: 104px; height: 104px; }
 }
+
+
+/* ---------- pickup page upgrade: date pill, slot load, pickup pass ---------- */
+
+.pickup-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex: none;
+  text-align: right;
+}
+.pickup-date strong { font-size: 16px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.pickup-date > span:not(.eyebrow) { font-size: 11.5px; color: var(--muted); }
+.page-head + section { margin-top: -4px; }
+.steps { margin-top: 20px; }
+
+.slot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px 0;
+  font-size: 10px;
+  color: var(--muted-2);
+}
+.slot-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.sl-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.sl-dot.is-calm { background: #3aa98a; }
+.sl-dot.is-mid { background: #2f8fe0; }
+.sl-dot.is-busy { background: #e08a1e; }
+.sl-dot.is-rec { background: var(--blue); box-shadow: 0 0 0 2px rgba(0, 106, 204, 0.18); }
+
+.slots { padding-top: 14px; }
+
+.slot { position: relative; }
+.slot[data-load='calm'] span { background: #ecf7f1; color: #16714f; }
+.slot[data-load='mid'] span { background: var(--blue-soft); color: var(--blue-deep); }
+.slot[data-load='busy'] span { background: #fdf2e4; color: #9d5c0f; }
+.slot.is-rec { border-color: #9fc9f5; background: #f5faff; }
+.slot.is-rec[aria-pressed='true'] { background: var(--blue-soft); }
+
+.slot-rec {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.summary-next {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fdf2e4;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #9d5c0f;
+}
+
+.pickup-item-copy em.is-next { color: #9d5c0f; }
+
+.pass {
+  max-width: 880px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 59, 115, 0.1);
+}
+
+.pass-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.pass-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; }
+
+.pass-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.pass-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+
+.pass-body { display: grid; grid-template-columns: minmax(0, 1fr) 282px; }
+.pass-main { padding: 28px 30px 28px; }
+.pass-main h2 { margin-top: 8px; font-size: 26px; letter-spacing: -0.025em; line-height: 1.35; }
+
+.pass-slot {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.pass-slot span { font-size: 11px; font-weight: 700; color: var(--muted-2); }
+.pass-slot strong { font-size: 28px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.ticket-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.ticket-meta .ticket-code {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13.5px;
+  letter-spacing: 0.05em;
+}
+
+.ticket-side { padding: 26px 20px; gap: 11px; }
+.qr-box { width: 184px; height: 184px; padding: 12px; border-radius: 12px; box-shadow: 0 2px 10px rgba(16, 48, 90, 0.08); }
+.qr-caption { font-size: 11px; font-weight: 600; color: var(--ink-2); }
+.qr-stub { margin-top: 2px; }
+.pass-main .ticket-lead { max-width: 420px; }
+
+@media (max-width: 900px) {
+  .pickup-date { align-items: flex-start; text-align: left; }
+  .page-head-row .pickup-date { width: 100%; }
+  .pass-body { grid-template-columns: 1fr; }
+  .pass-main { padding: 22px 20px 22px; }
+  .pass-main h2 { font-size: 21px; }
+  .ticket-side { border-left: 0; border-top: 1px dashed var(--line-strong); align-items: center; padding: 20px 18px 24px; }
+  .qr-box { width: 156px; height: 156px; }
+}
+
+@media (max-width: 720px) {
+  .pass-head { padding: 12px 16px; }
+  .pass-brand { font-size: 10px; }
+  .pass-slot strong { font-size: 24px; }
+  .ticket-meta { gap: 12px 14px; }
+  .slot-legend { padding: 11px 14px 0; }
+  .steps { margin-top: 16px; }
+}

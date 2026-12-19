@@ -1,4 +1,4 @@
-/* WONPICK pickup booking flow */
+/* WONPICK pickup booking flow: time slots by match-day phase, QR pass */
 (function () {
   'use strict';
 
@@ -9,12 +9,18 @@
   var agree = document.getElementById('agree');
   var confirmBtn = document.getElementById('confirm');
   var selectedSlot = null;
+  var selectedSlotData = null;
   var order = null;
 
-  var sc = WON.currentScenario();
+  function sc() { return WON.currentScenario(); }
 
   function markingCount() {
     return WON.cart.list().filter(function (i) { return i.marking || i.id === 'marking-kit'; })
+      .reduce(function (n, i) { return n + i.qty; }, 0);
+  }
+
+  function nextCount() {
+    return WON.cart.list().filter(function (i) { return i.next; })
       .reduce(function (n, i) { return n + i.qty; }, 0);
   }
 
@@ -37,26 +43,45 @@
         '<span class="pickup-item-copy"><strong>' + p.name + '</strong>' +
           '<span>' + [item.size !== '단일' ? item.size : '', '수량 ' + item.qty].filter(Boolean).join(' / ') + '</span>' +
           (item.player ? '<em>' + item.player + ' 마킹, 준비 15분</em>' : '') +
+          (item.next ? '<em class="is-next">다음 홈경기 수령 예약</em>' : '') +
         '</span>' +
-        '<span class="pickup-item-side"><strong>' + WON.formatPrice(WON.cart.itemPrice(item) * item.qty) + '</strong><span>' + (p.cat === 'custom' ? '현장 출력' : '픽업 가능') + '</span></span>';
+        '<span class="pickup-item-side"><strong>' + WON.formatPrice(WON.cart.itemPrice(item) * item.qty) + '</strong><span>' + (p.cat === 'custom' ? '현장 출력' : item.next ? '다음 경기' : '당일 픽업') + '</span></span>';
       itemsEl.appendChild(row);
     });
   }
 
+  function loadOf(s) {
+    if (s.next) return s.left >= 10 ? '여유' : '보통';
+    if (s.left >= 9) return '여유';
+    if (s.left >= 5) return '보통';
+    return '혼잡';
+  }
+
   function renderSlots() {
-    sc = WON.currentScenario();
+    var cur = sc();
     slotsEl.innerHTML = '';
     var available = 0;
-    (sc.slots || []).forEach(function (s) {
-      var disabled = !s.left || s.left <= 0;
+    (cur.slots || []).forEach(function (s) {
+      var passed = !!s.passed;
+      var disabled = passed || !s.left || s.left <= 0;
+      var load = loadOf(s);
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'slot';
+      if (s.rec) b.classList.add('is-rec');
+      if (!disabled) b.setAttribute('data-load', load === '여유' ? 'calm' : load === '보통' ? 'mid' : 'busy');
       b.setAttribute('aria-pressed', selectedSlot === s.t ? 'true' : 'false');
       b.disabled = disabled;
-      b.innerHTML = '<b>' + s.t + '</b><span>' + (disabled ? (s.reason ? '마감' : '마감') : (s.next ? '다음 경기일, 잔여 ' + s.left : '잔여 ' + s.left)) + '</span>';
+      var tag;
+      if (passed) tag = '지난 시간';
+      else if (disabled) tag = s.reason ? '마감' : '마감';
+      else tag = (s.next ? '다음 경기일 ' : '') + load + ' ' + s.left;
+      b.innerHTML = (s.rec ? '<em class="slot-rec">추천</em>' : '') +
+        '<b>' + s.t + '</b>' +
+        '<span>' + tag + '</span>';
       b.addEventListener('click', function () {
         selectedSlot = s.t;
+        selectedSlotData = s;
         renderSlots();
         updateSummary();
       });
@@ -64,21 +89,20 @@
       if (!disabled) available++;
     });
 
+    var rec = WON.recommendedSlot(cur);
     if (!available) {
-      slotNote.textContent = (sc.slots && sc.slots[0] && sc.slots[0].reason) ? sc.slots[0].reason + ' 다른 시간을 선택해 주세요.' : '지금은 예약할 수 있는 시간이 없습니다.';
-    } else if (sc.id === 'rush') {
-      slotNote.textContent = '경기 시작 30분 전에는 마킹 준비가 끝나지 않습니다. 지금 예약하면 경기 종료 후 16:30에 바로 받습니다.';
-    } else if (sc.id === 'closed') {
-      slotNote.textContent = '비경기일에는 픽업 데스크를 운영하지 않습니다. 다음 홈경기 ' + WON.GAME.dateLabel + ' 수령으로 미리 예약합니다.';
+      slotNote.textContent = '지금은 예약할 수 있는 시간이 없습니다. 비경기일로 전환해 다음 홈경기 수령을 예약할 수 있습니다.';
+    } else if (rec) {
+      slotNote.textContent = '추천 슬롯은 ' + rec.t + '입니다. ' + cur.insight;
     } else {
-      slotNote.textContent = '선택한 시간 30분 전부터 데스크에서 상품을 준비합니다. 경기 시작 전에 여유 있게 받아 가세요.';
+      slotNote.textContent = cur.insight;
     }
 
     var mc = markingCount();
     prepNote.textContent = mc ? '마킹 ' + mc + '건, 준비 30분 반영' : '준비 30분 반영';
 
-    var stillThere = (sc.slots || []).some(function (s) { return s.t === selectedSlot && s.left > 0; });
-    if (!stillThere) selectedSlot = null;
+    var stillThere = (cur.slots || []).some(function (s) { return s.t === selectedSlot && s.left > 0 && !s.passed; });
+    if (!stillThere) { selectedSlot = null; selectedSlotData = null; }
   }
 
   function updateSummary() {
@@ -87,6 +111,13 @@
     document.querySelector('[data-sum-slot]').textContent = selectedSlot || '선택 전';
     document.querySelector('[data-sum-total]').textContent = WON.formatPrice(WON.cart.total());
     confirmBtn.disabled = !(count > 0 && selectedSlot && agree.checked);
+
+    var nextEl = document.querySelector('[data-sum-next]');
+    if (nextEl) {
+      var nc = nextCount();
+      nextEl.hidden = !(nc > 0 || (selectedSlotData && selectedSlotData.next));
+      if (!nextEl.hidden) nextEl.textContent = '다음 홈경기(12.31 목 19:00) 수령 상품은 다음 경기일 픽업으로 접수됩니다.';
+    }
 
     var step2 = document.querySelector('[data-step="2"]');
     var step1 = document.querySelector('[data-step="1"]');
@@ -110,7 +141,7 @@
       var qr = qrcode(0, 'M');
       qr.addData(url);
       qr.make();
-      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      box.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
     } catch (e) {
       box.innerHTML = '<span style="font-size:10px;color:#8b949f">QR 생성 실패</span>';
     }
@@ -119,16 +150,24 @@
   function confirm() {
     if (confirmBtn.disabled) return;
     var hasMarking = WON.cart.list().some(function (i) { return i.marking || i.id === 'marking-kit'; });
+    var isNext = !!(selectedSlotData && selectedSlotData.next);
     order = {
       code: makeCode(),
       slot: selectedSlot,
       items: WON.cart.count(),
       total: WON.cart.total(),
+      next: isNext,
       at: new Date().toISOString()
     };
     document.querySelector('[data-ticket-slot]').textContent = selectedSlot;
     document.querySelector('[data-ticket-items]').textContent = order.items + '건';
     document.querySelector('[data-ticket-total]').textContent = WON.formatPrice(order.total);
+    var lead = document.querySelector('[data-ticket-lead]');
+    if (lead) {
+      lead.textContent = isNext
+        ? '12월 23일 수요일 19:00, 장충체육관 1층 로비 픽업 데스크. 다음 홈경기 수령 예약으로 접수되었습니다.'
+        : WON.GAME.dateLabel + ' ' + WON.GAME.time + ', 장충체육관 1층 로비 픽업 데스크';
+    }
     document.getElementById('ticketCode').textContent = order.code;
     drawQr(order.code);
 
@@ -153,6 +192,7 @@
     document.querySelector('[data-step="1"]').classList.add('is-active');
     document.querySelector('[data-step="2"]').classList.remove('is-done');
     selectedSlot = null;
+    selectedSlotData = null;
     agree.checked = false;
     var mkLink = document.getElementById('markingLink');
     if (mkLink) mkLink.hidden = true;
@@ -162,22 +202,37 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  function syncPhase() {
+    var cur = sc();
+    document.querySelectorAll('[data-scenario]').forEach(function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-scenario') === cur.id ? 'true' : 'false');
+    });
+    var note = document.querySelector('[data-phase-note]');
+    if (note) note.textContent = cur.open ? cur.clock + ' 기준, ' + cur.tag : '비경기일';
+  }
+
   document.querySelectorAll('[data-scenario]').forEach(function (b) {
-    b.setAttribute('aria-pressed', b.getAttribute('data-scenario') === sc.id ? 'true' : 'false');
     b.addEventListener('click', function () {
       WON.setScenario(b.getAttribute('data-scenario'));
-      document.querySelectorAll('[data-scenario]').forEach(function (x) {
-        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-      });
-      selectedSlot = null;
-      renderSlots();
-      updateSummary();
     });
+  });
+
+  window.addEventListener('won:scenario', function () {
+    syncPhase();
+    selectedSlot = null;
+    selectedSlotData = null;
+    renderSlots();
+    updateSummary();
+  });
+  window.addEventListener('won:cart', function () {
+    renderItems();
+    updateSummary();
   });
 
   agree.addEventListener('change', updateSummary);
   confirmBtn.addEventListener('click', confirm);
 
+  syncPhase();
   renderItems();
   renderSlots();
   updateSummary();

@@ -556,6 +556,34 @@ strong { font-weight: 700; }
 
 .opt-stock { font-size: 11.5px; line-height: 1.6; color: var(--muted); }
 
+.opt-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid #f1ddbe;
+  border-radius: 10px;
+  background: #fffaf2;
+}
+.opt-next-copy { min-width: 0; }
+.opt-next-copy strong { display: block; font-size: 12px; font-weight: 700; color: #8a520d; }
+.opt-next-copy span { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.5; color: #a06a25; }
+.opt-alert {
+  flex: none;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid #e6c898;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a520d;
+  white-space: nowrap;
+}
+.opt-alert:hover { background: #fff3df; }
+.opt-alert[aria-pressed='true'] { border-color: #b9dfcd; background: #ecf7f1; color: var(--ok); }
+
 .opt-foot {
   display: flex;
   align-items: center;
@@ -586,6 +614,80 @@ strong { font-weight: 700; }
   .opt-body { padding: 16px 16px 4px; }
   .opt-foot { padding: 13px 16px; }
   .opt-foot .btn { min-width: 0; flex: 1; }
+}
+
+
+/* ---------- match-day phase bar (goods, pickup) ---------- */
+
+.phase-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.phase-bar-label {
+  flex: none;
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.phase-chips {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+}
+
+.phase-chips button {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.phase-chips button:hover { color: var(--ink); background: var(--surface-2); }
+
+.phase-chips button[aria-pressed='true'] {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(6, 54, 113, 0.18);
+}
+
+.phase-note {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .phase-bar { flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; }
+  .phase-bar-label { border-right: 0; padding-right: 0; order: 1; }
+  .phase-note { order: 2; }
+  .phase-chips {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+  }
+  .phase-chips::-webkit-scrollbar { display: none; }
+  .phase-chips button { flex: none; }
 }
 
 /* ---------- responsive ---------- */

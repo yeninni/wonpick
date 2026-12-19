@@ -1,71 +1,185 @@
-/* WONPICK shared store data, scenario state, and pickup cart. No build step. */
+/* WONPICK shared store data, match-day scenario state, and pickup cart. No build step. */
 (function () {
   'use strict';
 
   var SCENARIO_KEY = 'wonpick.scenario';
   var CART_KEY = 'wonpick.cart';
+  var ALERT_KEY = 'wonpick.alerts';
 
+  /* 다음 홈경기: 2026-27 V-리그 남자부 12월 23일(수) 19:00, 장충체육관, 한국전력 빅스톰전 */
   var GAME = {
-    date: '2026-12-19',
-    dateLabel: '12월 19일 토요일',
-    shortDate: '12.19 SAT',
-    time: '14:00',
+    date: '2026-12-23',
+    dateLabel: '12월 23일 수요일',
+    shortDate: '12.23 WED',
+    time: '19:00',
+    openTime: '17:00',
+    orderClose: '18:30',
     venue: '서울 장충체육관',
     home: '우리카드 우리WON',
-    away: 'OK저축은행 읏맨'
+    away: '수원 한국전력 빅스톰',
+    awayShort: '한국전력',
+    round: '3라운드'
   };
 
+  var HOME_GAMES = [
+    { date: '2026-12-23', label: '12.23 (수) 19:00', away: '한국전력 빅스톰', short: '한국전력' },
+    { date: '2026-12-31', label: '12.31 (목) 19:00', away: '현대캐피탈 스카이워커스', short: '현대캐피탈' },
+    { date: '2027-01-07', label: '1.7 (목) 19:00', away: 'KB손해보험 스타즈', short: 'KB손해보험' },
+    { date: '2027-01-10', label: '1.10 (일) 14:00', away: '대한항공 점보스', short: '대한항공' }
+  ];
+
+  var NEXT_GAME_LABEL = '12.31 (목) 19:00';
+
+  /* 경기 당일 시간대별 운영 시나리오. 모든 수치는 제안용 시뮬레이션 값입니다. */
   var SCENARIOS = {
-    calm: {
-      id: 'calm',
-      label: '경기 2시간 전',
-      sub: '여유',
-      clock: '12:00',
-      open: true,
-      avgWait: 2,
-      summary: '12:00 기준 네 구역 모두 운영 중, 평균 대기 2분',
-      note: '경기 시작 2시간 전, 대기 없이 둘러보기 좋은 시간입니다.',
+    pre2: {
+      id: 'pre2', order: 0, phase: 'pre', clock: '17:00', open: true,
+      label: '경기 2시간 전', short: '2시간 전', tag: '여유',
+      avgWait: 2, level: 0,
+      summary: '17:00 굿즈존 오픈. 네 구역 모두 여유롭고 첫 픽업 슬롯 17:30부터 열려 있습니다.',
+      insight: '경기 시작 2시간 전에는 대기가 거의 없습니다. 피팅과 마킹을 지금 접수하면 경기 전에 여유롭게 받을 수 있습니다.',
+      zones: {
+        uniform: { wait: 2, queue: 1 },
+        cheer: { wait: 1, queue: 1 },
+        collab: { wait: 2, queue: 1 },
+        pickup: { wait: 1, queue: 1 }
+      },
       slots: [
-        { t: '12:30', left: 9 },
-        { t: '13:00', left: 7 },
-        { t: '13:30', left: 5 },
-        { t: '16:30', left: 20, after: true }
+        { t: '17:30', left: 12, rec: true },
+        { t: '18:00', left: 10 },
+        { t: '18:30', left: 8 },
+        { t: '19:00', left: 6 },
+        { t: '19:30', left: 14 },
+        { t: '20:00', left: 12 },
+        { t: '20:30', left: 12 },
+        { t: '21:00', left: 10 },
+        { t: '21:30', left: 8 }
       ]
     },
-    rush: {
-      id: 'rush',
-      label: '경기 시작 30분 전',
-      sub: '혼잡',
-      clock: '13:30',
-      open: true,
-      avgWait: 13,
-      summary: '13:30 기준 유니폼 존 대기 16분, 인기 사이즈 품절 임박',
-      note: '경기 직전에는 마킹 접수가 밀립니다. 지금 예약하면 경기 후 픽업이 빠릅니다.',
+    pre1: {
+      id: 'pre1', order: 1, phase: 'pre', clock: '18:00', open: true,
+      label: '경기 1시간 전', short: '1시간 전', tag: '보통',
+      avgWait: 5, level: 1,
+      summary: '18:00 입장이 시작되며 유니폼 존 대기가 6분까지 올라왔습니다. 인기 사이즈는 남은 수량이 적습니다.',
+      insight: '경기 시작 후 시간대(19:30 이후)는 데스크가 한가합니다. 지금 예약하고 경기 시작 직후에 받는 편이 빠릅니다.',
+      zones: {
+        uniform: { wait: 6, queue: 2 },
+        cheer: { wait: 3, queue: 1 },
+        collab: { wait: 5, queue: 2 },
+        pickup: { wait: 3, queue: 1 }
+      },
       slots: [
-        { t: '13:30', left: 0, reason: '마킹 준비 30분이 필요해 마감됐습니다' },
-        { t: '16:30', left: 18, after: true }
+        { t: '17:30', left: 0, passed: true },
+        { t: '18:00', left: 0, passed: true },
+        { t: '18:30', left: 3 },
+        { t: '19:00', left: 1 },
+        { t: '19:30', left: 11, rec: true },
+        { t: '20:00', left: 9 },
+        { t: '20:30', left: 10 },
+        { t: '21:00', left: 8 },
+        { t: '21:30', left: 6 }
+      ]
+    },
+    pre30: {
+      id: 'pre30', order: 2, phase: 'pre', clock: '18:30', open: true,
+      label: '경기 30분 전', short: '30분 전', tag: '혼잡',
+      avgWait: 13, level: 3,
+      summary: '18:30 피크. 유니폼 존 대기 16분, 써드 유니폼과 선수 타월은 오늘 품절입니다.',
+      insight: '온라인 주문이 18:30에 마감됩니다. 지금 예약하면 19:30 이후 슬롯으로 피크를 건너뛸 수 있습니다.',
+      zones: {
+        uniform: { wait: 16, queue: 5 },
+        cheer: { wait: 9, queue: 3 },
+        collab: { wait: 14, queue: 4 },
+        pickup: { wait: 11, queue: 4 }
+      },
+      slots: [
+        { t: '17:30', left: 0, passed: true },
+        { t: '18:00', left: 0, passed: true },
+        { t: '18:30', left: 0, passed: true },
+        { t: '19:00', left: 0, reason: '준비 30분이 필요해 마감됐습니다' },
+        { t: '19:30', left: 9, rec: true },
+        { t: '20:00', left: 7 },
+        { t: '20:30', left: 8 },
+        { t: '21:00', left: 5 },
+        { t: '21:30', left: 4 }
+      ]
+    },
+    break: {
+      id: 'break', order: 3, phase: 'live', clock: '19:50', open: true,
+      label: '세트 간 휴식', short: '세트 휴식', tag: '몰림',
+      avgWait: 10, level: 2,
+      summary: '19:50 세트 브레이크. 콘세션으로 인파가 몰려 콜라보 존 12분, 응원용품 존 7분입니다.',
+      insight: '휴식 시간에는 현장 구매가 몰립니다. 픽업 예약자는 20:30 이후 슬롯을 쓰면 줄을 서지 않습니다.',
+      zones: {
+        uniform: { wait: 11, queue: 4 },
+        cheer: { wait: 7, queue: 3 },
+        collab: { wait: 12, queue: 4 },
+        pickup: { wait: 8, queue: 2 }
+      },
+      slots: [
+        { t: '17:30', left: 0, passed: true },
+        { t: '18:00', left: 0, passed: true },
+        { t: '18:30', left: 0, passed: true },
+        { t: '19:00', left: 0, passed: true },
+        { t: '19:30', left: 0, passed: true },
+        { t: '20:00', left: 2 },
+        { t: '20:30', left: 10, rec: true },
+        { t: '21:00', left: 6 },
+        { t: '21:30', left: 5 }
+      ]
+    },
+    after: {
+      id: 'after', order: 4, phase: 'post', clock: '21:05', open: true,
+      label: '경기 종료 후', short: '종료 후', tag: '마감 임박',
+      avgWait: 5, level: 1,
+      summary: '21:05 경기 종료. 픽업 데스크는 22:00까지 연장 운영하고, 인기 상품은 오늘 재고가 마감됐습니다.',
+      insight: '종료 후에는 픽업 데스크가 가장 바쁩니다. 21:30 이후 슬롯으로 예약하면 대기 없이 받아 갈 수 있습니다.',
+      zones: {
+        uniform: { wait: 4, queue: 2 },
+        cheer: { wait: 5, queue: 2 },
+        collab: { wait: 3, queue: 1 },
+        pickup: { wait: 9, queue: 3 }
+      },
+      slots: [
+        { t: '17:30', left: 0, passed: true },
+        { t: '18:00', left: 0, passed: true },
+        { t: '18:30', left: 0, passed: true },
+        { t: '19:00', left: 0, passed: true },
+        { t: '19:30', left: 0, passed: true },
+        { t: '20:00', left: 0, passed: true },
+        { t: '20:30', left: 0, passed: true },
+        { t: '21:00', left: 0, passed: true },
+        { t: '21:30', left: 5, rec: true },
+        { t: '22:00', left: 9 }
       ]
     },
     closed: {
-      id: 'closed',
-      label: '비경기일',
-      sub: '팝업 대기',
-      clock: '10:00',
-      open: false,
-      avgWait: 0,
-      summary: '비경기일, 다음 홈경기 12.19 12:00에 굿즈존이 열립니다',
-      note: '경기일이 아니면 현장 판매를 하지 않습니다. 다음 경기 수령으로 미리 예약할 수 있습니다.',
+      id: 'closed', order: 5, phase: 'off', clock: '10:00', open: false,
+      label: '비경기일', short: '비경기일', tag: '팝업 대기',
+      avgWait: 0, level: 0,
+      summary: '비경기일에는 팝업 굿즈존을 운영하지 않습니다. 다음 홈경기 12.23 17:00에 열립니다.',
+      insight: '비경기일에도 온라인으로 미리 예약해 두면 다음 홈경기 당일 픽업 데스크에서 바로 받을 수 있습니다.',
+      zones: {
+        uniform: { wait: 0, queue: 0 },
+        cheer: { wait: 0, queue: 0 },
+        collab: { wait: 0, queue: 0 },
+        pickup: { wait: 0, queue: 0 }
+      },
       slots: [
-        { t: '12.19 12:30', left: 12, next: true },
-        { t: '12.19 13:00', left: 12, next: true },
-        { t: '12.19 16:30', left: 20, next: true, after: true }
+        { t: '12.23 17:30', left: 12, next: true, rec: true },
+        { t: '12.23 18:00', left: 10, next: true },
+        { t: '12.23 19:30', left: 14, next: true },
+        { t: '12.23 20:00', left: 12, next: true },
+        { t: '12.23 21:00', left: 10, next: true }
       ]
     }
   };
 
+  var SCENARIO_ORDER = ['pre2', 'pre1', 'pre30', 'break', 'after'];
+
   var PLAYERS = [
-    { no: 2, name: '한태준', pos: '세터' },
-    { no: 99, name: '김지한', pos: '아웃사이드 히터' },
+    { no: 2, name: '한태준', pos: '세터', towel: true },
+    { no: 99, name: '김지한', pos: '아웃사이드 히터', towel: true },
     { no: 13, name: '비예나', pos: '아포짓' },
     { no: 20, name: '아라우조', pos: '아포짓' },
     { no: 7, name: '박진우', pos: '미들블로커', role: '부주장' },
@@ -151,30 +265,42 @@
   ];
 
   var STOCK = {
-    'auth-home': { calm: ['ok', '재고 18벌'], rush: ['low', 'L, XL 1벌'], closed: ['reserve', '다음 경기일 수령'] },
-    'auth-away': { calm: ['ok', '재고 12벌'], rush: ['low', 'M, L 1벌'], closed: ['reserve', '다음 경기일 수령'] },
-    'third-seoul': { calm: ['low', '재고 4벌'], rush: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
-    'replica-home': { calm: ['ok', '재고 26벌'], rush: ['low', 'XL 2벌'], closed: ['reserve', '다음 경기일 수령'] },
-    'replica-away': { calm: ['ok', '재고 15벌'], rush: ['ok', '재고 8벌'], closed: ['reserve', '다음 경기일 수령'] },
-    'marking-kit': { calm: ['ok', '접수 원활'], rush: ['low', '대기 16분'], closed: ['reserve', '다음 경기일 접수'] },
-    'cheer-stick': { calm: ['ok', '재고 40개'], rush: ['low', '재고 6개'], closed: ['reserve', '다음 경기일 수령'] },
-    'knit-muffler': { calm: ['ok', '재고 22개'], rush: ['low', '재고 3개'], closed: ['reserve', '다음 경기일 수령'] },
-    'emblem-towel': { calm: ['ok', '재고 34개'], rush: ['ok', '재고 11개'], closed: ['reserve', '다음 경기일 수령'] },
-    'player-towel': { calm: ['low', '각 4개'], rush: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
-    'hand-towel': { calm: ['ok', '재고 60개'], rush: ['ok', '재고 24개'], closed: ['reserve', '다음 경기일 수령'] },
-    'xmas-jersey': { calm: ['ok', '재고 9벌'], rush: ['low', 'M 1벌'], closed: ['reserve', '다음 경기일 수령'] },
-    'varsity': { calm: ['ok', '재고 7벌'], rush: ['low', 'L 1벌'], closed: ['reserve', '다음 경기일 수령'] },
-    'phone-case': { calm: ['ok', '오늘 18건'], rush: ['low', '오늘 2건'], closed: ['reserve', '다음 경기일 출력'] }
+    'auth-home': { pre2: ['ok', '재고 18벌'], pre1: ['ok', '재고 14벌'], pre30: ['low', 'L, XL 1벌'], break: ['low', '95, 100 2벌'], after: ['low', '100 3벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'auth-away': { pre2: ['ok', '재고 12벌'], pre1: ['ok', '재고 11벌'], pre30: ['low', 'M, L 1벌'], break: ['ok', '재고 6벌'], after: ['ok', '재고 5벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'third-seoul': { pre2: ['low', '재고 4벌'], pre1: ['low', '재고 3벌'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'replica-home': { pre2: ['ok', '재고 26벌'], pre1: ['ok', '재고 22벌'], pre30: ['low', 'XL 2벌'], break: ['ok', '재고 9벌'], after: ['ok', '재고 7벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'replica-away': { pre2: ['ok', '재고 15벌'], pre1: ['ok', '재고 14벌'], pre30: ['ok', '재고 8벌'], break: ['ok', '재고 6벌'], after: ['ok', '재고 5벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'marking-kit': { pre2: ['ok', '접수 원활'], pre1: ['ok', '대기 4분'], pre30: ['low', '대기 16분'], break: ['low', '대기 12분'], after: ['ok', '대기 3분'], closed: ['reserve', '다음 경기일 접수'] },
+    'cheer-stick': { pre2: ['ok', '재고 40개'], pre1: ['ok', '재고 34개'], pre30: ['low', '재고 6개'], break: ['low', '재고 4개'], after: ['low', '재고 3개'], closed: ['reserve', '다음 경기일 수령'] },
+    'knit-muffler': { pre2: ['ok', '재고 22개'], pre1: ['ok', '재고 18개'], pre30: ['low', '재고 3개'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'emblem-towel': { pre2: ['ok', '재고 34개'], pre1: ['ok', '재고 30개'], pre30: ['ok', '재고 11개'], break: ['ok', '재고 8개'], after: ['ok', '재고 6개'], closed: ['reserve', '다음 경기일 수령'] },
+    'player-towel': { pre2: ['low', '각 4개'], pre1: ['low', '각 2개'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'hand-towel': { pre2: ['ok', '재고 60개'], pre1: ['ok', '재고 52개'], pre30: ['ok', '재고 24개'], break: ['ok', '재고 18개'], after: ['ok', '재고 15개'], closed: ['reserve', '다음 경기일 수령'] },
+    'xmas-jersey': { pre2: ['ok', '재고 9벌'], pre1: ['ok', '재고 8벌'], pre30: ['low', 'M 1벌'], break: ['low', 'M 1벌'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'varsity': { pre2: ['ok', '재고 7벌'], pre1: ['ok', '재고 6벌'], pre30: ['low', 'L 1벌'], break: ['low', 'L 1벌'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'phone-case': { pre2: ['ok', '오늘 18건'], pre1: ['ok', '오늘 14건'], pre30: ['low', '오늘 2건'], break: ['low', '오늘 1건'], after: ['out', '오늘 마감'], closed: ['reserve', '다음 경기일 출력'] }
   };
 
+  /* 시간대별 사이즈 잔여. 값이 없는 사이즈는 재고가 충분한 것으로 본다. */
   var SIZE_STOCK = {
-    rush: {
-      'auth-home': { '100': 1, '105': 0, '110': 0 },
+    pre30: {
+      'auth-home': { '95': 2, '100': 1, '105': 0, '110': 0 },
       'auth-away': { '95': 1, '100': 1, '105': 0, '110': 0 },
-      'replica-home': { '105': 2, '110': 0 },
+      'replica-home': { '95': 4, '100': 3, '105': 2, '110': 0 },
       'xmas-jersey': { '95': 0, '100': 1, '105': 0, '110': 0 }
     },
-    closed: {}
+    break: {
+      'auth-home': { '95': 1, '100': 2, '105': 0, '110': 0 },
+      'auth-away': { '95': 2, '100': 1, '105': 0, '110': 1 },
+      'replica-home': { '95': 1, '100': 1, '105': 1, '110': 0 },
+      'xmas-jersey': { '95': 0, '100': 1, '105': 0, '110': 0 }
+    },
+    after: {
+      'auth-home': { '95': 1, '100': 2, '105': 1, '110': 0 },
+      'auth-away': { '95': 1, '100': 1, '105': 1, '110': 0 },
+      'replica-home': { '95': 1, '100': 2, '105': 1, '110': 1 },
+      'xmas-jersey': { '95': 0, '100': 0, '105': 0, '110': 0 }
+    }
   };
 
   var ZONES = [
@@ -212,6 +338,13 @@
     }
   ];
 
+  var LEVELS = [
+    { id: 0, label: '여유', color: '#dff3ea' },
+    { id: 1, label: '보통', color: '#dbeeff' },
+    { id: 2, label: '혼잡', color: '#ffe8c9' },
+    { id: 3, label: '매우 혼잡', color: '#ffdcd6' }
+  ];
+
   function read(key, fallback) {
     try {
       var raw = window.localStorage.getItem(key);
@@ -229,8 +362,10 @@
     }
   }
 
-  var scenario = SCENARIOS[read(SCENARIO_KEY, 'calm')] ? read(SCENARIO_KEY, 'calm') : 'calm';
+  var savedScenario = read(SCENARIO_KEY, 'pre2');
+  var scenario = SCENARIOS[savedScenario] ? savedScenario : 'pre2';
   var cart = read(CART_KEY, []);
+  var alerts = read(ALERT_KEY, []);
 
   function emit(name, detail) {
     try {
@@ -259,8 +394,8 @@
   }
 
   function stockFor(product, sc) {
-    var set = STOCK[product.id] || { calm: ['ok', '재고 있음'], rush: ['ok', '재고 있음'], closed: ['reserve', '다음 경기일 수령'] };
-    var row = set[sc || scenario] || set.calm;
+    var set = STOCK[product.id] || { pre2: ['ok', '재고 있음'], closed: ['reserve', '다음 경기일 수령'] };
+    var row = set[sc || scenario] || set.pre2 || ['ok', '재고 있음'];
     return { state: row[0], label: row[1] };
   }
 
@@ -270,12 +405,34 @@
     return Object.prototype.hasOwnProperty.call(map, size) ? map[size] : null;
   }
 
+  function zoneState(zoneId, sc) {
+    var s = (sc && SCENARIOS[sc.id] ? sc : currentScenario());
+    var z = s.zones[zoneId] || { wait: 0, queue: 0 };
+    var levelOf = z.wait <= 1 ? 0 : z.wait <= 5 ? 1 : z.wait <= 10 ? 2 : 3;
+    return { wait: s.open ? z.wait : 0, queue: s.open ? z.queue : 0, level: s.open ? levelOf : -1 };
+  }
+
+  function levelOfWait(wait) {
+    if (wait <= 1) return 0;
+    if (wait <= 5) return 1;
+    if (wait <= 10) return 2;
+    return 3;
+  }
+
+  function recommendedSlot(sc) {
+    var s = sc || currentScenario();
+    var list = s.slots || [];
+    for (var i = 0; i < list.length; i++) if (list[i].rec) return list[i];
+    for (var j = 0; j < list.length; j++) if (!list[j].passed && list[j].left > 0) return list[j];
+    return null;
+  }
+
   function markingPrice() {
     return 20000;
   }
 
   function itemKey(item) {
-    return [item.id, item.size || '-', item.player || '-'].join('__');
+    return [item.id, item.size || '-', item.player || '-', item.next ? 'next' : 'today'].join('__');
   }
 
   function itemPrice(item) {
@@ -306,6 +463,7 @@
         size: item.size || '단일',
         player: item.player || '',
         marking: !!item.marking,
+        next: !!item.next,
         qty: Math.min(9, qty)
       });
     }
@@ -342,8 +500,24 @@
     return cart.reduce(function (n, i) { return n + itemPrice(i) * i.qty; }, 0);
   }
 
+  function hasNextItem() {
+    return cart.some(function (i) { return i.next; });
+  }
+
   function formatPrice(n) {
     return Number(n).toLocaleString('ko-KR') + '원';
+  }
+
+  function isAlerted(id) {
+    return alerts.indexOf(id) >= 0;
+  }
+
+  function toggleAlert(id) {
+    if (isAlerted(id)) alerts = alerts.filter(function (x) { return x !== id; });
+    else alerts.push(id);
+    write(ALERT_KEY, alerts);
+    emit('won:alerts', alerts);
+    return isAlerted(id);
   }
 
   var toastTimer = null;
@@ -369,14 +543,21 @@
 
   window.WON = {
     GAME: GAME,
+    HOME_GAMES: HOME_GAMES,
+    NEXT_GAME_LABEL: NEXT_GAME_LABEL,
     SCENARIOS: SCENARIOS,
+    SCENARIO_ORDER: SCENARIO_ORDER,
     PLAYERS: PLAYERS,
     PRODUCTS: PRODUCTS,
     ZONES: ZONES,
+    LEVELS: LEVELS,
     currentScenario: currentScenario,
     setScenario: setScenario,
     stockFor: stockFor,
     sizeStock: sizeStock,
+    zoneState: zoneState,
+    levelOfWait: levelOfWait,
+    recommendedSlot: recommendedSlot,
     productById: productById,
     playerByName: playerByName,
     markingPrice: markingPrice,
@@ -388,10 +569,12 @@
       clear: clear,
       count: cartCount,
       total: cartTotal,
+      hasNextItem: hasNextItem,
       itemKey: itemKey,
       itemPrice: itemPrice,
       itemLabel: itemLabel
     },
+    alerts: { isAlerted: isAlerted, toggle: toggleAlert },
     formatPrice: formatPrice,
     toast: toast
   };

@@ -22,9 +22,9 @@
 
   function stockText(product, sc) {
     var st = WON.stockFor(product, sc.id);
-    if (st.state === 'out') return '오늘 현장 재고가 없습니다. 다음 경기일 수령으로 예약할 수 있습니다.';
+    if (st.state === 'out') return '오늘 현장 재고가 없습니다. 다음 홈경기 ' + WON.NEXT_GAME_LABEL + ' 수령으로 예약할 수 있습니다.';
     if (st.state === 'low') return st.label + ' 남았습니다. 사이즈를 먼저 고르는 편이 좋습니다.';
-    if (st.state === 'reserve') return '비경기일입니다. 다음 홈경기 수령으로 예약합니다.';
+    if (st.state === 'reserve') return '비경기일입니다. 다음 홈경기 ' + WON.GAME.dateLabel + ' ' + WON.GAME.time + ' 수령으로 예약합니다.';
     return st.label + ', 픽업 데스크에서 바로 받을 수 있습니다.';
   }
 
@@ -43,6 +43,7 @@
     var qty = 1;
     var stockState = WON.stockFor(product, sc.id).state;
     var outToday = stockState === 'out';
+    var nextGame = outToday || stockState === 'reserve';
 
     var html = '';
     html += '<button type="button" class="opt-close" aria-label="닫기"><span aria-hidden="true">&times;</span></button>';
@@ -100,6 +101,14 @@
 
     html += '<div class="opt-field opt-qty"><span class="opt-label">수량</span><div class="stepper"><button type="button" data-qty="-1" aria-label="수량 줄이기">−</button><output id="opt-qty">1</output><button type="button" data-qty="1" aria-label="수량 늘리기">+</button></div></div>';
     html += '<p class="opt-stock">' + stockText(product, sc) + '</p>';
+    if (nextGame) {
+      var alerted = WON.alerts.isAlerted(product.id);
+      html += '<div class="opt-next">';
+      html += '<div class="opt-next-copy"><strong>' + (outToday ? '다음 홈경기 입고 예약' : '비경기일 예약') + '</strong>';
+      html += '<span>' + WON.GAME.dateLabel + ' ' + WON.GAME.time + ', ' + WON.GAME.venue + ' ' + WON.GAME.away + '전</span></div>';
+      html += '<button type="button" class="opt-alert" id="opt-alert" aria-pressed="' + (alerted ? 'true' : 'false') + '">' + (alerted ? '입고 알림 신청됨' : '입고 알림 받기') + '</button>';
+      html += '</div>';
+    }
     html += '</div>';
 
     html += '<div class="opt-foot"><div class="opt-total"><span>합계</span><strong id="opt-total">' + WON.formatPrice(product.price) + '</strong></div>';
@@ -166,15 +175,25 @@
         refresh();
       });
     });
+    var alertBtn = sheet.querySelector('#opt-alert');
+    if (alertBtn) {
+      alertBtn.addEventListener('click', function () {
+        var on = WON.alerts.toggle(product.id);
+        alertBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        alertBtn.textContent = on ? '입고 알림 신청됨' : '입고 알림 받기';
+        WON.toast(on ? '다음 홈경기 입고 알림을 신청했습니다' : '입고 알림을 해제했습니다');
+      });
+    }
     sheet.querySelector('#opt-add').addEventListener('click', function () {
       WON.cart.add({
         id: product.id,
         size: selectedSize || singleSize || '단일',
         player: (product.marking && marking) || product.playerPick || playerChoices ? selectedPlayer : '',
         marking: !!(product.marking && marking),
+        next: nextGame,
         qty: qty
       });
-      WON.toast('장바구니에 담았습니다');
+      WON.toast(nextGame ? '다음 홈경기 수령으로 담았습니다' : '장바구니에 담았습니다');
       close();
     });
 

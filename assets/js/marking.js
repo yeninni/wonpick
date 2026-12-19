@@ -7,9 +7,9 @@
 
   // 데모용 주문 큐. 실제 주문이 없으면 이 표본을 보여 준다.
   var SEED = [
-    { code: 'WON-1219-2351', player: '김지한', no: 99, size: '100', qty: 1 },
-    { code: 'WON-1219-5101', player: '한태준', no: 2, size: '95', qty: 1 },
-    { code: 'WON-1219-7742', player: '박진우', no: 7, size: '105', qty: 2 }
+    { code: 'WON-1223-2351', player: '김지한', no: 99, size: '100', qty: 1 },
+    { code: 'WON-1223-5101', player: '한태준', no: 2, size: '95', qty: 1 },
+    { code: 'WON-1223-7742', player: '박진우', no: 7, size: '105', qty: 2 }
   ];
 
   var WORK_MIN = 15;   // 마킹 1건 작업 시간

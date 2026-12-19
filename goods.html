@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>굿즈 목록 | WONPICK</title>
-<meta name="description" content="26/27 유니폼, 응원용품, 무신사 윈터 콜렉션, 픽스팟 폰케이스까지. 장충 픽업으로 담아 보세요.">
+<meta name="description" content="26/27 유니폼, 응원용품, 무신사 윈터 콜렉션, 픽스팟 폰케이스까지. 시간대별 재고를 확인하고 장충 픽업으로 담아 보세요.">
 <meta name="theme-color" content="#063671">
 <meta property="og:type" content="website">
 <meta property="og:title" content="굿즈 목록 | WONPICK">
-<meta property="og:description" content="26/27 유니폼, 응원용품, 무신사 윈터 콜렉션, 픽스팟 폰케이스까지. 장충 픽업으로 담아 보세요.">
+<meta property="og:description" content="26/27 유니폼, 응원용품, 무신사 윈터 콜렉션, 픽스팟 폰케이스까지. 시간대별 재고를 확인하고 장충 픽업으로 담아 보세요.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="assets/fonts/nanum/NanumSquareNeo-dEb.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/fonts/nanum/NanumSquareNeo-bRg.woff2" type="font/woff2" crossorigin>
@@ -46,39 +46,68 @@
       <div>
         <p class="eyebrow">GOODS CATALOG</p>
         <h1>굿즈 목록</h1>
-        <p class="desc">경기일 현장 재고와 온라인 재고를 함께 표시합니다. 담아 둔 상품은 장충 픽업에서 수령 시간을 예약할 수 있습니다.</p>
+        <p class="desc">12월 23일 한국전력전 기준, 시간대별 현장 재고를 함께 표시합니다. 선수와 사이즈로 찾고, 담아 둔 상품은 장충 픽업에서 수령 시간을 예약할 수 있습니다.</p>
       </div>
       <div class="catalog-status">
         <span class="catalog-count" data-catalog-count>14종</span>
-        <span class="catalog-time" data-catalog-time>12:00 기준</span>
+        <span class="catalog-time" data-catalog-time>17:00 기준</span>
       </div>
     </div>
   </section>
 
   <section class="wrap">
-    <div class="stock-sim" aria-label="재고 시뮬레이션 설정">
-      <span class="stock-sim-label">재고 시뮬레이션</span>
-      <div class="seg" role="group" aria-label="운영 상황 선택">
-        <button type="button" data-scenario="calm" aria-pressed="true">경기 2시간 전</button>
-        <button type="button" data-scenario="rush" aria-pressed="false">경기 30분 전</button>
+    <div class="phase-bar" aria-label="경기 당일 시간대 선택">
+      <span class="phase-bar-label">시간대별 재고</span>
+      <div class="phase-chips" role="group" aria-label="운영 시간대 선택">
+        <button type="button" data-scenario="pre2" aria-pressed="true">17:00 2시간 전</button>
+        <button type="button" data-scenario="pre1" aria-pressed="false">18:00 1시간 전</button>
+        <button type="button" data-scenario="pre30" aria-pressed="false">18:30 30분 전</button>
+        <button type="button" data-scenario="break" aria-pressed="false">19:50 세트 휴식</button>
+        <button type="button" data-scenario="after" aria-pressed="false">21:05 종료 후</button>
         <button type="button" data-scenario="closed" aria-pressed="false">비경기일</button>
       </div>
-      <span class="stock-sim-note" data-stock-note>12:00 기준 재고</span>
+      <span class="phase-note" data-stock-note>17:00 기준 재고</span>
     </div>
   </section>
 
   <section class="wrap goods-layout">
     <div class="goods-main">
-      <div class="filter-bar" role="group" aria-label="카테고리 필터">
-        <button type="button" data-filter="all" aria-pressed="true">전체 <span>14</span></button>
-        <button type="button" data-filter="uniform" aria-pressed="false">유니폼 <span>5</span></button>
-        <button type="button" data-filter="cheer" aria-pressed="false">응원용품 <span>5</span></button>
-        <button type="button" data-filter="collab" aria-pressed="false">콜라보 <span>2</span></button>
-        <button type="button" data-filter="custom" aria-pressed="false">커스텀 <span>1</span></button>
-        <button type="button" data-filter="marking" aria-pressed="false">마킹 <span>1</span></button>
+      <div class="filter-tools">
+        <div class="filter-bar" role="group" aria-label="카테고리 필터">
+          <button type="button" data-filter="all" aria-pressed="true">전체 <span data-cat-count="all">14</span></button>
+          <button type="button" data-filter="uniform" aria-pressed="false">유니폼 <span data-cat-count="uniform">5</span></button>
+          <button type="button" data-filter="cheer" aria-pressed="false">응원용품 <span data-cat-count="cheer">5</span></button>
+          <button type="button" data-filter="collab" aria-pressed="false">콜라보 <span data-cat-count="collab">2</span></button>
+          <button type="button" data-filter="custom" aria-pressed="false">커스텀 <span data-cat-count="custom">1</span></button>
+          <button type="button" data-filter="marking" aria-pressed="false">마킹 <span data-cat-count="marking">1</span></button>
+        </div>
+        <div class="filter-selects">
+          <label class="filter-select"><span>선수</span>
+            <select id="filterPlayer" aria-label="선수로 찾기">
+              <option value="">전체 선수</option>
+            </select>
+          </label>
+          <label class="filter-select"><span>사이즈</span>
+            <select id="filterSize" aria-label="사이즈로 찾기">
+              <option value="">전체 사이즈</option>
+              <option value="90">90</option>
+              <option value="95">95</option>
+              <option value="100">100</option>
+              <option value="105">105</option>
+              <option value="110">110</option>
+            </select>
+          </label>
+          <button type="button" class="filter-reset" id="filterReset" hidden>조건 초기화</button>
+        </div>
       </div>
+      <p class="filter-result" data-filter-result aria-live="polite"></p>
       <div class="goods-grid" id="goodsGrid"></div>
-      <p class="grid-note">표시된 재고는 시뮬레이션 값입니다. 품절 상품은 다음 경기일 수령으로 예약할 수 있습니다.</p>
+      <div class="goods-empty" id="goodsEmpty" hidden>
+        <strong>조건에 맞는 상품이 없습니다.</strong>
+        <p>선수나 사이즈 조건을 바꾸거나 조건 초기화를 눌러 보세요.</p>
+        <button type="button" class="btn btn-outline btn-sm" data-reset-filter>조건 초기화</button>
+      </div>
+      <p class="grid-note">표시된 재고는 시간대별 시뮬레이션 값입니다. 오늘 품절된 상품은 다음 홈경기(12.31 목 19:00) 수령으로 예약하거나 입고 알림을 신청할 수 있습니다.</p>
     </div>
 
     <aside class="cart-panel card" id="cartPanel" aria-label="픽업 장바구니">
@@ -116,7 +145,7 @@
       <p class="footer-brand">WONPICK</p>
       <p class="footer-copy">서울 우리카드 우리WON 배구단 굿즈존과 픽업 서비스 제안</p>
     </div>
-    <p class="footer-note">본 사이트는 제안용 시뮬레이션입니다. 실제 결제와 상품 수령은 이루어지지 않습니다. 상품명과 가격은 KOVO 스토어 공개 정보를 기준으로 했고, 예상가로 표시한 상품은 제안 단계의 가정입니다.</p>
+    <p class="footer-note">본 사이트는 제안용 시뮬레이션입니다. 실제 결제와 상품 수령은 이루어지지 않습니다. 상품명과 가격은 KOVO 스토어 공개 정보를 기준으로 했고, 예상가로 표시한 상품과 재고 수치는 제안 단계의 가정입니다.</p>
   </div>
 </footer>
 
