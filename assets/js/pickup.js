@@ -116,7 +116,11 @@
     if (nextEl) {
       var nc = nextCount();
       nextEl.hidden = !(nc > 0 || (selectedSlotData && selectedSlotData.next));
-      if (!nextEl.hidden) nextEl.textContent = '다음 홈경기(12.31 목 19:00) 수령 상품은 다음 경기일 픽업으로 접수됩니다.';
+      if (!nextEl.hidden) {
+        var slotIsNext = !!(selectedSlotData && selectedSlotData.next);
+        var nextLabel = (nc > 0 && !slotIsNext) ? '다음 홈경기(12.31 목 19:00)' : '다음 홈경기(12.23 수 19:00)';
+        nextEl.textContent = nextLabel + ' 수령 상품은 다음 경기일 픽업으로 접수됩니다.';
+      }
     }
 
     var step2 = document.querySelector('[data-step="2"]');
