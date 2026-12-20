@@ -48,7 +48,7 @@
     var html = '';
     html += '<button type="button" class="opt-close" aria-label="닫기"><span aria-hidden="true">&times;</span></button>';
     html += '<div class="opt-head">';
-    html += '<div class="opt-art">' + WONArt.render(product, { number: options.number, name: options.player }) + '</div>';
+    html += '<div class="opt-art">' + WONArt.render(product, { player: selectedPlayer, eager: true }) + '</div>';
     html += '<div class="opt-head-copy">';
     html += '<p class="eyebrow">' + catName(product.cat) + '</p>';
     html += '<h3>' + product.name + '</h3>';
@@ -58,7 +58,8 @@
 
     html += '<div class="opt-body">';
     if (hasSizes) {
-      html += '<div class="opt-field"><span class="opt-label">사이즈</span><div class="size-chips" role="group" aria-label="사이즈 선택">';
+      var sizeLabel = product.playerPick ? '유니폼 종류' : '사이즈';
+      html += '<div class="opt-field"><span class="opt-label">' + sizeLabel + '</span><div class="size-chips" role="group" aria-label="' + sizeLabel + ' 선택">';
       product.sizes.forEach(function (s) {
         var left = WON.sizeStock(product, s, sc.id);
         // 오늘 품절이면 다음 경기일 예약으로 담을 수 있게 사이즈는 열어 둔다
@@ -135,6 +136,13 @@
       addBtn.textContent = needSize ? '사이즈를 선택하세요' : needPlayer ? '선수를 선택하세요' : (outToday || stockState === 'reserve' ? '다음 경기일 예약' : '장바구니 담기');
       var wrap = sheet.querySelector('#opt-player-wrap');
       if (wrap) wrap.classList.toggle('is-off', !marking);
+      if (product.playerImages) {
+        var artImg = sheet.querySelector('.opt-art img');
+        if (artImg) {
+          artImg.src = WONArt.src(product, { player: selectedPlayer });
+          artImg.alt = WONArt.alt(product, { player: selectedPlayer });
+        }
+      }
     }
 
     sheet.querySelector('.opt-close').addEventListener('click', close);
@@ -203,7 +211,7 @@
   }
 
   function catName(cat) {
-    return { uniform: '유니폼', marking: '마킹', cheer: '응원용품', collab: '콜라보', custom: '커스텀' }[cat] || '상품';
+    return { uniform: '유니폼', marking: '마킹', cheer: '응원용품', goods: '굿즈·소품', collab: '콜라보' }[cat] || '상품';
   }
 
   window.WONOptions = { open: open };

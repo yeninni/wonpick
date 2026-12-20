@@ -100,13 +100,15 @@
 .goods-art {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: linear-gradient(180deg, #f6faff, #eef6fe);
+  background: #fff;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
-.goods-art svg { display: block; width: 100%; height: 100%; transition: transform .3s ease; }
-.goods-card:hover .goods-art svg { transform: scale(1.03); }
+.goods-art svg,
+.goods-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .3s ease; }
+.goods-card:hover .goods-art img,
+.goods-card:hover .goods-art svg { transform: scale(1.035); }
 
 .goods-badges {
   position: absolute;
@@ -223,10 +225,11 @@
   height: 44px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fbfcfd;
+  background: #fff;
   overflow: hidden;
 }
-.cart-art svg { width: 100%; height: 100%; display: block; }
+.cart-art svg,
+.cart-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
 .cart-copy { min-width: 0; }
 .cart-copy strong {
@@ -495,6 +498,7 @@
 .goods-empty .btn { margin-top: 14px; }
 
 .goods-badge.is-out { border-color: #f3d3ce; background: #fdf1ef; color: var(--alert); }
+.goods-card.is-out .goods-art img,
 .goods-card.is-out .goods-art svg { opacity: .74; }
 .goods-alert {
   margin-top: 8px;

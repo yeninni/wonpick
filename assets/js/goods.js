@@ -9,13 +9,12 @@
   var playerFilter = '';
   var sizeFilter = '';
 
-  var CAT = { uniform: '유니폼', marking: '마킹', cheer: '응원용품', collab: '콜라보', custom: '커스텀' };
-  var CATS = ['uniform', 'cheer', 'collab', 'custom', 'marking'];
+  var CAT = { uniform: '유니폼', marking: '마킹', cheer: '응원용품', goods: '굿즈·소품', collab: '콜라보' };
+  var CATS = ['uniform', 'cheer', 'goods', 'collab', 'marking'];
 
   function metaLine(p) {
-    if (p.id === 'phone-case') return '기종 4종, 현장 출력 20분';
-    if (p.cat === 'marking') return '어센틱, 레플리카 선택';
-    if (p.players) return p.players.join(', ') + ' 2종';
+    if (p.playerPick) return '어센틱, 레플리카 선택';
+    if (p.players) return p.players.length > 1 ? p.players.join(', ') + ' ' + p.players.length + '종' : p.players[0] + ' 선수';
     if (p.sizes && p.sizes.length > 1) return p.sizes.join(', ') + ' 사이즈';
     if (p.sizes && p.sizes[0] === '단일') return '단일 구성';
     return '옵션 선택';
@@ -24,8 +23,8 @@
   function badgesFor(p, st) {
     var out = [];
     if (p.limited) out.push('<span class="goods-badge">한정 수량</span>');
-    if (p.id === 'player-towel') out.push('<span class="goods-badge">온라인 품절</span>');
-    if (p.id === 'phone-case') out.push('<span class="goods-badge">현장 출력</span>');
+    if (p.onlineSoldOut) out.push('<span class="goods-badge">온라인 품절</span>');
+    if (p.priceNote === '20% 할인') out.push('<span class="goods-badge">20% 할인</span>');
     if (st.state === 'out') out.push('<span class="goods-badge is-out">오늘 품절</span>');
     return out.join('');
   }
@@ -46,7 +45,7 @@
   }
 
   function updateCounts() {
-    var byCat = { all: 0, uniform: 0, cheer: 0, collab: 0, custom: 0, marking: 0 };
+    var byCat = { all: 0, uniform: 0, cheer: 0, goods: 0, collab: 0, marking: 0 };
     WON.PRODUCTS.forEach(function (p) {
       if (matches(p, true)) byCat[p.cat] += 1;
     });
@@ -66,6 +65,7 @@
     WON.PRODUCTS.forEach(function (p) {
       if (!matches(p)) return;
       shown += 1;
+      var eager = shown <= 6;
       var st = WON.stockFor(p, sc.id);
       var card = document.createElement('article');
       card.className = 'goods-card' + (st.state === 'out' ? ' is-out' : '');
@@ -75,7 +75,7 @@
       card.innerHTML =
         '<div class="goods-art">' +
           '<div class="goods-badges">' + badgesFor(p, st) + '</div>' +
-          WONArt.render(p) +
+          WONArt.render(p, { eager: eager }) +
         '</div>' +
         '<div class="goods-body">' +
           '<span class="goods-cat">' + CAT[p.cat] + '</span>' +
@@ -207,10 +207,10 @@
         var row = document.createElement('div');
         row.className = 'cart-item';
         row.innerHTML =
-          '<span class="cart-art">' + WONArt.render(p, { number: item.player ? (WON.playerByName(item.player) || {}).no : null, name: item.player }) + '</span>' +
+          '<span class="cart-art">' + WONArt.render(p, { player: item.player }) + '</span>' +
           '<div class="cart-copy">' +
             '<strong>' + p.name + '</strong>' +
-            '<span>' + [item.size !== '단일' ? item.size : '', item.player ? item.player + ' 마킹' : ''].filter(Boolean).join(' / ') + '</span>' +
+            '<span>' + [item.size !== '단일' ? item.size : '', item.player ? item.player + ((item.marking || item.id === 'marking-kit') ? ' 마킹' : ' 선택') : ''].filter(Boolean).join(' / ') + '</span>' +
             (item.next ? '<em class="cart-next">다음 홈경기 수령</em>' : '') +
             '<div class="cart-line">' +
               '<div class="mini-qty">' +

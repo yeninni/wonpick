@@ -39,13 +39,13 @@
       var row = document.createElement('div');
       row.className = 'pickup-item';
       row.innerHTML =
-        '<span class="pickup-item-art">' + WONArt.render(p, { number: item.player ? (WON.playerByName(item.player) || {}).no : null, name: item.player }) + '</span>' +
+        '<span class="pickup-item-art">' + WONArt.render(p, { player: item.player }) + '</span>' +
         '<span class="pickup-item-copy"><strong>' + p.name + '</strong>' +
           '<span>' + [item.size !== '단일' ? item.size : '', '수량 ' + item.qty].filter(Boolean).join(' / ') + '</span>' +
-          (item.player ? '<em>' + item.player + ' 마킹, 준비 15분</em>' : '') +
+          (item.player ? (item.marking || item.id === 'marking-kit' ? '<em>' + item.player + ' 마킹, 준비 15분</em>' : '<em>' + item.player + ' 선택</em>') : '') +
           (item.next ? '<em class="is-next">다음 홈경기 수령 예약</em>' : '') +
         '</span>' +
-        '<span class="pickup-item-side"><strong>' + WON.formatPrice(WON.cart.itemPrice(item) * item.qty) + '</strong><span>' + (p.cat === 'custom' ? '현장 출력' : item.next ? '다음 경기' : '당일 픽업') + '</span></span>';
+        '<span class="pickup-item-side"><strong>' + WON.formatPrice(WON.cart.itemPrice(item) * item.qty) + '</strong><span>' + (item.next ? '다음 경기' : '당일 픽업') + '</span></span>';
       itemsEl.appendChild(row);
     });
   }

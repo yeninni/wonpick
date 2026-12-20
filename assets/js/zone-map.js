@@ -168,7 +168,7 @@
 
   function drawCollabZone(ctx, z) {
     var x = z.rect.x, y = z.rect.y;
-    // phone case table
+    // keyring and goods table
     rect(ctx, x + 8, y + 8, 44, 18, PAL.furniture, PAL.furnitureEdge);
     for (var i = 0; i < 8; i++) {
       var px = x + 11 + (i % 4) * 10, py = y + 11 + Math.floor(i / 4) * 8;
@@ -177,10 +177,14 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(px + 1, py + 1, 2, 2);
     }
-    // printer
-    rect(ctx, x + 8, y + 30, 20, 10, '#e8eef4', PAL.furnitureEdge);
+    // folded hand-drawing goods stack
+    rect(ctx, x + 8, y + 30, 22, 10, '#e8eef4', PAL.furnitureEdge);
+    ctx.fillStyle = PAL.navy;
+    ctx.fillRect(x + 11, y + 32, 16, 2);
     ctx.fillStyle = PAL.blue;
-    ctx.fillRect(x + 11, y + 33, 14, 4);
+    ctx.fillRect(x + 11, y + 35, 16, 2);
+    ctx.fillStyle = PAL.sky;
+    ctx.fillRect(x + 11, y + 38, 16, 1);
     // jacket rack with three varsity jackets
     rect(ctx, x + 58, y + 4, 50, 30, PAL.furniture, PAL.furnitureEdge);
     ctx.fillStyle = PAL.steel;
@@ -277,10 +281,10 @@
         return '응원용품 존이에요. 선수 타월은 현장 수량만 있어요.';
       }
       if (zone.id === 'collab') {
-        if (sc.id === 'pre30') return '폰케이스는 오늘 2건만 남았어요.';
+        if (sc.id === 'pre30') return '손그림 후드집업은 오늘 품절이에요. 무신사 윈터 콜렉션은 1벌씩 남았어요.';
         if (sc.id === 'break') return '휴식 시간 콜라보 존 대기 12분이에요.';
-        if (sc.id === 'after') return '폰케이스 출력은 오늘 마감됐어요. 다음 경기로 예약할 수 있어요.';
-        return '콜라보 존이에요. 케이스는 20분이면 출력돼요.';
+        if (sc.id === 'after') return '직관가방과 윈터 콜렉션은 오늘 마감됐어요. 다음 경기로 예약할 수 있어요.';
+        return '콜라보 존이에요. 무신사 윈터 콜렉션과 손그림 굿즈가 있어요.';
       }
       return '구경하고 싶은 구역을 눌러 주세요.';
     }

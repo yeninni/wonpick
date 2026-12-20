@@ -472,11 +472,15 @@ strong { font-weight: 700; }
   height: 92px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #f7f9fb;
+  background: #fff;
   overflow: hidden;
+  flex: none;
 }
 
-.opt-art svg { width: 100%; height: 100%; display: block; }
+.opt-art svg,
+.opt-art img { width: 100%; height: 100%; display: block; }
+
+.art-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .opt-head h3 { margin-top: 3px; font-size: 16.5px; line-height: 1.4; }
 .opt-sub { margin-top: 5px; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
 .opt-price { margin-top: 7px; font-size: 15px; font-weight: 700; color: var(--ink); }

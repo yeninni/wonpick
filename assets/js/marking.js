@@ -82,6 +82,7 @@
         '<div class="mk-card-eta">' + eta + '</div>' +
       '</div>' +
       '<div class="mk-card-body">' +
+        '<span class="mk-art">' + WONArt.render(WON.productById('auth-home'), { eager: true }) + '</span>' +
         '<div class="mk-player">' +
           '<span class="mk-number">' + r.no + '</span>' +
           '<span class="mk-player-copy"><strong>' + r.player + '</strong><span>사이즈 ' + r.size + ' / 수량 ' + r.qty + '</span></span>' +

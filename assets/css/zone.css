@@ -595,11 +595,12 @@
   height: 46px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: #fbfdff;
+  background: #fff;
   overflow: hidden;
 }
 
-.zone-item-art svg { width: 100%; height: 100%; }
+.zone-item-art svg,
+.zone-item-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
 .zone-item-copy { min-width: 0; }
 .zone-item-copy strong {
@@ -738,11 +739,14 @@
   display: block;
   position: relative;
   aspect-ratio: 1 / 1;
-  background: var(--surface-2);
+  background: #fff;
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
 
-.peek-art svg { display: block; width: 100%; height: 100%; }
+.peek-art svg,
+.peek-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.peek-card:hover .peek-art img { transform: scale(1.035); }
 
 .peek-body { display: block; padding: 14px 15px 16px; }
 .peek-cat { display: block; font-size: 10.5px; font-weight: 700; color: var(--blue-deep); letter-spacing: 0.02em; }

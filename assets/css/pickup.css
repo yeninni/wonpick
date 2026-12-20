@@ -91,10 +91,11 @@
   height: 52px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: #fbfcfd;
+  background: #fff;
   overflow: hidden;
 }
-.pickup-item-art svg { width: 100%; height: 100%; display: block; }
+.pickup-item-art svg,
+.pickup-item-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
 .pickup-item-copy { min-width: 0; }
 .pickup-item-copy strong { display: block; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }

@@ -194,91 +194,187 @@
   var PRODUCTS = [
     {
       id: 'auth-home', name: '26/27 어센틱 홈 유니폼', cat: 'uniform', price: 120000,
-      art: 'jersey', colorway: 'home', sizes: UNIFORM_SIZES, marking: true,
-      desc: '카드의정석2 SUPER 도트 패턴, 블루와 민트 조합'
+      image: 'assets/images/goods/authentic-home.webp', sizes: UNIFORM_SIZES, marking: true,
+      desc: '블루 바탕에 민트 포인트, SUPER PLAY 콘셉트의 26/27 홈 어센틱'
     },
     {
       id: 'auth-away', name: '26/27 어센틱 어웨이 유니폼', cat: 'uniform', price: 120000,
-      art: 'jersey', colorway: 'away', sizes: UNIFORM_SIZES, marking: true,
-      desc: '민트와 레드 조합, 어웨이 경기 착용 모델'
+      image: 'assets/images/goods/authentic-away.webp', sizes: UNIFORM_SIZES, marking: true,
+      desc: '민트 바탕에 핑크 포인트, SUPER FAN 콘셉트의 26/27 어웨이 어센틱'
     },
     {
-      id: 'third-seoul', name: '26/27 써드 어센틱 서울 유니폼', cat: 'uniform', price: 120000,
-      art: 'jersey', colorway: 'third', sizes: UNIFORM_SIZES, marking: true, limited: true,
-      desc: '한강 물결과 장충체육관을 담은 the OPUS 시리즈'
+      id: 'authentic-libero', name: '26/27 어센틱 리베로 유니폼', cat: 'uniform', price: 120000,
+      image: 'assets/images/goods/authentic-libero.webp', sizes: UNIFORM_SIZES, marking: true,
+      desc: '핑크 바탕에 민트 포인트, 리베로 포지션이 착용하는 26/27 어센틱'
+    },
+    {
+      id: 'third-seoul', name: '26/27 써드 어센틱 메인 유니폼', cat: 'uniform', price: 120000,
+      image: 'assets/images/goods/third-authentic-main.webp', sizes: UNIFORM_SIZES, marking: true, limited: true,
+      desc: '한강 물결과 장충체육관, 남산서울타워를 담은 SUPER CITY 써드 어센틱'
     },
     {
       id: 'replica-home', name: '26/27 레플리카 홈 유니폼', cat: 'uniform', price: 62000,
-      art: 'jersey', colorway: 'home', sizes: UNIFORM_SIZES, marking: true,
-      desc: '경기장에서 가장 많이 보는 홈 레플리카'
+      image: 'assets/images/goods/replica-home.webp', sizes: UNIFORM_SIZES, marking: true,
+      desc: '경기장에서 가장 많이 보는 26/27 홈 레플리카'
     },
     {
       id: 'replica-away', name: '26/27 레플리카 어웨이 유니폼', cat: 'uniform', price: 62000,
-      art: 'jersey', colorway: 'away', sizes: UNIFORM_SIZES, marking: true,
-      desc: '민트 컬러가 도드라지는 어웨이 레플리카'
+      image: 'assets/images/goods/replica-away.webp', sizes: UNIFORM_SIZES, marking: true,
+      desc: '민트 컬러가 도드라지는 26/27 어웨이 레플리카'
+    },
+    {
+      id: 'replica-libero', name: '26/27 레플리카 리베로 유니폼', cat: 'uniform', price: 62000,
+      image: 'assets/images/goods/replica-libero.webp', sizes: UNIFORM_SIZES, marking: true,
+      desc: '핑크와 민트 조합의 26/27 리베로 레플리카'
     },
     {
       id: 'marking-kit', name: '선수 마킹 패키지', cat: 'marking', price: 20000,
-      art: 'number', sizes: ['어센틱', '레플리카'], playerPick: true,
-      desc: '등번호와 이름을 새로 부착하고 15분 뒤 데스크에서 찾아갑니다', priceNote: '제안가'
+      image: 'assets/images/goods/marking-sheet-home.webp', sizes: ['어센틱', '레플리카'], playerPick: true,
+      desc: '등번호와 이름을 새로 부착해 15분 뒤 픽업 데스크에서 찾아갑니다', priceNote: '제안가'
     },
     {
-      id: 'cheer-stick', name: '공식 응원봉', cat: 'cheer', price: 45000,
-      art: 'stick', sizes: ['단일'],
-      desc: '경기장 응원의 기본, 전원 교체 배터리 포함'
+      id: 'photo-marking', name: '25-26 포토 마킹지', cat: 'marking', price: 20000,
+      image: 'assets/images/goods/photo-marking.webp', sizes: ['단일'],
+      desc: '선수 포토와 등번호를 한 장에 담은 포토 마킹지'
+    },
+    {
+      id: 'cheer-stick', name: '[KOVO] 우리카드 공식 응원봉', cat: 'cheer', price: 45000,
+      image: 'assets/images/goods/official-lightstick.webp', sizes: ['단일'],
+      desc: 'KOVO와 코팬글로벌이 함께 만든 우리카드 공식 응원봉'
     },
     {
       id: 'knit-muffler', name: '26/27 니트머플러', cat: 'cheer', price: 25000,
-      art: 'muffler', sizes: ['단일'],
+      image: 'assets/images/goods/knit-muffler.webp', sizes: ['단일'],
       desc: '경기일 추위를 막는 두꺼운 니트, 한정 수량'
     },
     {
-      id: 'emblem-towel', name: '26/27 엠블럼 응원타월', cat: 'cheer', price: 15000,
-      art: 'towel', sizes: ['단일'],
-      desc: '구단 엠블럼을 크게 넣은 응원타월'
+      id: 'emblem-towel', name: '26/27 응원타올', cat: 'cheer', price: 15000,
+      image: 'assets/images/goods/fan-towel-2627.webp', sizes: ['단일'],
+      desc: '우리카드 우리WON과 SPIKE THE SEOUL을 양면에 담은 응원타올'
     },
     {
       id: 'player-towel', name: '플레이어 응원타월', cat: 'cheer', price: 15000,
-      art: 'towel-player', sizes: ['단일'], players: ['한태준', '김지한'],
+      image: 'assets/images/goods/player-towel-taejun.webp', sizes: ['단일'],
+      players: ['한태준', '김지한'],
+      playerImages: {
+        '한태준': 'assets/images/goods/player-towel-taejun.webp',
+        '김지한': 'assets/images/goods/player-towel-jihan.webp'
+      },
+      onlineSoldOut: true,
       desc: 'KOVO 온라인 품절 상품, 경기일 현장 한정 수량'
     },
     {
-      id: 'hand-towel', name: '엠블럼 핸드타월', cat: 'cheer', price: 8000,
-      art: 'handtowel', sizes: ['단일'],
-      desc: '가볍게 들고 다니는 소형 타월'
+      id: 'hand-towel', name: '[우리카드] 엠블럼 핸드타월', cat: 'cheer', price: 8000,
+      image: 'assets/images/goods/emblem-hand-towel.webp', sizes: ['단일'],
+      desc: '가볍게 들고 다니는 엠블럼 소형 타월'
     },
     {
-      id: 'xmas-jersey', name: '무신사 크리스마스 에디션 유니폼', cat: 'collab', price: 89000,
-      art: 'jersey', colorway: 'xmas', sizes: UNIFORM_SIZES, marking: true, priceNote: '예상가',
-      desc: '서울의 숲을 니트 패턴으로 담은 윈터 콜렉션'
+      id: 'hood-zip', name: '26/27 손그림 후드집업', cat: 'goods', price: 69000,
+      image: 'assets/images/goods/hand-hoodie.webp', sizes: ['M', 'L', 'XL'], onlineSoldOut: true,
+      desc: '스튜디오팡파레 손그림 그래픽 후드집업, 시즌 한정'
     },
     {
-      id: 'varsity', name: '스파이크 더 서울 바시티 점퍼', cat: 'collab', price: 129000,
-      art: 'varsity', sizes: ['M', 'L', 'XL'], priceNote: '예상가',
-      desc: '스쿨룩 컨셉, 가슴 와펜과 스냅 버튼'
+      id: 'hand-tee', name: '26/27 손그림 반팔티', cat: 'goods', price: 39000,
+      image: 'assets/images/goods/hand-tee.webp', sizes: ['M', 'L', 'XL'],
+      desc: '같은 손그림 라인의 반팔 티셔츠'
     },
     {
-      id: 'phone-case', name: '픽스팟 커스텀 폰케이스 출력권', cat: 'custom', price: 25000,
-      art: 'case', sizes: ['아이폰 15', '아이폰 16', '아이폰 16 Pro', '갤럭시 S25'], priceNote: '예상가',
-      desc: '현장에서 20분 안에 출력, 굿즈존 3번 구역'
+      id: 'card-wallet', name: '26/27 손그림 맥세이프 카드지갑', cat: 'goods', price: 25000,
+      image: 'assets/images/goods/magsafe-wallet.webp', sizes: ['단일'],
+      desc: '손그림 패턴을 새긴 맥세이프 카드지갑'
+    },
+    {
+      id: 'stadium-bag', name: '26/27 직관가방', cat: 'goods', price: 64000,
+      image: 'assets/images/goods/stadium-bag.webp', sizes: ['단일'],
+      desc: '직관 필수품을 한 번에 담는 대용량 더플백'
+    },
+    {
+      id: 'home-keyring', name: '26/27 홈 유니폼 키링', cat: 'goods', price: 12000,
+      image: 'assets/images/goods/home-keyring.webp', sizes: ['단일'],
+      desc: '홈 유니폼을 미니어처로 재현한 키링'
+    },
+    {
+      id: 'bag-taejun', name: '스트링 백_한태준', cat: 'goods', price: 20000,
+      image: 'assets/images/goods/string-bag-taejun.webp', sizes: ['단일'], players: ['한태준'], onlineSoldOut: true,
+      desc: '한태준 선수 등번호 2를 넣은 스트링 백'
+    },
+    {
+      id: 'bag-jihan', name: '스트링 백_김지한', cat: 'goods', price: 20000,
+      image: 'assets/images/goods/string-bag-jihan.webp', sizes: ['단일'], players: ['김지한'], onlineSoldOut: true,
+      desc: '김지한 선수 등번호 99를 넣은 스트링 백'
+    },
+    {
+      id: 'clover-taejun', name: '클로버 키링 (한태준)', cat: 'goods', price: 7500,
+      image: 'assets/images/goods/clover-keyring-taejun.webp', sizes: ['단일'], players: ['한태준'],
+      desc: '네잎클로버를 담은 한태준 선수 키링'
+    },
+    {
+      id: 'clover-jihan', name: '클로버 키링 (김지한)', cat: 'goods', price: 7500,
+      image: 'assets/images/goods/clover-keyring-jihan.webp', sizes: ['단일'], players: ['김지한'], onlineSoldOut: true,
+      desc: '네잎클로버를 담은 김지한 선수 키링'
+    },
+    {
+      id: 'mug', name: '26/27 머그컵', cat: 'goods', price: 15900,
+      image: 'assets/images/goods/mug-2627.webp', sizes: ['단일'],
+      desc: '우리카드 엠블럼을 새긴 네이비 머그컵'
+    },
+    {
+      id: 'compact-mirror', name: '26/27 컴팩트 거울', cat: 'goods', price: 4900,
+      image: 'assets/images/goods/compact-mirror.webp', sizes: ['단일'],
+      desc: '가방에 넣고 다니기 좋은 원형 컴팩트 거울'
+    },
+    {
+      id: 'powerbank', name: '26/27 보조배터리', cat: 'goods', price: 18000,
+      image: 'assets/images/goods/powerbank.webp', sizes: ['단일'],
+      desc: '우리카드 로고를 넣은 휴대용 보조배터리'
+    },
+    {
+      id: 'bandana', name: '26/27 반다나', cat: 'goods', price: 18000,
+      image: 'assets/images/goods/bandana.webp', sizes: ['단일'],
+      desc: '카드의정석2 SUPER 패턴을 담은 반다나'
+    },
+    {
+      id: 'xmas-jersey', name: 'MUSINSA 레플리카 크리스마스 유니폼', cat: 'collab', price: 89000,
+      image: 'assets/images/goods/musinsa-xmas-jersey.webp', sizes: UNIFORM_SIZES, marking: true, priceNote: '예상가',
+      desc: '무신사가 디자인한 서울의 숲 니트 패턴 윈터 유니폼'
+    },
+    {
+      id: 'varsity', name: 'MUSINSA 바시티 자켓', cat: 'collab', price: 151200,
+      image: 'assets/images/goods/musinsa-varsity.webp', sizes: ['M', 'L', 'XL'], priceNote: '20% 할인',
+      desc: '무신사 콜라보 스쿨룩 바시티 자켓, 정상가 189,000원'
     }
   ];
 
   var STOCK = {
-    'auth-home': { pre2: ['ok', '재고 18벌'], pre1: ['ok', '재고 14벌'], pre30: ['low', 'L, XL 1벌'], break: ['low', '95, 100 2벌'], after: ['low', '100 3벌'], closed: ['reserve', '다음 경기일 수령'] },
-    'auth-away': { pre2: ['ok', '재고 12벌'], pre1: ['ok', '재고 11벌'], pre30: ['low', 'M, L 1벌'], break: ['ok', '재고 6벌'], after: ['ok', '재고 5벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'auth-home': { pre2: ['ok', '재고 18벌'], pre1: ['ok', '재고 14벌'], pre30: ['low', '95, 100 1벌'], break: ['low', '95, 100 2벌'], after: ['low', '100 3벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'auth-away': { pre2: ['ok', '재고 12벌'], pre1: ['ok', '재고 11벌'], pre30: ['low', '100, 105 1벌'], break: ['ok', '재고 6벌'], after: ['ok', '재고 5벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'authentic-libero': { pre2: ['ok', '재고 9벌'], pre1: ['ok', '재고 7벌'], pre30: ['low', '95 1벌'], break: ['ok', '재고 4벌'], after: ['ok', '재고 3벌'], closed: ['reserve', '다음 경기일 수령'] },
     'third-seoul': { pre2: ['low', '재고 4벌'], pre1: ['low', '재고 3벌'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
-    'replica-home': { pre2: ['ok', '재고 26벌'], pre1: ['ok', '재고 22벌'], pre30: ['low', 'XL 2벌'], break: ['ok', '재고 9벌'], after: ['ok', '재고 7벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'replica-home': { pre2: ['ok', '재고 26벌'], pre1: ['ok', '재고 22벌'], pre30: ['low', '105, 110 2벌'], break: ['ok', '재고 9벌'], after: ['ok', '재고 7벌'], closed: ['reserve', '다음 경기일 수령'] },
     'replica-away': { pre2: ['ok', '재고 15벌'], pre1: ['ok', '재고 14벌'], pre30: ['ok', '재고 8벌'], break: ['ok', '재고 6벌'], after: ['ok', '재고 5벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'replica-libero': { pre2: ['ok', '재고 11벌'], pre1: ['ok', '재고 9벌'], pre30: ['low', '95 2벌'], break: ['ok', '재고 5벌'], after: ['ok', '재고 4벌'], closed: ['reserve', '다음 경기일 수령'] },
     'marking-kit': { pre2: ['ok', '접수 원활'], pre1: ['ok', '대기 4분'], pre30: ['low', '대기 16분'], break: ['low', '대기 12분'], after: ['ok', '대기 3분'], closed: ['reserve', '다음 경기일 접수'] },
+    'photo-marking': { pre2: ['ok', '재고 20장'], pre1: ['ok', '재고 16장'], pre30: ['ok', '재고 8장'], break: ['ok', '재고 6장'], after: ['ok', '재고 4장'], closed: ['reserve', '다음 경기일 수령'] },
     'cheer-stick': { pre2: ['ok', '재고 40개'], pre1: ['ok', '재고 34개'], pre30: ['low', '재고 6개'], break: ['low', '재고 4개'], after: ['low', '재고 3개'], closed: ['reserve', '다음 경기일 수령'] },
     'knit-muffler': { pre2: ['ok', '재고 22개'], pre1: ['ok', '재고 18개'], pre30: ['low', '재고 3개'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
     'emblem-towel': { pre2: ['ok', '재고 34개'], pre1: ['ok', '재고 30개'], pre30: ['ok', '재고 11개'], break: ['ok', '재고 8개'], after: ['ok', '재고 6개'], closed: ['reserve', '다음 경기일 수령'] },
     'player-towel': { pre2: ['low', '각 4개'], pre1: ['low', '각 2개'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
     'hand-towel': { pre2: ['ok', '재고 60개'], pre1: ['ok', '재고 52개'], pre30: ['ok', '재고 24개'], break: ['ok', '재고 18개'], after: ['ok', '재고 15개'], closed: ['reserve', '다음 경기일 수령'] },
+    'hood-zip': { pre2: ['low', 'M, L 각 2벌'], pre1: ['low', 'M, L 각 1벌'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'hand-tee': { pre2: ['ok', '재고 14벌'], pre1: ['ok', '재고 11벌'], pre30: ['low', 'L 2벌'], break: ['ok', '재고 6벌'], after: ['ok', '재고 4벌'], closed: ['reserve', '다음 경기일 수령'] },
+    'card-wallet': { pre2: ['ok', '재고 18개'], pre1: ['ok', '재고 15개'], pre30: ['low', '재고 4개'], break: ['ok', '재고 7개'], after: ['ok', '재고 5개'], closed: ['reserve', '다음 경기일 수령'] },
+    'stadium-bag': { pre2: ['ok', '재고 8개'], pre1: ['low', '재고 5개'], pre30: ['low', '재고 2개'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'home-keyring': { pre2: ['ok', '재고 28개'], pre1: ['ok', '재고 24개'], pre30: ['ok', '재고 9개'], break: ['ok', '재고 6개'], after: ['ok', '재고 4개'], closed: ['reserve', '다음 경기일 수령'] },
+    'bag-taejun': { pre2: ['low', '재고 5개'], pre1: ['low', '재고 3개'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'bag-jihan': { pre2: ['low', '재고 5개'], pre1: ['low', '재고 3개'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'clover-taejun': { pre2: ['ok', '재고 16개'], pre1: ['ok', '재고 12개'], pre30: ['low', '재고 4개'], break: ['ok', '재고 5개'], after: ['ok', '재고 3개'], closed: ['reserve', '다음 경기일 수령'] },
+    'clover-jihan': { pre2: ['low', '재고 6개'], pre1: ['low', '재고 4개'], pre30: ['out', '오늘 품절'], break: ['out', '오늘 품절'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
+    'mug': { pre2: ['ok', '재고 20개'], pre1: ['ok', '재고 18개'], pre30: ['ok', '재고 7개'], break: ['ok', '재고 5개'], after: ['ok', '재고 4개'], closed: ['reserve', '다음 경기일 수령'] },
+    'compact-mirror': { pre2: ['ok', '재고 30개'], pre1: ['ok', '재고 26개'], pre30: ['ok', '재고 10개'], break: ['ok', '재고 8개'], after: ['ok', '재고 5개'], closed: ['reserve', '다음 경기일 수령'] },
+    'powerbank': { pre2: ['ok', '재고 15개'], pre1: ['ok', '재고 12개'], pre30: ['low', '재고 3개'], break: ['ok', '재고 4개'], after: ['ok', '재고 2개'], closed: ['reserve', '다음 경기일 수령'] },
+    'bandana': { pre2: ['ok', '재고 18개'], pre1: ['ok', '재고 14개'], pre30: ['low', '재고 5개'], break: ['ok', '재고 4개'], after: ['ok', '재고 3개'], closed: ['reserve', '다음 경기일 수령'] },
     'xmas-jersey': { pre2: ['ok', '재고 9벌'], pre1: ['ok', '재고 8벌'], pre30: ['low', 'M 1벌'], break: ['low', 'M 1벌'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
-    'varsity': { pre2: ['ok', '재고 7벌'], pre1: ['ok', '재고 6벌'], pre30: ['low', 'L 1벌'], break: ['low', 'L 1벌'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] },
-    'phone-case': { pre2: ['ok', '오늘 18건'], pre1: ['ok', '오늘 14건'], pre30: ['low', '오늘 2건'], break: ['low', '오늘 1건'], after: ['out', '오늘 마감'], closed: ['reserve', '다음 경기일 출력'] }
+    'varsity': { pre2: ['ok', '재고 7벌'], pre1: ['ok', '재고 6벌'], pre30: ['low', 'L 1벌'], break: ['low', 'L 1벌'], after: ['out', '오늘 품절'], closed: ['reserve', '다음 경기일 수령'] }
   };
 
   /* 시간대별 사이즈 잔여. 값이 없는 사이즈는 재고가 충분한 것으로 본다. */
@@ -286,19 +382,25 @@
     pre30: {
       'auth-home': { '95': 2, '100': 1, '105': 0, '110': 0 },
       'auth-away': { '95': 1, '100': 1, '105': 0, '110': 0 },
+      'authentic-libero': { '95': 1, '100': 0, '105': 0, '110': 0 },
       'replica-home': { '95': 4, '100': 3, '105': 2, '110': 0 },
+      'replica-libero': { '95': 2, '100': 1, '105': 0, '110': 0 },
       'xmas-jersey': { '95': 0, '100': 1, '105': 0, '110': 0 }
     },
     break: {
       'auth-home': { '95': 1, '100': 2, '105': 0, '110': 0 },
       'auth-away': { '95': 2, '100': 1, '105': 0, '110': 1 },
+      'authentic-libero': { '95': 1, '100': 1, '105': 0, '110': 0 },
       'replica-home': { '95': 1, '100': 1, '105': 1, '110': 0 },
+      'replica-libero': { '95': 1, '100': 1, '105': 0, '110': 0 },
       'xmas-jersey': { '95': 0, '100': 1, '105': 0, '110': 0 }
     },
     after: {
       'auth-home': { '95': 1, '100': 2, '105': 1, '110': 0 },
       'auth-away': { '95': 1, '100': 1, '105': 1, '110': 0 },
+      'authentic-libero': { '95': 1, '100': 1, '105': 1, '110': 0 },
       'replica-home': { '95': 1, '100': 2, '105': 1, '110': 1 },
+      'replica-libero': { '95': 1, '100': 1, '105': 1, '110': 0 },
       'xmas-jersey': { '95': 0, '100': 0, '105': 0, '110': 0 }
     }
   };
@@ -306,7 +408,7 @@
   var ZONES = [
     {
       id: 'uniform', no: '01', short: '유니폼', name: '유니폼 & 마킹 존',
-      desc: '홈, 어웨이, 써드 유니폼을 입어 보고 그 자리에서 마킹을 접수합니다. 접수한 마킹은 15분 뒤 4번 픽업 데스크에서 찾아갑니다.',
+      desc: '26/27 홈, 어웨이, 리베로, 써드 유니폼을 입어 보고 그 자리에서 마킹을 접수합니다. 접수한 마킹은 15분 뒤 4번 픽업 데스크에서 찾아갑니다.',
       rect: { x: 22, y: 26, w: 118, h: 52 }, stand: { x: 78, y: 88 },
       label: { x: 24, y: 28 },
       items: ['auth-home', 'replica-home', 'third-seoul', 'marking-kit'],
@@ -314,23 +416,23 @@
     },
     {
       id: 'cheer', no: '02', short: '응원용품', name: '응원용품 존',
-      desc: '응원봉, 타월, 머플러를 한자리에 모았습니다. 온라인에서 품절된 선수 타월은 경기일 현장 수량으로만 풀립니다.',
+      desc: '공식 응원봉, 응원타올, 니트머플러, 선수 타월을 한자리에 모았습니다. 온라인에서 품절된 선수 타월은 경기일 현장 수량으로만 풀립니다.',
       rect: { x: 160, y: 26, w: 118, h: 52 }, stand: { x: 222, y: 88 },
       label: { x: 162, y: 28 },
       items: ['cheer-stick', 'knit-muffler', 'emblem-towel', 'player-towel'],
-      meta: { shelf: '진열 22종', staff: '스태프 2명', prep: '바로 수령' }
+      meta: { shelf: '진열 5종', staff: '스태프 2명', prep: '바로 수령' }
     },
     {
-      id: 'collab', no: '03', short: '콜라보', name: '콜라보 & 커스텀 존',
-      desc: '무신사 윈터 콜렉션과 픽스팟 폰케이스 출력을 함께 운영합니다. 출력 주문은 접수 후 20분이면 완성됩니다.',
+      id: 'collab', no: '03', short: '콜라보', name: '콜라보 & 손그림 굿즈 존',
+      desc: '무신사 윈터 콜렉션과 26/27 손그림 굿즈, 직관가방을 함께 운영합니다. 손그림 라인은 시즌 한정 수량이라 경기일마다 빨리 소진됩니다.',
       rect: { x: 22, y: 122, w: 118, h: 46 }, stand: { x: 78, y: 116 },
       label: { x: 24, y: 124 },
-      items: ['xmas-jersey', 'varsity', 'phone-case'],
-      meta: { printer: '출력기 2대', staff: '스태프 2명', prep: '출력 20분' }
+      items: ['xmas-jersey', 'varsity', 'hood-zip', 'stadium-bag'],
+      meta: { shelf: '진열 4종', staff: '스태프 2명', prep: '바로 수령' }
     },
     {
       id: 'pickup', no: '04', short: '픽업', name: '장충 픽업 데스크',
-      desc: '온라인으로 예약한 주문을 QR로 확인하고 바로 건네드립니다. 마킹 완료 상품과 폰케이스 출력물도 이곳에서 받습니다.',
+      desc: '온라인으로 예약한 주문을 QR로 확인하고 바로 건네드립니다. 마킹 완료 상품도 이곳에서 받습니다.',
       rect: { x: 196, y: 120, w: 82, h: 34 }, stand: { x: 237, y: 166 },
       label: { x: 198, y: 122 },
       items: [],
@@ -446,7 +548,7 @@
     if (!p) return '상품';
     var bits = [p.name];
     if (item.size && item.size !== '단일') bits.push(item.size);
-    if (item.player) bits.push(item.player + ' 마킹');
+    if (item.player) bits.push(item.player + ((item.marking || item.id === 'marking-kit') ? ' 마킹' : ' 선택'));
     return bits.join(' / ');
   }
 
