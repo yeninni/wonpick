@@ -75,8 +75,8 @@
 
 .goods-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .goods-card {
@@ -137,11 +137,11 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 14px 14px 15px;
+  padding: 12px 12px 13px;
 }
 
 .goods-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--blue-deep); }
-.goods-body h3 { margin-top: 5px; font-size: 13.5px; line-height: 1.5; letter-spacing: -0.01em; font-weight: 700; }
+.goods-body h3 { margin-top: 4px; font-size: 12.5px; line-height: 1.48; letter-spacing: -0.01em; font-weight: 700; }
 .goods-meta { margin-top: 5px; font-size: 11px; line-height: 1.55; color: var(--muted-2); }
 
 .goods-price-row {
@@ -173,7 +173,7 @@
 
 .cart-panel {
   position: sticky;
-  top: 20px;
+  top: 78px;
   overflow: hidden;
 }
 
@@ -361,9 +361,9 @@
 .cart-bar.is-empty .cart-bar-copy strong { color: var(--muted); }
 .cart-bar.is-empty .btn { background: #e3ecf6; color: #8496a9; box-shadow: none; pointer-events: none; }
 
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   .goods-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; }
-  .goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .goods-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -374,6 +374,10 @@
   .cart-body { max-height: none; }
   .cart-bar { display: flex; }
   body[data-page='goods'] main { padding-bottom: 66px; }
+}
+
+@media (max-width: 720px) {
+  .goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 
 @media (max-width: 720px) {
@@ -395,7 +399,6 @@
   }
   .filter-bar::-webkit-scrollbar { display: none; }
   .filter-bar button { flex: none; height: 34px; padding: 0 12px; font-size: 12px; }
-  .goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .goods-body { padding: 11px 11px 12px; }
   .goods-body h3 { font-size: 12.5px; line-height: 1.45; }
   .goods-meta { font-size: 10px; }

@@ -48,13 +48,25 @@
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px 22px 18px;
+  padding: 18px 20px 16px;
   box-shadow: var(--shadow-sm);
 }
 
 .mk-card[data-status="ready"] {
   border-color: #a9dcc8;
   background: linear-gradient(180deg, #f5fdfa 0%, #ffffff 60%);
+}
+
+.mk-card.is-mine { border-color: #b9d7f7; box-shadow: 0 6px 18px rgba(0, 84, 170, 0.08); }
+.mk-card.is-mine[data-status="ready"] { border-color: #a9dcc8; }
+
+.mk-mine {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--blue-deep);
+  background: var(--blue-soft);
+  border-radius: 999px;
+  padding: 4px 9px;
 }
 
 .mk-card-head {

@@ -494,7 +494,7 @@
       html += '</div>';
 
       html += '<dl class="zone-stats">';
-      html += '<div><dt>예상 대기</dt><dd>' + (sc.open ? zs.wait + '분' : '운영 전') + '</dd></div>';
+      html += '<div><dt>대기 시간</dt><dd>' + (sc.open ? zs.wait + '분' : '운영 전') + '</dd></div>';
       html += '<div><dt>혼잡도</dt><dd class="cong-text" data-level="' + zs.level + '">' + levelLabel + '</dd></div>';
       Object.keys(zone.meta).slice(0, 1).forEach(function (k) {
         html += '<div><dt>' + labelFor(k) + '</dt><dd>' + zone.meta[k] + '</dd></div>';

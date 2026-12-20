@@ -30,14 +30,14 @@
 
   var NEXT_GAME_LABEL = '12.31 (목) 19:00';
 
-  /* 경기 당일 시간대별 운영 시나리오. 모든 수치는 제안용 시뮬레이션 값입니다. */
+  /* 경기 당일 도착 시간대별 운영 시나리오 */
   var SCENARIOS = {
     pre2: {
       id: 'pre2', order: 0, phase: 'pre', clock: '17:00', open: true,
       label: '경기 2시간 전', short: '2시간 전', tag: '여유',
       avgWait: 2, level: 0,
-      summary: '17:00 굿즈존 오픈. 네 구역 모두 여유롭고 첫 픽업 슬롯 17:30부터 열려 있습니다.',
-      insight: '경기 시작 2시간 전에는 대기가 거의 없습니다. 피팅과 마킹을 지금 접수하면 경기 전에 여유롭게 받을 수 있습니다.',
+      summary: '17:00 굿즈존 오픈. 네 구역 모두 여유롭고 첫 픽업 슬롯 17:30부터 열려 있어요.',
+      insight: '경기 시작 2시간 전에는 대기가 거의 없어요. 지금 마킹을 접수하면 경기 전에 여유롭게 받을 수 있어요.',
       zones: {
         uniform: { wait: 2, queue: 1 },
         cheer: { wait: 1, queue: 1 },
@@ -60,8 +60,8 @@
       id: 'pre1', order: 1, phase: 'pre', clock: '18:00', open: true,
       label: '경기 1시간 전', short: '1시간 전', tag: '보통',
       avgWait: 5, level: 1,
-      summary: '18:00 입장이 시작되며 유니폼 존 대기가 6분까지 올라왔습니다. 인기 사이즈는 남은 수량이 적습니다.',
-      insight: '경기 시작 후 시간대(19:30 이후)는 데스크가 한가합니다. 지금 예약하고 경기 시작 직후에 받는 편이 빠릅니다.',
+      summary: '18:00 입장이 시작되며 유니폼 존 대기가 6분까지 올라왔어요. 인기 사이즈는 남은 수량이 적어요.',
+      insight: '경기 시작 후(19:30 이후)는 데스크가 한가해요. 지금 예약하고 경기 시작 직후에 받는 편이 빨라요.',
       zones: {
         uniform: { wait: 6, queue: 2 },
         cheer: { wait: 3, queue: 1 },
@@ -84,8 +84,8 @@
       id: 'pre30', order: 2, phase: 'pre', clock: '18:30', open: true,
       label: '경기 30분 전', short: '30분 전', tag: '혼잡',
       avgWait: 13, level: 3,
-      summary: '18:30 피크. 유니폼 존 대기 16분, 써드 유니폼과 선수 타월은 오늘 품절입니다.',
-      insight: '온라인 주문이 18:30에 마감됩니다. 지금 예약하면 19:30 이후 슬롯으로 피크를 건너뛸 수 있습니다.',
+      summary: '18:30 피크. 유니폼 존 대기 16분, 써드 유니폼과 선수 타월은 오늘 품절이에요.',
+      insight: '온라인 주문이 18:30에 마감돼요. 지금 예약하면 19:30 이후 슬롯으로 피크를 건너뛸 수 있어요.',
       zones: {
         uniform: { wait: 16, queue: 5 },
         cheer: { wait: 9, queue: 3 },
@@ -108,8 +108,8 @@
       id: 'break', order: 3, phase: 'live', clock: '19:50', open: true,
       label: '세트 간 휴식', short: '세트 휴식', tag: '몰림',
       avgWait: 10, level: 2,
-      summary: '19:50 세트 브레이크. 콘세션으로 인파가 몰려 콜라보 존 12분, 응원용품 존 7분입니다.',
-      insight: '휴식 시간에는 현장 구매가 몰립니다. 픽업 예약자는 20:30 이후 슬롯을 쓰면 줄을 서지 않습니다.',
+      summary: '19:50 세트 브레이크. 콘세션으로 인파가 몰려 콜라보 존 대기 12분이에요.',
+      insight: '휴식 시간에는 현장 구매가 몰려요. 픽업 예약자는 20:30 이후 슬롯을 쓰면 줄을 서지 않아요.',
       zones: {
         uniform: { wait: 11, queue: 4 },
         cheer: { wait: 7, queue: 3 },
@@ -132,8 +132,8 @@
       id: 'after', order: 4, phase: 'post', clock: '21:05', open: true,
       label: '경기 종료 후', short: '종료 후', tag: '마감 임박',
       avgWait: 5, level: 1,
-      summary: '21:05 경기 종료. 픽업 데스크는 22:00까지 연장 운영하고, 인기 상품은 오늘 재고가 마감됐습니다.',
-      insight: '종료 후에는 픽업 데스크가 가장 바쁩니다. 21:30 이후 슬롯으로 예약하면 대기 없이 받아 갈 수 있습니다.',
+      summary: '21:05 경기 종료. 픽업 데스크는 22:00까지 운영하고, 인기 상품은 오늘 재고가 마감됐어요.',
+      insight: '종료 후에는 픽업 데스크가 가장 바빠요. 21:30 이후 슬롯으로 예약하면 대기 없이 받아 갈 수 있어요.',
       zones: {
         uniform: { wait: 4, queue: 2 },
         cheer: { wait: 5, queue: 2 },
@@ -157,8 +157,8 @@
       id: 'closed', order: 5, phase: 'off', clock: '10:00', open: false,
       label: '비경기일', short: '비경기일', tag: '팝업 대기',
       avgWait: 0, level: 0,
-      summary: '비경기일에는 팝업 굿즈존을 운영하지 않습니다. 다음 홈경기 12.23 17:00에 열립니다.',
-      insight: '비경기일에도 온라인으로 미리 예약해 두면 다음 홈경기 당일 픽업 데스크에서 바로 받을 수 있습니다.',
+      summary: '비경기일에는 굿즈존을 운영하지 않아요. 다음 홈경기 12.23 17:00에 열려요.',
+      insight: '비경기일에도 온라인으로 미리 예약해 두면 다음 홈경기 당일 픽업 데스크에서 바로 받을 수 있어요.',
       zones: {
         uniform: { wait: 0, queue: 0 },
         cheer: { wait: 0, queue: 0 },
@@ -230,7 +230,7 @@
     {
       id: 'marking-kit', name: '선수 마킹 패키지', cat: 'marking', price: 20000,
       image: 'assets/images/goods/marking-sheet-home.webp', sizes: ['어센틱', '레플리카'], playerPick: true,
-      desc: '등번호와 이름을 새로 부착해 15분 뒤 픽업 데스크에서 찾아갑니다', priceNote: '제안가'
+      desc: '등번호와 이름을 새로 부착해 15분 뒤 픽업 데스크에서 찾아갑니다'
     },
     {
       id: 'photo-marking', name: '25-26 포토 마킹지', cat: 'marking', price: 20000,
@@ -335,7 +335,7 @@
     },
     {
       id: 'xmas-jersey', name: 'MUSINSA 레플리카 크리스마스 유니폼', cat: 'collab', price: 89000,
-      image: 'assets/images/goods/musinsa-xmas-jersey.webp', sizes: UNIFORM_SIZES, marking: true, priceNote: '예상가',
+      image: 'assets/images/goods/musinsa-xmas-jersey.webp', sizes: UNIFORM_SIZES, marking: true,
       desc: '무신사가 디자인한 서울의 숲 니트 패턴 윈터 유니폼'
     },
     {

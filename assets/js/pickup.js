@@ -149,7 +149,13 @@
 
   function confirm() {
     if (confirmBtn.disabled) return;
-    var hasMarking = WON.cart.list().some(function (i) { return i.marking || i.id === 'marking-kit'; });
+    var lines = WON.cart.list().map(function (i) {
+      return {
+        id: i.id, size: i.size, player: i.player || '',
+        marking: !!(i.marking || i.id === 'marking-kit'), next: !!i.next, qty: i.qty
+      };
+    });
+    var hasMarking = lines.some(function (i) { return i.marking && !i.next; });
     var isNext = !!(selectedSlotData && selectedSlotData.next);
     order = {
       code: makeCode(),
@@ -157,8 +163,10 @@
       items: WON.cart.count(),
       total: WON.cart.total(),
       next: isNext,
-      at: new Date().toISOString()
+      at: new Date().toISOString(),
+      lines: lines
     };
+    try { localStorage.setItem('wonpick.order', JSON.stringify(order)); } catch (e) { /* private mode */ }
     document.querySelector('[data-ticket-slot]').textContent = selectedSlot;
     document.querySelector('[data-ticket-items]').textContent = order.items + '건';
     document.querySelector('[data-ticket-total]').textContent = WON.formatPrice(order.total);
