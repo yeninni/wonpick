@@ -18,7 +18,7 @@
   var playerFilter = '';
   var sizeFilter = '';
 
-  var CAT = { uniform: '유니폼', marking: '마킹', cheer: '응원용품', goods: '굿즈·소품', collab: '콜라보' };
+  var CAT = { uniform: '유니폼', marking: '마킹', cheer: '응원용품', goods: '굿즈 / 소품', collab: '콜라보' };
   var CATS = ['uniform', 'cheer', 'goods', 'collab', 'marking'];
 
   function metaLine(p) {
@@ -112,7 +112,7 @@
           var on = WON.alerts.toggle(p.id);
           alertBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
           alertBtn.textContent = on ? '입고 알림 신청됨' : '다음 홈경기 입고 알림 받기';
-          WON.toast(on ? '다음 홈경기 입고 알림을 신청했습니다' : '입고 알림을 해제했습니다');
+          WON.toast(on ? '다음 홈경기 입고 알림을 신청했어요' : '입고 알림을 해제했어요');
         });
       }
     });
@@ -206,11 +206,11 @@
     if (cta) {
       cta.classList.toggle('is-disabled', count === 0);
       cta.setAttribute('aria-disabled', count === 0 ? 'true' : 'false');
-      cta.textContent = count === 0 ? '담은 상품이 없습니다' : '장충 픽업 예약';
+      cta.textContent = count === 0 ? '담은 상품이 없어요' : '장충 픽업 예약';
     }
 
     if (!items.length) {
-      cartBody.innerHTML = '<div class="cart-empty"><strong>담아 둔 상품이 없습니다.</strong><p>상품을 담으면 수령 시간을 예약하고 픽업 코드를 받을 수 있습니다.</p></div>';
+      cartBody.innerHTML = '<div class="cart-empty"><strong>담아 둔 상품이 없어요.</strong><p>상품을 담으면 수령 시간을 예약하고 픽업 패스 QR을 받아요.</p></div>';
     } else {
       cartBody.innerHTML = '';
       items.forEach(function (item) {

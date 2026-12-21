@@ -22,10 +22,10 @@
 
   function stockText(product, sc) {
     var st = WON.stockFor(product, sc.id);
-    if (st.state === 'out') return '오늘 현장 재고가 없습니다. 다음 홈경기 ' + WON.NEXT_GAME_LABEL + ' 수령으로 예약할 수 있습니다.';
-    if (st.state === 'low') return st.label + ' 남았습니다. 사이즈를 먼저 고르는 편이 좋습니다.';
-    if (st.state === 'reserve') return '비경기일입니다. 다음 홈경기 ' + WON.GAME.dateLabel + ' ' + WON.GAME.time + ' 수령으로 예약합니다.';
-    return st.label + ', 픽업 데스크에서 바로 받을 수 있습니다.';
+    if (st.state === 'out') return '오늘 현장 재고가 없어요. 다음 홈경기 ' + WON.NEXT_GAME_LABEL + ' 수령으로 예약할 수 있어요.';
+    if (st.state === 'low') return st.label + ' 남았어요. 사이즈부터 고르는 게 좋아요.';
+    if (st.state === 'reserve') return '비경기일이에요. 다음 홈경기 ' + WON.GAME.dateLabel + ' ' + WON.GAME.time + ' 수령으로 예약돼요.';
+    return st.label + ', 픽업 데스크에서 바로 받아요.';
   }
 
   function open(product, options) {
@@ -189,7 +189,7 @@
         var on = WON.alerts.toggle(product.id);
         alertBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         alertBtn.textContent = on ? '입고 알림 신청됨' : '입고 알림 받기';
-        WON.toast(on ? '다음 홈경기 입고 알림을 신청했습니다' : '입고 알림을 해제했습니다');
+        WON.toast(on ? '다음 홈경기 입고 알림을 신청했어요' : '입고 알림을 해제했어요');
       });
     }
     sheet.querySelector('#opt-add').addEventListener('click', function () {
@@ -201,7 +201,7 @@
         next: nextGame,
         qty: qty
       });
-      WON.toast(nextGame ? '다음 홈경기 수령으로 담았습니다' : '장바구니에 담았습니다');
+      WON.toast(nextGame ? '다음 홈경기 수령으로 담았어요' : '장바구니에 담았어요');
       close();
     });
 
@@ -211,7 +211,7 @@
   }
 
   function catName(cat) {
-    return { uniform: '유니폼', marking: '마킹', cheer: '응원용품', goods: '굿즈·소품', collab: '콜라보' }[cat] || '상품';
+    return { uniform: '유니폼', marking: '마킹', cheer: '응원용품', goods: '굿즈 / 소품', collab: '콜라보' }[cat] || '상품';
   }
 
   window.WONOptions = { open: open };

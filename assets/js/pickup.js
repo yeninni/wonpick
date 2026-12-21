@@ -27,9 +27,9 @@
   function renderItems() {
     var items = WON.cart.list();
     if (!items.length) {
-      itemsEl.innerHTML = '<div class="pickup-empty"><strong>아직 담은 상품이 없습니다.</strong>' +
-        '<p>굿즈 목록에서 유니폼과 응원용품을 담으면 수령 시간을 예약할 수 있습니다.</p>' +
-        '<a class="btn btn-outline btn-sm" href="goods.html">굿즈 목록 보기</a></div>';
+      itemsEl.innerHTML = '<div class="pickup-empty"><strong>아직 담은 상품이 없어요.</strong>' +
+        '<p>굿즈 목록에서 유니폼과 응원용품을 담으면 수령 시간을 예약할 수 있어요.</p>' +
+        '<a class="btn btn-outline btn-sm" href="goods.html?v=3">굿즈 목록 보기</a></div>';
       return;
     }
     itemsEl.innerHTML = '';
@@ -91,15 +91,15 @@
 
     var rec = WON.recommendedSlot(cur);
     if (!available) {
-      slotNote.textContent = '지금은 예약할 수 있는 시간이 없습니다. 비경기일로 전환해 다음 홈경기 수령을 예약할 수 있습니다.';
+      slotNote.textContent = '지금은 예약할 수 있는 시간이 없어요. 비경기일로 바꾸면 다음 홈경기 수령을 예약할 수 있어요.';
     } else if (rec) {
-      slotNote.textContent = '추천 슬롯은 ' + rec.t + '입니다. ' + cur.insight;
+      slotNote.textContent = '추천 픽업 시간은 ' + rec.t + '예요. ' + cur.insight;
     } else {
       slotNote.textContent = cur.insight;
     }
 
     var mc = markingCount();
-    prepNote.textContent = mc ? '마킹 ' + mc + '건, 준비 30분 반영' : '준비 30분 반영';
+    prepNote.textContent = mc ? '마킹 ' + mc + '건, 준비 30분 포함' : '준비 30분 포함';
 
     var stillThere = (cur.slots || []).some(function (s) { return s.t === selectedSlot && s.left > 0 && !s.passed; });
     if (!stillThere) { selectedSlot = null; selectedSlotData = null; }
@@ -119,7 +119,7 @@
       if (!nextEl.hidden) {
         var slotIsNext = !!(selectedSlotData && selectedSlotData.next);
         var nextLabel = (nc > 0 && !slotIsNext) ? '다음 홈경기(12.31 목 19:00)' : '다음 홈경기(12.23 수 19:00)';
-        nextEl.textContent = nextLabel + ' 수령 상품은 다음 경기일 픽업으로 접수됩니다.';
+        nextEl.textContent = nextLabel + ' 수령 상품은 다음 경기일 픽업으로 접수돼요.';
       }
     }
 
@@ -177,7 +177,7 @@
     var lead = document.querySelector('[data-ticket-lead]');
     if (lead) {
       lead.textContent = isNext
-        ? '12월 23일 수요일 19:00, 장충체육관 1층 로비 픽업 데스크. 다음 홈경기 수령 예약으로 접수되었습니다.'
+        ? '12월 23일 수요일 19:00, 장충체육관 1층 로비 픽업 데스크. 다음 홈경기 수령 예약으로 접수됐어요.'
         : WON.GAME.dateLabel + ' ' + WON.GAME.time + ', 장충체육관 1층 로비 픽업 데스크';
     }
     document.getElementById('ticketCode').textContent = order.code;

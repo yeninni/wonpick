@@ -37,7 +37,7 @@
       label: '경기 2시간 전', short: '2시간 전', tag: '여유',
       avgWait: 2, level: 0,
       summary: '17:00 굿즈존 오픈. 네 구역 모두 여유롭고 첫 픽업 슬롯 17:30부터 열려 있어요.',
-      insight: '경기 시작 2시간 전에는 대기가 거의 없어요. 지금 마킹을 접수하면 경기 전에 여유롭게 받을 수 있어요.',
+      insight: '경기 시작 2시간 전에는 대기가 거의 없어요. 지금 마킹을 접수하면 경기 전에 여유롭게 받아요.',
       zones: {
         uniform: { wait: 2, queue: 1 },
         cheer: { wait: 1, queue: 1 },
@@ -60,7 +60,7 @@
       id: 'pre1', order: 1, phase: 'pre', clock: '18:00', open: true,
       label: '경기 1시간 전', short: '1시간 전', tag: '보통',
       avgWait: 5, level: 1,
-      summary: '18:00 입장이 시작되며 유니폼 존 대기가 6분까지 올라왔어요. 인기 사이즈는 남은 수량이 적어요.',
+      summary: '18:00 입장이 시작돼 유니폼 존 대기가 6분까지 올라왔어요. 인기 사이즈는 남은 수량이 적어요.',
       insight: '경기 시작 후(19:30 이후)는 데스크가 한가해요. 지금 예약하고 경기 시작 직후에 받는 편이 빨라요.',
       zones: {
         uniform: { wait: 6, queue: 2 },
@@ -96,7 +96,7 @@
         { t: '17:30', left: 0, passed: true },
         { t: '18:00', left: 0, passed: true },
         { t: '18:30', left: 0, passed: true },
-        { t: '19:00', left: 0, reason: '준비 30분이 필요해 마감됐습니다' },
+        { t: '19:00', left: 0, reason: '준비 30분이 필요해 마감됐어요' },
         { t: '19:30', left: 9, rec: true },
         { t: '20:00', left: 7 },
         { t: '20:30', left: 8 },
@@ -230,7 +230,7 @@
     {
       id: 'marking-kit', name: '선수 마킹 패키지', cat: 'marking', price: 20000,
       image: 'assets/images/goods/marking-sheet-home.webp', sizes: ['어센틱', '레플리카'], playerPick: true,
-      desc: '등번호와 이름을 새로 부착해 15분 뒤 픽업 데스크에서 찾아갑니다'
+      desc: '등번호와 이름을 새로 부착해 15분 뒤 픽업 데스크에서 찾아가요'
     },
     {
       id: 'photo-marking', name: '25-26 포토 마킹지', cat: 'marking', price: 20000,
@@ -408,7 +408,7 @@
   var ZONES = [
     {
       id: 'uniform', no: '01', short: '유니폼', name: '유니폼 & 마킹 존',
-      desc: '26/27 홈, 어웨이, 리베로, 써드 유니폼을 입어 보고 그 자리에서 마킹을 접수합니다. 접수한 마킹은 15분 뒤 4번 픽업 데스크에서 찾아갑니다.',
+      desc: '26/27 홈, 어웨이, 리베로, 써드 유니폼을 입어 보고 그 자리에서 마킹을 접수해요. 접수한 마킹은 15분 뒤 4번 픽업 데스크에서 찾아가요.',
       rect: { x: 22, y: 26, w: 118, h: 52 }, stand: { x: 78, y: 88 },
       label: { x: 24, y: 28 },
       items: ['auth-home', 'replica-home', 'third-seoul', 'marking-kit'],
@@ -416,7 +416,7 @@
     },
     {
       id: 'cheer', no: '02', short: '응원용품', name: '응원용품 존',
-      desc: '공식 응원봉, 응원타올, 니트머플러, 선수 타월을 한자리에 모았습니다. 온라인에서 품절된 선수 타월은 경기일 현장 수량으로만 풀립니다.',
+      desc: '공식 응원봉, 응원타올, 니트머플러, 선수 타월을 한자리에 모았어요. 온라인에서 품절된 선수 타월은 경기일 현장 수량으로만 풀려요.',
       rect: { x: 160, y: 26, w: 118, h: 52 }, stand: { x: 222, y: 88 },
       label: { x: 162, y: 28 },
       items: ['cheer-stick', 'knit-muffler', 'emblem-towel', 'player-towel'],
@@ -424,7 +424,7 @@
     },
     {
       id: 'collab', no: '03', short: '콜라보', name: '콜라보 & 손그림 굿즈 존',
-      desc: '무신사 윈터 콜렉션과 26/27 손그림 굿즈, 직관가방을 함께 운영합니다. 손그림 라인은 시즌 한정 수량이라 경기일마다 빨리 소진됩니다.',
+      desc: '무신사 윈터 콜렉션과 26/27 손그림 굿즈, 직관가방을 함께 팔아요. 손그림 라인은 시즌 한정 수량이라 경기일마다 빨리 소진돼요.',
       rect: { x: 22, y: 122, w: 118, h: 46 }, stand: { x: 78, y: 116 },
       label: { x: 24, y: 124 },
       items: ['xmas-jersey', 'varsity', 'hood-zip', 'stadium-bag'],
@@ -432,7 +432,7 @@
     },
     {
       id: 'pickup', no: '04', short: '픽업', name: '장충 픽업 데스크',
-      desc: '온라인으로 예약한 주문을 QR로 확인하고 바로 건네드립니다. 마킹 완료 상품도 이곳에서 받습니다.',
+      desc: '온라인으로 예약한 주문을 QR로 확인하고 바로 건네드려요. 마킹 완료 상품도 이곳에서 받아요.',
       rect: { x: 196, y: 120, w: 82, h: 34 }, stand: { x: 237, y: 166 },
       label: { x: 198, y: 122 },
       items: [],

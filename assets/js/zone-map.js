@@ -307,7 +307,7 @@
       if (zone) {
         var zs = WON.zoneState(zone.id, sc);
         statusEl.innerHTML = '<span class="status-dot"></span>' + zone.no + ' ' + zone.name + ', ' +
-          (sc.open ? '대기 ' + zs.wait + '분, ' + WON.LEVELS[zs.level].label : '운영 전') + ', ' + sc.clock + ' 기준';
+          (sc.open ? '대기 ' + zs.wait + '분(' + WON.LEVELS[zs.level].label + ')' : '운영 전') + ', ' + sc.clock + ' 기준';
       } else {
         statusEl.innerHTML = '<span class="status-dot"></span>' + sc.summary;
       }
@@ -515,7 +515,7 @@
       if (zone.id === 'pickup') {
         html += '<div class="pickup-mini">';
         html += '<div class="pickup-mini-top"><span class="pickup-mini-code">예약 조회</span><span class="tag tag-blue">QR</span></div>';
-        html += '<p>굿즈 목록에서 상품을 담고 수령 시간을 고르면 이 데스크에서 바로 받습니다. 평균 수령 40초, 마킹 상품은 접수 15분 뒤 도착합니다.</p>';
+        html += '<p>굿즈 목록에서 상품을 담고 수령 시간을 고르면 이 데스크에서 바로 받아요. 평균 40초면 끝나고, 마킹 상품은 접수 15분 뒤에 도착해요.</p>';
         html += '<a class="btn btn-primary btn-sm" href="pickup.html">픽업 예약하기</a>';
         html += '</div>';
       } else {
