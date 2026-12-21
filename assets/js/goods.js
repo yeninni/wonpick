@@ -5,6 +5,15 @@
   var grid = document.getElementById('goodsGrid');
   var emptyEl = document.getElementById('goodsEmpty');
   var cartBody = document.querySelector('[data-cart-body]');
+  var search = document.getElementById('catalogSearch');
+  var cartPanel = document.getElementById('cartPanel');
+  document.querySelector('.open-cart').onclick = function () { cartPanel.showModal(); };
+  document.querySelector('.close-cart').onclick = function () { cartPanel.close(); };
+  search.addEventListener('input', renderGoods);
+  search.form.onsubmit = function (event) {
+    event.preventDefault();
+    document.getElementById('catalog').scrollIntoView();
+  };
   var filter = 'all';
   var playerFilter = '';
   var sizeFilter = '';
@@ -34,6 +43,8 @@
   }
 
   function matches(p, skipCat) {
+    var term = search.value.replace(/\s/g, '').toLowerCase();
+    if (!(p.name + CAT[p.cat]).replace(/\s/g, '').toLowerCase().includes(term)) return false;
     if (!skipCat && filter !== 'all' && p.cat !== filter) return false;
     if (playerFilter) {
       var canMark = p.marking || p.id === 'marking-kit';
@@ -74,18 +85,19 @@
       var actionLabel = st.state === 'out' ? '다음 경기일 예약' : st.state === 'reserve' ? '미리 예약하기' : '옵션 선택';
       card.innerHTML =
         '<div class="goods-art">' +
+          '<span class="peek-cat">' + CAT[p.cat] + '</span>' +
           '<div class="goods-badges">' + badgesFor(p, st) + '</div>' +
           WONArt.render(p, { eager: eager }) +
         '</div>' +
         '<div class="goods-body">' +
-          '<span class="goods-cat">' + CAT[p.cat] + '</span>' +
+
           '<h3>' + p.name + '</h3>' +
           '<p class="goods-meta">' + metaLine(p) + '</p>' +
           '<div class="goods-price-row">' +
             '<span class="goods-price">' + WON.formatPrice(p.price) + (p.priceNote ? '<i>' + p.priceNote + '</i>' : '') + '</span>' +
             '<span class="stock-tag ' + stockClass(st.state) + '">' + st.label + '</span>' +
           '</div>' +
-          '<button type="button" class="btn ' + (st.state === 'out' ? 'btn-outline' : 'btn-outline') + ' btn-block" data-open="' + p.id + '">' + actionLabel + '</button>' +
+          '<button type="button" class="btn btn-primary btn-block" data-open="' + p.id + '">' + actionLabel + '</button>' +
           (st.state === 'out' || st.state === 'reserve'
             ? '<button type="button" class="goods-alert" data-alert="' + p.id + '" aria-pressed="' + (alerted ? 'true' : 'false') + '">' + (alerted ? '입고 알림 신청됨' : '다음 홈경기 입고 알림 받기') + '</button>'
             : '') +
@@ -125,10 +137,11 @@
     var catalogTime = document.querySelector('[data-catalog-time]');
     if (catalogTime) catalogTime.textContent = sc.open ? sc.clock + ' 기준' : '비경기일';
     var resetBtn = document.getElementById('filterReset');
-    if (resetBtn) resetBtn.hidden = !(filter !== 'all' || playerFilter || sizeFilter);
+    if (resetBtn) resetBtn.hidden = !(search.value || filter !== 'all' || playerFilter || sizeFilter);
   }
 
   function resetFilters() {
+    search.value = '';
     filter = 'all';
     playerFilter = '';
     sizeFilter = '';

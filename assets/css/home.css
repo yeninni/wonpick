@@ -1,6 +1,6 @@
 .campaign { height:clamp(250px,30vw,480px); position:relative; overflow:hidden; background:#242424; }
 .campaign::before { content:""; position:absolute; inset:0; background:url(../images/goods/musinsa-varsity.webp) center 6% / cover; filter:grayscale(90%) brightness(.82); }
-.campaign h1 { position:absolute; left:4%; bottom:50px; font: bold clamp(100px,11vw,215px)/1 Arial,sans-serif; color:white; letter-spacing:-.08em; }
+.campaign h1, .campaign .catalog-word { position:absolute; left:4%; bottom:50px; font: bold clamp(100px,11vw,215px)/1 Arial,sans-serif; color:white; letter-spacing:-.08em; }
 .campaign a { position:absolute; right:6%; bottom:74px; color:white; background:#111b; padding:10px 16px; border-radius:30px; font-size:13px; }
 .shop-heading,.shop-heading form,.shop-links { display:flex; align-items:center; justify-content:space-between; }
 .shop-heading { margin-bottom:20px; gap:12px; }
@@ -26,7 +26,7 @@
 @media(max-width:800px){
   .campaign::before { background-position:center 18%; }
 
-  .campaign h1 { bottom:54px; }
+  .campaign h1, .campaign .catalog-word { bottom:54px; }
   .campaign a { left:5%; right:auto; bottom:36px; font-size:11px; padding:6px 10px; }
   .shop-heading h2 { font-size:19px; }
   .shop-heading form { width:59%; }

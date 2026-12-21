@@ -13,7 +13,8 @@
 <link rel="preload" as="font" href="assets/fonts/nanum/NanumSquareNeo-dEb.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/fonts/nanum/NanumSquareNeo-bRg.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/goods.css">
+<link rel="stylesheet" href="assets/css/home.css?v=3">
+<link rel="stylesheet" href="assets/css/goods.css?v=3">
 <link rel="stylesheet" href="assets/css/theme.css">
 </head>
 <body data-page="goods">
@@ -33,14 +34,18 @@
     <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="주 메뉴">
       <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
     </button>
-    <span class="venue-badge"><span class="dot" aria-hidden="true"></span>서울 장충체육관</span>
+    <button class="open-cart btn btn-primary btn-sm">장바구니 <span data-cart-count>0</span></button>
   </div>
 </header>
 
+<div class="campaign catalog-banner">
+  <div class="catalog-word" aria-hidden="true">Shop</div>
+  <a href="#catalog">공식 굿즈 <span data-catalog-count>29종</span> ↓</a>
+</div>
 <div class="storefront">
 <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
   <a href="index.html">굿즈존</a>
-  <a href="goods.html" aria-current="page">굿즈 목록</a>
+  <a href="goods.html?v=3" aria-current="page">굿즈 목록</a>
   <a href="pickup.html">장충 픽업</a>
   <a href="marking.html">마킹 진행</a>
   <a href="index.html#arrival">도착 시간 선택</a>
@@ -49,21 +54,15 @@
 
 <main>
 
-  <section class="wrap page-head">
-    <div class="page-head-row">
-      <div>
-        <p class="eyebrow">GOODS CATALOG</p>
-        <h1>굿즈 목록</h1>
-        <p class="desc">12월 23일 한국전력전, 공식 굿즈 29종. 도착 시간을 고르면 사이즈별 남은 재고가 바로 바뀝니다. 선수와 사이즈로 찾고, 담아 둔 상품은 장충 픽업에서 수령 시간을 예약하세요.</p>
-      </div>
-      <div class="catalog-status">
-        <span class="catalog-count" data-catalog-count>29종</span>
-        <span class="catalog-time" data-catalog-time>17:00 기준</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
+  <div class="shop-heading" id="catalog">
+    <h1>굿즈 목록</h1>
+    <form role="search">
+      <input type="search" id="catalogSearch" aria-label="굿즈 검색" placeholder="굿즈 검색">
+      <button>검색</button>
+    </form>
+  </div>
+  <details class="arrival-picker">
+    <summary>도착 예정 시간　<span data-catalog-time></span></summary>
     <div class="phase-bar" aria-label="경기 당일 시간대 선택">
       <span class="phase-bar-label">도착 예정 시간</span>
       <div class="phase-chips" role="group" aria-label="운영 시간대 선택">
@@ -76,7 +75,7 @@
       </div>
       <span class="phase-note" data-stock-note>17:00 기준 재고</span>
     </div>
-  </section>
+  </details>
 
   <section class="wrap goods-layout">
     <div class="goods-main">
@@ -118,10 +117,10 @@
       <p class="grid-note">도착 시간 기준 현장 재고입니다. 오늘 품절된 상품은 다음 홈경기(12.31 목 19:00) 수령으로 예약하거나 입고 알림을 신청할 수 있어요.</p>
     </div>
 
-    <aside class="cart-panel card" id="cartPanel" aria-label="픽업 장바구니">
+    <dialog class="cart-panel card" id="cartPanel" aria-label="픽업 장바구니">
       <div class="cart-head">
         <h2>픽업 장바구니</h2>
-        <span class="cart-count" data-cart-count>0</span>
+        <button class="close-cart" aria-label="장바구니 닫기">×</button>
       </div>
       <div class="cart-body" data-cart-body></div>
       <div class="cart-foot">
@@ -129,7 +128,7 @@
         <a class="btn btn-primary btn-block" href="pickup.html" data-cart-cta>장충 픽업 예약</a>
         <p class="cart-note">체험용 장바구니입니다. 실제 결제는 진행되지 않아요.</p>
       </div>
-    </aside>
+    </dialog>
   </section>
 
   <section class="wrap section marking-section" id="marking" aria-labelledby="marking-title">
@@ -167,6 +166,6 @@
 <script src="assets/js/store.js"></script>
 <script src="assets/js/product-art.js"></script>
 <script src="assets/js/option-dialog.js"></script>
-<script src="assets/js/goods.js"></script>
+<script src="assets/js/goods.js?v=3"></script>
 </body>
 </html>
