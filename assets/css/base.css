@@ -105,11 +105,11 @@ strong { font-weight: 700; }
   white-space: nowrap;
 }
 
-.brand-mark {
+.brand-logo {
   display: block;
-  width: 22px;
-  height: 22px;
-  image-rendering: pixelated;
+  height: 30px;
+  width: auto;
+  object-fit: contain;
 }
 
 .menu-toggle {
@@ -710,10 +710,13 @@ strong { font-weight: 700; }
   .footer-inner { flex-direction: column; gap: 14px; }
 }
 
+@media (max-width: 800px) {
+  .brand-logo { height: 24px; }
+}
+
 @media (max-width: 720px) {
   .header-inner { gap: 6px; padding: 0 12px; }
   .brand { font-size: 16px; gap: 5px; }
-  .brand-mark { width: 19px; height: 19px; }
   .venue-badge { padding: 5px 8px; font-size: 10px; }
   .page-head { padding-top: 24px; padding-bottom: 18px; }
   .page-head h1 { font-size: 24px; }
