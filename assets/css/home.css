@@ -1,33 +1,39 @@
-.campaign { height:clamp(250px,30vw,480px); position:relative; overflow:hidden; background:#242424; }
-.campaign::before { content:""; position:absolute; inset:0; background:url(../images/goods/musinsa-varsity.webp) center 6% / cover; filter:grayscale(90%) brightness(.82); }
-.campaign h1, .campaign .catalog-word { position:absolute; left:4%; bottom:50px; font: bold clamp(100px,11vw,215px)/1 'SUIT', sans-serif; color:white; letter-spacing:-.08em; }
-.campaign a { position:absolute; right:6%; bottom:74px; color:white; background:#111b; padding:10px 16px; border-radius:30px; font-size:13px; }
+.campaign { height:clamp(250px,30vw,480px); position:relative; overflow:hidden; background:#eef5fd; }
+.campaign::before { content:""; position:absolute; inset:0; background:#eef5fd url(../images/campaign-court-bg.svg) center top / cover no-repeat; }
+.campaign h1, .campaign .catalog-word { position:absolute; left:4%; bottom:50px; z-index:1; font: bold clamp(100px,11vw,215px)/1 'SUIT', sans-serif; color:#0f172a; letter-spacing:-.08em; }
+.campaign a { position:absolute; right:6%; bottom:74px; z-index:1; color:white; background:#006acc; padding:10px 18px; border-radius:30px; font-size:13px; font-weight:700; box-shadow:0 8px 20px rgba(0, 106, 204, .22); transition:background-color .15s ease, box-shadow .15s ease; }
+.campaign a:hover { background:#0054aa; box-shadow:0 10px 24px rgba(0, 84, 170, .26); }
 .shop-heading,.shop-heading form,.shop-links { display:flex; align-items:center; justify-content:space-between; }
 .shop-heading { margin-bottom:20px; gap:12px; }
-.shop-heading h2 { font-size:26px; letter-spacing:-1px; }
-.shop-heading form { background:#f5f5f5; padding:5px; border-radius:28px; width:42%; }
-.shop-heading input { min-width:0; flex:1; padding:0 12px; font-size:13px; border:none; background:none; }
-.shop-heading button,.pick-action,.shop-links a { background:#171717; color:white; border:0; border-radius:28px; padding:9px 20px; font-size:12px; cursor:pointer; }
+.shop-heading h2 { font-size:26px; letter-spacing:-1px; color:#0c2340; }
+.shop-heading form { background:#f3f6fb; padding:5px; border-radius:28px; width:42%; border:1px solid #e4ebf3; }
+.shop-heading input { min-width:0; flex:1; padding:0 12px; font-size:13px; border:none; background:none; color:#0f172a; }
+.shop-heading input::placeholder { color:#8c9bb0; }
+.shop-heading button,.pick-action,.shop-links a { background:#006acc; color:white; border:0; border-radius:28px; padding:9px 20px; font-size:12px; font-weight:700; cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease; }
+.shop-heading button:hover,.pick-action:hover { background:#0054aa; }
 .peek-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 20px; }
 .peek-card,.peek-card:hover { position:relative; border:none; box-shadow:none; border-radius:0; text-align:left; padding:0; cursor:pointer; }
-.peek-art { background:#f2f2f2; border:none; border-radius:16px; aspect-ratio:1.12; }
+.peek-art { background:#f4f7fb; border:none; border-radius:16px; aspect-ratio:1.12; }
 .peek-art img { object-fit:contain; mix-blend-mode:multiply; }
 .peek-body { padding:12px 1px 2px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; }
-.peek-cat { position:absolute; right:12px; top:12px; background:white; padding:4px 10px; color:#333; border-radius:20px; }
+.peek-cat { position:absolute; right:12px; top:12px; background:white; padding:4px 10px; color:#0054aa; border:1px solid #e4ebf3; border-radius:20px; font-size:10.5px; font-weight:700; }
 .peek-body strong,.peek-price,.peek-stock { margin:0; }
-.peek-body strong { font-size:14px; }
-.peek-price { text-align:right; }
+.peek-body strong { font-size:14px; color:#0f172a; }
+.peek-price { text-align:right; color:#0f172a; }
 .pick-action { text-align:center; padding:8px 12px; }
 .shop-links { justify-content:center; margin:36px 0 52px; }
-.shop-links a { background:white; border:1px solid #ccc; color:black; padding:12px 24px; }
-.schedule { background:#202020; color:white; padding:22px; border-radius:16px; font-size:14px; margin-bottom:20px; }
-.schedule summary { cursor:pointer; font-weight:bold; }
-.schedule p { margin-top:14px; line-height:1.7; }
+.shop-links a { background:white; border:1px solid #c7d9ea; color:#0c2340; padding:12px 24px; }
+.shop-links a:hover { background:#f5f9ff; border-color:#006acc; color:#0054aa; }
+.schedule { background:#f3f6fb; border:1px solid #dce6f2; color:#0f172a; padding:22px; border-radius:16px; font-size:14px; margin-bottom:20px; }
+.schedule summary { cursor:pointer; font-weight:700; color:#0c2340; }
+.schedule summary::marker { color:#006acc; }
+.schedule p { margin-top:14px; line-height:1.7; color:#2b3f5c; }
 @media(max-width:800px){
-  .campaign::before { background-position:center 18%; }
+  .campaign::before { background-position:78% top; }
+  .campaign::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(180deg, rgba(245,250,255,0) 28%, rgba(245,250,255,.72) 56%, rgba(247,251,255,.96) 84%, #f8fbff 100%); }
 
-  .campaign h1, .campaign .catalog-word { bottom:54px; }
-  .campaign a { left:5%; right:auto; bottom:36px; font-size:11px; padding:6px 10px; }
+  .campaign h1, .campaign .catalog-word { left:5%; bottom:80px; font-size:clamp(80px,22vw,104px); }
+  .campaign a { left:5%; right:auto; bottom:28px; font-size:11px; padding:8px 14px; }
   .shop-heading h2 { font-size:19px; }
   .shop-heading form { width:59%; }
   .shop-heading button { padding:8px 12px; }
