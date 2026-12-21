@@ -136,35 +136,61 @@ strong { font-weight: 700; }
   image-rendering: pixelated;
 }
 
+.menu-toggle {
+  display: none;
+  order: -1;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
 .site-nav {
-  display: flex;
-  align-self: center;
-  gap: 4px;
+  position: fixed;
+  z-index: 39;
+  top: 61px;
+  left: max(0px, (100% - var(--wrap)) / 2);
+  width: 188px;
+  padding: 32px 0 24px 28px;
+  max-height: calc(100dvh - 61px);
+  overflow-y: auto;
 }
 
 .site-nav a {
-  position: relative;
   display: flex;
   align-items: center;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 400;
-  color: #cfe4fb;
-  white-space: nowrap;
-  transition: color .15s ease, background-color .15s ease;
-}
-
-.site-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-
-.site-nav a[aria-current='page'] {
-  color: var(--navy);
-  background: #fff;
+  justify-content: space-between;
+  min-height: 46px;
+  border-bottom: 1px solid #dce5ef;
+  color: #465971;
+  font-size: 14px;
   font-weight: 700;
 }
 
-.site-nav a[aria-current='page']:hover { background: #fff; }
+.site-nav a:hover { color: var(--navy); text-decoration: underline; }
+.site-nav a:focus-visible { outline-offset: -2px; }
+.site-nav a[aria-current] { color: var(--navy); border-color: currentColor; }
+.site-nav a[aria-current]::after { content: "→"; font-size: 18px; }
+
+@media (min-width: 1101px) {
+  body { --wrap: 1320px; }
+  main { max-width: var(--wrap); margin: auto; padding-left: 200px; }
+}
+
+@media (max-width: 1100px) {
+  .menu-toggle { display: grid; }
+  .site-nav {
+    display: none;
+    width: min(280px, 86vw);
+    padding: 16px 24px 28px;
+    background: white;
+    box-shadow: 0 12px 28px #06244926;
+  }
+  .site-nav.is-open { display: block; }
+}
 
 .venue-badge {
   display: inline-flex;
@@ -709,27 +735,10 @@ strong { font-weight: 700; }
 }
 
 @media (max-width: 720px) {
-  .site-header { position: static; }
-  .header-inner {
-    flex-wrap: wrap;
-    height: auto;
-    gap: 0;
-    padding-top: 14px;
-  }
-  .brand { font-size: 17px; }
+  .header-inner { gap: 6px; padding: 0 12px; }
+  .brand { font-size: 16px; gap: 5px; }
   .brand-mark { width: 19px; height: 19px; }
-  .venue-badge { padding: 5px 10px; font-size: 10.5px; }
-  .site-nav {
-    order: 3;
-    width: calc(100% + 8px);
-    gap: 2px;
-    height: 46px;
-    margin-top: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .site-nav a { height: 32px; padding: 0 11px; font-size: 12.5px; }
+  .venue-badge { padding: 5px 8px; font-size: 10px; }
   .page-head { padding-top: 24px; padding-bottom: 18px; }
   .page-head h1 { font-size: 24px; }
   .page-head .desc { font-size: 12.5px; }

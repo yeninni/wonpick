@@ -361,7 +361,7 @@
 .cart-bar.is-empty .cart-bar-copy strong { color: var(--muted); }
 .cart-bar.is-empty .btn { background: #e3ecf6; color: #8496a9; box-shadow: none; pointer-events: none; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1300px) {
   .goods-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; }
   .goods-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
