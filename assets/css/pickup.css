@@ -473,7 +473,7 @@
 
 @media (max-width: 900px) {
   .pickup-date { align-items: flex-start; text-align: left; }
-  .page-head-row .pickup-date { width: 100%; }
+  .page-head-row .pickup-date { width: auto; }
   .pass-body { grid-template-columns: 1fr; }
   .pass-main { padding: 22px 20px 22px; }
   .pass-main h2 { font-size: 21px; }

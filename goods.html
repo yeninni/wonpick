@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>굿즈 목록 | WONPICK</title>
 <meta name="description" content="26/27 유니폼, 응원용품, 키링·소품, 무신사 윈터 콜렉션까지 공식 상품 이미지로. 시간대별 재고를 확인하고 장충 픽업으로 담아 보세요.">
-<meta name="theme-color" content="#063671">
+<meta name="theme-color" content="#171717">
 <meta property="og:type" content="website">
 <meta property="og:title" content="굿즈 목록 | WONPICK">
 <meta property="og:description" content="26/27 유니폼, 응원용품, 키링·소품, 무신사 윈터 콜렉션까지 공식 상품 이미지로. 시간대별 재고를 확인하고 장충 픽업으로 담아 보세요.">
@@ -14,6 +14,7 @@
 <link rel="preload" as="font" href="assets/fonts/nanum/NanumSquareNeo-bRg.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/goods.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 </head>
 <body data-page="goods">
 
@@ -21,10 +22,10 @@
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="WONPICK 홈">
       <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
-        <rect x="2" y="2" width="16" height="16" fill="#063671"/>
+        <rect x="2" y="2" width="16" height="16" fill="#171717"/>
         <rect x="4" y="4" width="5" height="5" fill="#ffffff"/>
-        <rect x="11" y="4" width="5" height="5" fill="#67d8ff"/>
-        <rect x="4" y="11" width="5" height="5" fill="#67d8ff"/>
+        <rect x="11" y="4" width="5" height="5" fill="#fff"/>
+        <rect x="4" y="11" width="5" height="5" fill="#fff"/>
         <rect x="11" y="11" width="5" height="5" fill="#ffffff"/>
       </svg>
       WONPICK
@@ -36,11 +37,14 @@
   </div>
 </header>
 
+<div class="storefront">
 <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
   <a href="index.html">굿즈존</a>
   <a href="goods.html" aria-current="page">굿즈 목록</a>
   <a href="pickup.html">장충 픽업</a>
   <a href="marking.html">마킹 진행</a>
+  <a href="index.html#arrival">도착 시간 선택</a>
+  <a href="index.html#zone">굿즈존 지도</a>
 </nav>
 
 <main>
@@ -142,6 +146,7 @@
   </section>
 
 </main>
+</div>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
