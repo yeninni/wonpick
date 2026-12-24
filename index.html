@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css">
 <link rel="stylesheet" href="assets/css/base.css?v=4">
-<link rel="stylesheet" href="assets/css/zone.css?v=3">
+<link rel="stylesheet" href="assets/css/zone.css?v=4">
 <link rel="stylesheet" href="assets/css/home.css?v=5">
 <link rel="stylesheet" href="assets/css/theme.css?v=3">
 </head>
@@ -75,6 +75,20 @@
           <div><dt>추천 픽업</dt><dd data-stat="slot">17:30</dd></div>
         </dl>
       </div>
+      <div class="time-slider">
+        <div class="ts-head">
+          <label for="arrivalRange" class="ts-label">도착 시간 슬라이더</label>
+          <output for="arrivalRange" class="ts-out" data-slider-out>17:00 · 경기 시작 2시간 전</output>
+        </div>
+        <input id="arrivalRange" class="ts-range" type="range" min="-120" max="125" step="5" value="-120" data-time-slider aria-label="도착 예정 시간. 경기 시작 2시간 전부터 경기 종료 후까지 조절해요.">
+        <div class="ts-scale" aria-hidden="true">
+          <span style="left:0%">17:00</span>
+          <span style="left:36.7%">18:30<i> 피크</i></span>
+          <span style="left:49%">19:00</span>
+          <span style="left:69.4%">19:50</span>
+          <span style="left:100%">21:05</span>
+        </div>
+      </div>
       <div class="timeline" role="group" aria-label="도착 예정 시간 선택">
         <button type="button" class="tl-node" data-scenario="pre2" data-level="0" aria-pressed="true">
           <span class="tl-time">17:00</span><span class="tl-name">경기 2시간 전</span><span class="tl-tag">여유</span>
@@ -104,7 +118,7 @@
       <div>
         <p class="eyebrow">GOODS ZONE MAP</p>
         <h2 id="zone-title">장충체육관 굿즈존</h2>
-        <p class="desc">구역을 누르면 안내 캐릭터가 그 자리로 걸어가 대기 시간과 남은 재고를 알려 줘요.</p>
+        <p class="desc">구역을 누르면 안내 스태프가 그 자리로 걸어가 대기 시간과 남은 재고를 알려 줘요.</p>
       </div>
       <div class="zone-actions">
         <button type="button" class="btn btn-outline" data-reset>입구로</button>
@@ -115,26 +129,26 @@
     <div class="zone-layout">
       <div class="map-card">
         <div class="map-top">
-          <span>경기일 굿즈존 배치도, 입구 기준</span>
-          <span class="map-clock" data-map-clock>17:00 운영 중</span>
+          <span>경기일 굿즈존, 입구 기준</span>
+          <span class="map-top-right">
+            <span class="map-live"><i aria-hidden="true"></i>매장 안 <b data-map-people>0</b>명</span>
+            <span class="map-clock" data-map-clock>17:00 운영 중</span>
+          </span>
         </div>
         <div class="map-stage">
-          <canvas width="600" height="400" role="img" aria-label="장충체육관 경기일 굿즈존 배치도. 유니폼과 마킹, 응원용품, 콜라보와 손그림 굿즈, 픽업 데스크 네 구역과 픽셀 안내 캐릭터가 그려져 있어요."></canvas>
+          <canvas width="320" height="220" role="img" aria-label="장충체육관 경기일 굿즈존을 아이소메트릭 픽셀 아트로 그린 배치도. 유니폼과 마킹 존, 응원용품 존, 콜라보와 손그림 굿즈 존, QR 픽업 데스크, 포토존과 픽셀 팬들이 줄 서고 구경하는 모습이 그려져 있어요."></canvas>
           <div class="map-zones" role="group" aria-label="구역 바로 선택"></div>
-          <div class="map-guide" data-facing="front" aria-hidden="true">
-            <img class="guide-front" src="assets/images/woori-guide.png" width="941" height="1672" alt="">
-            <img class="guide-side" src="assets/images/woori-guide-side.webp" width="941" height="1672" alt="">
-            <img class="guide-back" src="assets/images/woori-guide-back.webp" width="941" height="1672" alt="">
-          </div>
+          <div class="map-pop is-hidden" role="dialog" aria-label="구역 안내"></div>
           <div class="map-bubble is-hidden" aria-hidden="true"></div>
         </div>
         <div class="map-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span>17:00 기준 네 구역 모두 운영 중, 평균 대기 2분</div>
         <div class="zone-tabs" role="group" aria-label="구역 바로 선택"></div>
         <div class="map-legend">
-          <span><i class="lg lg-char" aria-hidden="true"></i>안내 캐릭터</span>
+          <span><i class="lg lg-char" aria-hidden="true"></i>안내 스태프</span>
           <span><i class="lg lg-route" aria-hidden="true"></i>이동 경로</span>
-          <span><i class="lg lg-cong" aria-hidden="true"></i>혼잡도 색상</span>
+          <span><i class="lg lg-cong" aria-hidden="true"></i>혼잡도 바닥 색</span>
           <span><i class="lg lg-alert" aria-hidden="true"></i>품절 상품</span>
+          <span><i class="lg lg-people" aria-hidden="true"></i>구경하는 팬</span>
           <span><i class="lg lg-entrance" aria-hidden="true"></i>입구</span>
         </div>
       </div>
@@ -205,7 +219,7 @@
 <script src="assets/js/store.js?v=2"></script>
 <script src="assets/js/product-art.js"></script>
 <script src="assets/js/option-dialog.js?v=2"></script>
-<script src="assets/js/zone-map.js?v=2"></script>
+<script src="assets/js/zone-map.js?v=3"></script>
 <script>
 (function () {
   WONZone.mount(document.querySelector('.zone-layout'));
@@ -226,6 +240,8 @@
     if (insight) insight.textContent = sc.insight;
     var clock = document.querySelector('[data-map-clock]');
     clock.textContent = sc.open ? sc.clock + ' 운영 중' : '비경기일 휴무';
+    if (slider && !sliding && ANCHOR[sc.id] != null) slider.value = ANCHOR[sc.id];
+    refreshSlider();
   }
 
   document.addEventListener('click', function (e) {
@@ -234,6 +250,55 @@
     WON.setScenario(btn.getAttribute('data-scenario'));
     refreshScenario();
   });
+
+  // 도착 시간 슬라이더: -120분(경기 2시간 전) ~ +125분(경기 종료 후)
+  var slider = document.querySelector('[data-time-slider]');
+  var sliderOut = document.querySelector('[data-slider-out]');
+  var ANCHOR = { pre2: -120, pre1: -60, pre30: -30, break: 50, after: 125 };
+  var STOPS = [{ m: -120, id: 'pre2' }, { m: -60, id: 'pre1' }, { m: -30, id: 'pre30' }, { m: 50, id: 'break' }, { m: 125, id: 'after' }];
+  var sliding = false;
+
+  function scenarioForMinute(m) {
+    var best = STOPS[0];
+    for (var i = 1; i < STOPS.length; i++) {
+      if (m > (STOPS[i - 1].m + STOPS[i].m) / 2) best = STOPS[i];
+    }
+    return best.id;
+  }
+  function clockForMinute(m) {
+    var total = 19 * 60 + m;
+    var h = Math.floor(total / 60), mm = total % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+  function labelForMinute(m) {
+    if (m < 0) {
+      var mins = -m, h = Math.floor(mins / 60), mm = mins % 60;
+      if (h && mm) return '경기 시작 ' + h + '시간 ' + mm + '분 전';
+      if (h) return '경기 시작 ' + h + '시간 전';
+      return '경기 시작 ' + mm + '분 전';
+    }
+    if (m === 0) return '경기 시작';
+    if (m >= 125) return '경기 종료 후';
+    return '경기 중';
+  }
+  function refreshSlider() {
+    if (!sliderOut || !slider) return;
+    var sc = WON.currentScenario();
+    if (!sc.open) { sliderOut.textContent = '비경기일 · 굿즈존 휴무'; return; }
+    var m = parseInt(slider.value, 10);
+    sliderOut.textContent = clockForMinute(m) + ' · ' + labelForMinute(m);
+  }
+  if (slider) {
+    slider.addEventListener('input', function () {
+      sliding = true;
+      var m = parseInt(slider.value, 10);
+      var id = scenarioForMinute(m);
+      if (WON.currentScenario().id !== id) WON.setScenario(id);
+      refreshSlider();
+    });
+    slider.addEventListener('change', function () { sliding = false; });
+  }
+
   window.addEventListener('won:scenario', refreshScenario);
   refreshScenario();
 
