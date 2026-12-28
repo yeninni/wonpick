@@ -22,8 +22,8 @@
 
   function stockText(product, sc) {
     var st = WON.stockFor(product, sc.id);
-    if (st.state === 'out') return '오늘 현장 재고가 없어요. 다음 홈경기 ' + WON.NEXT_GAME_LABEL + ' 수령으로 예약할 수 있어요.';
-    if (st.state === 'low') return st.label + ' 남았어요. 사이즈부터 고르는 게 좋아요.';
+    if (st.state === 'out') return WON.NEXT_GAME ? '오늘 현장 재고가 없어요. 다음 홈경기 ' + WON.NEXT_GAME.label + ' 수령으로 예약할 수 있어요.' : '오늘 현장 재고가 없어요. 다음 일정이 나오면 예약할 수 있어요.';
+    if (st.state === 'low') return st.label + ', 얼마 남지 않았어요.';
     if (st.state === 'reserve') return '비경기일이에요. 다음 홈경기 ' + WON.GAME.dateLabel + ' ' + WON.GAME.time + ' 수령으로 예약돼요.';
     return st.label + ', 픽업 데스크에서 바로 받아요.';
   }
@@ -43,7 +43,10 @@
     var qty = 1;
     var stockState = WON.stockFor(product, sc.id).state;
     var outToday = stockState === 'out';
+    var game = WON.pickupGame(product);
+    var later = game.date !== WON.GAME.date;
     var nextGame = outToday || stockState === 'reserve';
+    var blocked = outToday && !later;
 
     var html = '';
     html += '<button type="button" class="opt-close" aria-label="닫기"><span aria-hidden="true">&times;</span></button>';
@@ -63,8 +66,8 @@
       product.sizes.forEach(function (s) {
         var left = WON.sizeStock(product, s, sc.id);
         // 오늘 품절이면 다음 경기일 예약으로 담을 수 있게 사이즈는 열어 둔다
-        var out = !outToday && left === 0;
-        html += '<button type="button" class="size-chip' + (out ? ' is-out' : '') + '" data-size="' + s + '"' + (out ? ' disabled' : '') + '>' + s + (left !== null && left > 0 ? '<i>' + left + '</i>' : '') + '</button>';
+        var out = !later && left === 0;
+        html += '<button type="button" class="size-chip' + (out ? ' is-out' : '') + '" data-size="' + s + '"' + (out ? ' disabled' : '') + '>' + s + (left !== null && left > 0 ? '<i>' + left + '개</i>' : '') + '</button>';
       });
       html += '</div></div>';
     } else if (singleSize && singleSize !== '단일') {
@@ -80,7 +83,9 @@
       html += '<div class="opt-field"><span class="opt-label">선수</span><div class="size-chips" role="group" aria-label="선수 선택">';
       playerChoices.forEach(function (name) {
         var p = WON.playerByName(name);
-        html += '<button type="button" class="size-chip" data-player="' + name + '">' + name + (p ? ' ' + p.no : '') + '</button>';
+        var pl = playerChoices.length > 1 ? WON.sizeStock(product, name, sc.id) : null;
+        var none = !later && pl === 0;
+        html += '<button type="button" class="size-chip' + (none ? ' is-out' : '') + '" data-player="' + name + '"' + (none ? ' disabled' : '') + '>' + name + (p ? ' ' + p.no : '') + (pl ? '<i>' + pl + '개</i>' : '') + '</button>';
       });
       html += '</div></div>';
     } else if (product.marking) {
@@ -106,7 +111,7 @@
       var alerted = WON.alerts.isAlerted(product.id);
       html += '<div class="opt-next">';
       html += '<div class="opt-next-copy"><strong>' + (outToday ? '다음 홈경기 입고 예약' : '비경기일 예약') + '</strong>';
-      html += '<span>' + WON.GAME.dateLabel + ' ' + WON.GAME.time + ', ' + WON.GAME.venue + ' ' + WON.GAME.away + '전</span></div>';
+      html += '<span>' + game.dateLabel + ' ' + game.time + ', ' + game.venue + ' ' + game.awayShort + '전</span></div>';
       html += '<button type="button" class="opt-alert" id="opt-alert" aria-pressed="' + (alerted ? 'true' : 'false') + '">' + (alerted ? '입고 알림 신청됨' : '입고 알림 받기') + '</button>';
       html += '</div>';
     }
@@ -121,7 +126,20 @@
       return (product.price + (marking ? WON.markingPrice() : 0)) * qty;
     }
 
+    function picked() {
+      return {
+        id: product.id, size: selectedSize || singleSize || '단일',
+        player: (product.marking && marking) || product.playerPick || playerChoices ? selectedPlayer : '',
+        marking: !!(product.marking && marking), game: game.date
+      };
+    }
+
     function refresh() {
+      var room = (hasSizes && !selectedSize) ? 9 : WON.cart.room(picked());
+      qty = Math.max(1, Math.min(qty, room || 1));
+      sheet.querySelector('#opt-qty').textContent = qty;
+      sheet.querySelector('[data-qty="1"]').disabled = qty >= room;
+      sheet.querySelector('[data-qty="-1"]').disabled = qty <= 1;
       sheet.querySelector('#opt-total').textContent = WON.formatPrice(total());
       sheet.querySelectorAll('[data-size]').forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-size') === selectedSize ? 'true' : 'false');
@@ -132,8 +150,8 @@
       var addBtn = sheet.querySelector('#opt-add');
       var needSize = hasSizes && !selectedSize;
       var needPlayer = (product.playerPick || (product.marking && marking)) && !selectedPlayer;
-      addBtn.disabled = !!(needSize || needPlayer);
-      addBtn.textContent = needSize ? '사이즈를 선택하세요' : needPlayer ? '선수를 선택하세요' : (outToday || stockState === 'reserve' ? '다음 경기일 예약' : '장바구니 담기');
+      addBtn.disabled = !!(needSize || needPlayer || blocked || !room);
+      addBtn.textContent = blocked ? '오늘 품절' : needSize ? '사이즈를 선택하세요' : needPlayer ? '선수를 선택하세요' : !room ? '남은 재고를 모두 담았어요' : (outToday || stockState === 'reserve' ? '다음 경기일 예약' : '장바구니 담기');
       var wrap = sheet.querySelector('#opt-player-wrap');
       if (wrap) wrap.classList.toggle('is-off', !marking);
       if (product.playerImages) {
@@ -178,8 +196,7 @@
     }
     sheet.querySelectorAll('[data-qty]').forEach(function (b) {
       b.addEventListener('click', function () {
-        qty = Math.max(1, Math.min(9, qty + Number(b.getAttribute('data-qty'))));
-        sheet.querySelector('#opt-qty').textContent = qty;
+        qty += Number(b.getAttribute('data-qty'));
         refresh();
       });
     });
@@ -193,15 +210,10 @@
       });
     }
     sheet.querySelector('#opt-add').addEventListener('click', function () {
-      WON.cart.add({
-        id: product.id,
-        size: selectedSize || singleSize || '단일',
-        player: (product.marking && marking) || product.playerPick || playerChoices ? selectedPlayer : '',
-        marking: !!(product.marking && marking),
-        next: nextGame,
-        qty: qty
-      });
-      WON.toast(nextGame ? '다음 홈경기 수령으로 담았어요' : '장바구니에 담았어요');
+      var item = picked();
+      item.qty = qty;
+      var added = WON.cart.add(item);
+      WON.toast(!added ? '남은 재고를 모두 담았어요' : later || nextGame ? game.short + ' 경기 수령으로 담았어요' : '장바구니에 담았어요');
       close();
     });
 

@@ -5,50 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>굿즈 목록 | WONPICK</title>
 <meta name="description" content="26/27 유니폼, 응원용품, 키링과 소품, 무신사 윈터 콜렉션까지 공식 굿즈 29종. 도착 시간별 현장 재고를 확인하고 장충 픽업으로 담아 보세요.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f9ff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="굿즈 목록 | WONPICK">
 <meta property="og:description" content="26/27 유니폼, 응원용품, 키링과 소품, 무신사 윈터 콜렉션까지 공식 굿즈 29종. 도착 시간별 현장 재고를 확인하고 장충 픽업으로 담아 보세요.">
+<meta property="og:image" content="https://yeninni.github.io/wonpick/assets/images/og.png">
+<meta property="og:url" content="https://yeninni.github.io/wonpick/goods.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css">
-<link rel="stylesheet" href="assets/css/base.css?v=4">
-<link rel="stylesheet" href="assets/css/home.css?v=5">
-<link rel="stylesheet" href="assets/css/goods.css?v=5">
-<link rel="stylesheet" href="assets/css/theme.css?v=3">
+<link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css?v=20261229">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229">
+<link rel="stylesheet" href="assets/css/goods.css?v=20261229">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261229">
 </head>
 <body data-page="goods">
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="WONPICK 홈">
-      <img src="assets/images/wonpick-logo.png" alt="WONPICK" class="brand-logo">
-    </a>
-    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="주 메뉴">
-      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="주 메뉴">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
     </button>
-    <button class="open-cart btn btn-primary btn-sm">장바구니 <span data-cart-count>0</span></button>
+    <a class="brand" href="index.html" aria-label="WONPICK 홈"><img src="assets/images/wonpick-logo.png" alt="WONPICK" class="brand-logo"></a>
+    <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
+    <a href="index.html">굿즈존</a>
+    <a href="goods.html" aria-current="page">굿즈 목록</a>
+    <a href="pickup.html">장충 픽업</a>
+    <a href="marking.html">마킹 진행</a>
+    <a href="collection.html">선수 컬렉션</a>
+    </nav>
+    <a class="header-coins" href="collection.html" aria-label="내 코인"><i class="coin" aria-hidden="true"></i><b data-coins>0</b></a>
+    <button type="button" class="open-cart header-cart">장바구니 <b data-cart-count>0</b></button>
   </div>
 </header>
 
-<div class="campaign catalog-banner">
-  <div class="catalog-word" aria-hidden="true">Shop</div>
-  <a href="#catalog">공식 굿즈 <span data-catalog-count>29종</span> ↓</a>
-</div>
 <div class="storefront">
-<nav id="site-nav" class="site-nav" aria-label="주 메뉴">
-  <a href="index.html">굿즈존</a>
-  <a href="goods.html?v=3" aria-current="page">굿즈 목록</a>
-  <a href="pickup.html">장충 픽업</a>
-  <a href="marking.html">마킹 진행</a>
-  <a href="index.html#arrival">도착 시간 선택</a>
-  <a href="index.html#zone">굿즈존 지도</a>
-</nav>
 
 <main>
 
   <div class="shop-heading" id="catalog">
-    <h1>굿즈 목록</h1>
+    <div><h1>굿즈 목록</h1><p>공식 굿즈 <span data-catalog-count>29종</span>의 현장 재고를 보고 담아요.</p></div>
     <form role="search">
       <input type="search" id="catalogSearch" aria-label="굿즈 검색" placeholder="굿즈 검색">
       <button>검색</button>
@@ -59,11 +55,11 @@
     <div class="phase-bar" aria-label="경기 당일 시간대 선택">
       <span class="phase-bar-label">도착 예정 시간</span>
       <div class="phase-chips" role="group" aria-label="운영 시간대 선택">
-        <button type="button" data-scenario="pre2" aria-pressed="true">17:00 2시간 전</button>
-        <button type="button" data-scenario="pre1" aria-pressed="false">18:00 1시간 전</button>
-        <button type="button" data-scenario="pre30" aria-pressed="false">18:30 30분 전</button>
-        <button type="button" data-scenario="break" aria-pressed="false">19:50 세트 휴식</button>
-        <button type="button" data-scenario="after" aria-pressed="false">21:05 종료 후</button>
+        <button type="button" data-scenario="pre2" aria-pressed="true"><span data-at>17:00</span>&nbsp;2시간 전</button>
+        <button type="button" data-scenario="pre1" aria-pressed="false"><span data-at>18:00</span>&nbsp;1시간 전</button>
+        <button type="button" data-scenario="pre30" aria-pressed="false"><span data-at>18:30</span>&nbsp;30분 전</button>
+        <button type="button" data-scenario="break" aria-pressed="false"><span data-at>19:50</span>&nbsp;세트 휴식</button>
+        <button type="button" data-scenario="after" aria-pressed="false"><span data-at>21:05</span>&nbsp;종료 후</button>
         <button type="button" data-scenario="closed" aria-pressed="false">비경기일</button>
       </div>
       <span class="phase-note" data-stock-note>17:00 기준 재고</span>
@@ -95,6 +91,9 @@
               <option value="100">100</option>
               <option value="105">105</option>
               <option value="110">110</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
             </select>
           </label>
           <button type="button" class="filter-reset" id="filterReset" hidden>조건 초기화</button>
@@ -107,10 +106,10 @@
         <p>선수나 사이즈 조건을 바꾸거나 조건 초기화를 눌러 보세요.</p>
         <button type="button" class="btn btn-outline btn-sm" data-reset-filter>조건 초기화</button>
       </div>
-      <p class="grid-note">도착 시간 기준 현장 재고예요. 오늘 품절된 상품은 다음 홈경기(12.31 목 19:00) 수령으로 예약하거나 입고 알림을 받을 수 있어요.</p>
+      <p class="grid-note">도착 시간 기준 현장 재고예요. 오늘 품절된 상품은 다음 홈경기(<span data-game="next-label"></span>) 수령으로 예약하거나 입고 알림을 받을 수 있어요.</p>
     </div>
 
-    <dialog class="cart-panel card" id="cartPanel" aria-label="픽업 장바구니">
+    <dialog class="cart-panel" id="cartPanel" aria-label="픽업 장바구니">
       <div class="cart-head">
         <h2>픽업 장바구니</h2>
         <button class="close-cart" aria-label="장바구니 닫기">×</button>
@@ -126,7 +125,6 @@
   <section class="wrap section marking-section" id="marking" aria-labelledby="marking-title">
     <div class="section-head">
       <div>
-        <p class="eyebrow">PLAYER MARKING</p>
         <h2 id="marking-title">선수별 마킹</h2>
         <p class="desc">2026-27 등록 명단 기준이에요. 등번호를 고르면 유니폼 옵션까지 한 번에 담기고, 마킹은 접수 후 15분이면 픽업 데스크에서 받아요.</p>
       </div>
@@ -143,9 +141,9 @@
   <div class="wrap footer-inner">
     <div>
       <p class="footer-brand">WONPICK</p>
-      <p class="footer-copy">우리카드 우리WON 배구단 경기일 굿즈 픽업 서비스</p>
+      <p class="footer-copy">우리카드 우리WON 배구단 경기일 굿즈 픽업을 미리 써 보는 팬 제작 체험판</p>
     </div>
-    <p class="footer-note">실제 결제는 연결되지 않아요. 상품 정보는 KOVO 스토어와 우리카드 공식 몰 기준입니다.</p>
+    <p class="footer-note">구단 공식 서비스가 아니며 결제와 실제 상품 수령은 되지 않아요. 대기 시간, 재고, 코인은 예시 값이에요. 상품 정보는 2026년 12월 20일 KOVO 스토어와 우리카드 배구단 온라인 몰을 참고했어요.</p>
   </div>
 </footer>
 
@@ -154,10 +152,10 @@
   <a class="btn btn-primary btn-sm" href="pickup.html">픽업 예약</a>
 </div>
 
-<script src="assets/js/navigation.js"></script>
-<script src="assets/js/store.js?v=2"></script>
-<script src="assets/js/product-art.js"></script>
-<script src="assets/js/option-dialog.js?v=2"></script>
-<script src="assets/js/goods.js?v=4"></script>
+<script src="assets/js/navigation.js?v=20261229"></script>
+<script src="assets/js/store.js?v=20261229"></script>
+<script src="assets/js/product-art.js?v=20261229"></script>
+<script src="assets/js/option-dialog.js?v=20261229"></script>
+<script src="assets/js/goods.js?v=20261229"></script>
 </body>
 </html>

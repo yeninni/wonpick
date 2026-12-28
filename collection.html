@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>선수 컬렉션 | WONPICK</title>
+<meta name="description" content="픽업하고 받은 코인으로 선수 캐릭터를 모으고, 굿즈존에서 만나 보세요.">
+<meta name="theme-color" content="#f6f9ff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="선수 컬렉션 | WONPICK">
+<meta property="og:description" content="픽업하고 받은 코인으로 선수 캐릭터를 모으고, 굿즈존에서 만나 보세요.">
+<meta property="og:image" content="https://yeninni.github.io/wonpick/assets/images/og.png">
+<meta property="og:url" content="https://yeninni.github.io/wonpick/collection.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css?v=20261229">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261229">
+</head>
+<body data-page="collection">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="주 메뉴">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="WONPICK 홈"><img src="assets/images/wonpick-logo.png" alt="WONPICK" class="brand-logo"></a>
+    <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
+    <a href="index.html">굿즈존</a>
+    <a href="goods.html">굿즈 목록</a>
+    <a href="pickup.html">장충 픽업</a>
+    <a href="marking.html">마킹 진행</a>
+    <a href="collection.html" aria-current="page">선수 컬렉션</a>
+    </nav>
+    <a class="header-coins" href="collection.html" aria-label="내 코인"><i class="coin" aria-hidden="true"></i><b data-coins>0</b></a>
+    <a class="header-cart" href="pickup.html">장바구니 <b data-cart-count>0</b></a>
+  </div>
+</header>
+
+<div class="storefront">
+<main>
+  <section class="wallet">
+    <div class="wallet-main">
+      <h1>선수 컬렉션</h1>
+      <p>픽업을 마치면 코인을 받아요. 모은 코인으로 선수를 데려오면 굿즈존을 돌아다녀요.</p>
+      <div class="wallet-coins"><i class="coin coin-lg" aria-hidden="true"></i><strong data-coins>0</strong><span>코인</span></div>
+      <p class="wallet-goal" data-goal></p>
+      <div class="wallet-actions"><a class="btn btn-white" href="goods.html">굿즈 담고 코인 받기</a><a class="btn btn-ghost" href="index.html#zone">굿즈존에서 만나기</a></div>
+    </div>
+    <div class="wallet-side">
+      <div class="wallet-progress"><span>모은 선수</span><b data-owned>0 / 9</b><i><em data-owned-bar></em></i></div>
+      <h2>코인 내역</h2>
+      <ul id="coinLog"></ul>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="cast-title">
+    <div class="section-head"><div><h2 id="cast-title">우리WON 선수단</h2><p class="desc">선수는 모두 같은 가격이고, 뽑기 없이 원하는 선수를 골라요.</p></div></div>
+    <ul class="cast-grid" id="cast"></ul>
+    <p class="grid-note">코인은 픽업 한 번에 기본 100개, 1,000원마다 1개씩 더해 최대 400개까지 받아요. 돈으로 살 수 없고 이 기기에만 저장돼요. 캐릭터는 등번호와 이름만 빌려 새로 만든 디자인이라 실제 선수의 외모와 달라요.</p>
+  </section>
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">WONPICK</p>
+      <p class="footer-copy">우리카드 우리WON 배구단 경기일 굿즈 픽업을 미리 써 보는 팬 제작 체험판</p>
+    </div>
+    <p class="footer-note">구단 공식 서비스가 아니며 결제와 실제 상품 수령은 되지 않아요. 대기 시간, 재고, 코인은 예시 값이에요. 상품 정보는 2026년 12월 20일 KOVO 스토어와 우리카드 배구단 온라인 몰을 참고했어요.</p>
+  </div>
+</footer>
+
+<dialog class="buy-dialog" id="buyDialog" aria-labelledby="buyTitle">
+  <div id="buySprite"></div>
+  <h2 id="buyTitle"></h2>
+  <p id="buyText"></p>
+  <div><button type="button" class="btn btn-outline" id="buyNo">다음에</button><button type="button" class="btn btn-primary" id="buyYes">데려오기</button></div>
+</dialog>
+
+<script src="assets/js/navigation.js?v=20261229"></script>
+<script src="assets/js/store.js?v=20261229"></script>
+<script src="assets/js/collection.js?v=20261229"></script>
+</body>
+</html>

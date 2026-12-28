@@ -5,13 +5,11 @@
   var listEl = document.getElementById('orderList');
   var clockOffset = 0; // 분 단위로 흐른 시간
 
-  var ORDER_KEY = 'wonpick.order';
-
   // 픽업 예약이 없을 때 보여 주는 예시 주문 큐
   var SEED = [
-    { code: 'WON-1223-2351', player: '한태준', no: 2, size: '95', qty: 1 },
-    { code: 'WON-1223-5101', player: '박진우', no: 7, size: '105', qty: 1 },
-    { code: 'WON-1223-7742', player: '이승원', no: 6, size: '100', qty: 2 }
+    { code: 'WON-' + WON.GAME.code + '-2351', player: '한태준', no: 2, size: '95', qty: 1 },
+    { code: 'WON-' + WON.GAME.code + '-5101', player: '박진우', no: 7, size: '105', qty: 1 },
+    { code: 'WON-' + WON.GAME.code + '-7742', player: '이승원', no: 6, size: '100', qty: 2 }
   ];
 
   var WORK_MIN = 15;   // 마킹 1건 작업 시간
@@ -25,15 +23,11 @@
 
   /* 장충 픽업에서 예약한 내 주문의 마킹 상품을 읽어 온다. */
   function myOrders() {
-    var raw = null;
-    try { raw = window.localStorage.getItem(ORDER_KEY); } catch (e) { return []; }
-    if (!raw) return [];
-    var o;
-    try { o = JSON.parse(raw); } catch (e) { return []; }
-    if (!o || !o.lines) return [];
     var out = [];
-    o.lines.forEach(function (l) {
-      if (!l.marking || l.next) return;
+    WON.orders.list().forEach(function (o) {
+     if (o.game !== WON.GAME.date || o.done) return;
+     o.lines.forEach(function (l) {
+      if (!l.marking) return;
       var pl = WON.playerByName(l.player);
       out.push({
         code: o.code,
@@ -44,6 +38,7 @@
         mine: true,
         productId: l.id
       });
+     });
     });
     return out;
   }

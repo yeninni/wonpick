@@ -224,7 +224,7 @@
           '<div class="cart-copy">' +
             '<strong>' + p.name + '</strong>' +
             '<span>' + [item.size !== '단일' ? item.size : '', item.player ? item.player + ((item.marking || item.id === 'marking-kit') ? ' 마킹' : ' 선택') : ''].filter(Boolean).join(' / ') + '</span>' +
-            (item.next ? '<em class="cart-next">다음 홈경기 수령</em>' : '') +
+            '<em class="cart-next' + (item.game === WON.GAME.date ? ' is-now' : '') + '">' + WON.gameByDate(item.game).short + ' 경기 수령' + (WON.cart.isShort(item) ? ' / 재고보다 많이 담았어요' : '') + '</em>' +
             '<div class="cart-line">' +
               '<div class="mini-qty">' +
                 '<button type="button" data-qty="-1" aria-label="수량 줄이기">−</button>' +
@@ -238,7 +238,7 @@
         cartBody.appendChild(row);
         row.querySelectorAll('[data-qty]').forEach(function (b) {
           b.addEventListener('click', function () {
-            WON.cart.setQty(key, item.qty + Number(b.getAttribute('data-qty')));
+            if (!WON.cart.setQty(key, item.qty + Number(b.getAttribute('data-qty')))) WON.toast('남은 재고를 모두 담았어요');
           });
         });
         row.querySelector('.cart-remove').addEventListener('click', function () {
