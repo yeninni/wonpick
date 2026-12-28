@@ -82,7 +82,7 @@
 
   var PHOTO_ZONE = {
     id: 'photo', no: 'P', short: '포토존', name: '포토존',
-    desc: '12.23 한국전력전 포토 프레임과 링라이트가 준비된 포토존이에요. 경기 시작 전에 들러서 사진 남기고 가세요.',
+    desc: '12.31 현대캐피탈전 포토 프레임과 링라이트가 준비된 포토존이에요. 경기 시작 전에 들러서 사진 남기고 가세요.',
     items: [], meta: {}
   };
 
@@ -1064,6 +1064,19 @@
       rect(ctx, sx - 3, bodyTop + 4, 7, 1, C.navy);
       rect(ctx, sx + 1, bodyTop + 1, 2, 2, C.white);
     }
+    if (opts.player) {
+      // team jersey: accent sleeve bands and a 3x5 pixel squad number
+      var pj = opts.player;
+      rect(ctx, sx - 4, bodyTop + 1, 1, 2, pj.accent);
+      rect(ctx, sx + 4, bodyTop + 1, 1, 2, pj.accent);
+      if (dir === 'S' || dir === 'N') {
+        rect(ctx, sx - 3, bodyTop + 4, 7, 1, shade(pj.main));
+        drawSquadNumber(ctx, String(pj.no), sx, bodyTop, C.white);
+      } else {
+        rect(ctx, sx + (dir === 'R' ? 1 : -2), bodyTop, 1, 5, pj.accent);
+        rect(ctx, sx - 3, bodyTop + 4, 7, 1, shade(pj.main));
+      }
+    }
     if (dir === 'N') {
       // back of the coat: shoulder seam
       rect(ctx, sx - 1, bodyTop + 1, 1, 3, shade(look.coat));
@@ -1105,6 +1118,12 @@
       rect(ctx, sx + 2, headTop, 1, 3, '#8fd0f4');
       if (dir === 'N') { rect(ctx, sx - 2, headTop, 5, 3, '#8fd0f4'); }
     }
+    if (opts.player && dir !== 'N') {
+      // player headband in the position accent colour
+      rect(ctx, sx - 2, headTop - 1, 5, 1, opts.player.accent);
+      rect(ctx, sx - 3, headTop - 1, 1, 1, opts.player.dark);
+      rect(ctx, sx + 2, headTop - 2, 1, 2, opts.player.dark);
+    }
 
     // held items
     if (opts.stick && dir !== 'L') {
@@ -1143,6 +1162,106 @@
     var g = Math.max(0, Math.round(parseInt(hex.substr(3, 2), 16) * 0.82));
     var b = Math.max(0, Math.round(parseInt(hex.substr(5, 2), 16) * 0.82));
     return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
+  /* ---------- player pixel dolls: 3x5 squad numbers, jersey styles, card preview ---------- */
+
+  var SQUAD_NUM = {
+    '0': ['111', '101', '101', '101', '111'],
+    '1': ['010', '110', '010', '010', '111'],
+    '2': ['111', '001', '111', '100', '111'],
+    '3': ['111', '001', '111', '001', '111'],
+    '4': ['101', '101', '111', '001', '001'],
+    '5': ['111', '100', '111', '001', '111'],
+    '6': ['111', '100', '111', '101', '111'],
+    '7': ['111', '001', '010', '010', '010'],
+    '8': ['111', '101', '111', '101', '111'],
+    '9': ['111', '101', '111', '001', '111']
+  };
+
+  function drawSquadNumber(ctx, str, sx, y, color) {
+    var w = str.length * 4 - 1;
+    var x0 = sx - Math.floor(w / 2);
+    ctx.fillStyle = color;
+    for (var i = 0; i < str.length; i++) {
+      var g = SQUAD_NUM[str.charAt(i)];
+      if (!g) continue;
+      for (var r = 0; r < 5; r++) {
+        for (var c = 0; c < 3; c++) {
+          if (g[r].charAt(c) === '1') ctx.fillRect(R(x0 + i * 4 + c), R(y + r), 1, 1);
+        }
+      }
+    }
+  }
+
+  var DOLL_POS = {
+    '세터': { accent: '#58cfe8', dark: '#12257f' },
+    '아웃사이드 히터': { accent: '#64c7b6', dark: '#12257f' },
+    '아포짓': { accent: '#8fd0f4', dark: '#12257f' },
+    '미들블로커': { accent: '#dff4ff', dark: '#12257f' },
+    '리베로': { accent: '#64c7b6', dark: '#a82d66' }
+  };
+  var DOLL_MAINS = ['#1c44c8', '#2a55d8', '#1a3fb8', '#2f5fe0', '#1d3fc0', '#2448cc', '#2b52d6', '#1c44c8', '#2f5fe0'];
+
+  function dollStyle(player) {
+    var idx = 0;
+    for (var i = 0; i < WON.PLAYERS.length; i++) if (WON.PLAYERS[i].name === player.name) idx = i;
+    var pal = DOLL_POS[player.pos] || DOLL_POS['아웃사이드 히터'];
+    var main = player.pos === '리베로' ? '#f0629c' : DOLL_MAINS[idx % DOLL_MAINS.length];
+    return {
+      no: player.no, name: player.name, main: main, accent: pal.accent, dark: pal.dark,
+      band: pal.accent, skin: C.skin[idx % C.skin.length], hair: C.hair[(idx * 2 + 1) % C.hair.length],
+      pants: '#1b2f5c'
+    };
+  }
+
+  function dollLook(st) {
+    return { skin: st.skin, hair: st.hair, coat: st.main, pants: st.pants, hat: null, scarf: null, bag: false, kind: 'player' };
+  }
+
+  function drawDollPedestal(ctx, sil) {
+    var outer = sil ? '#d3e2f3' : '#b9d7f8';
+    var mid = sil ? '#e3eef9' : '#dcecfd';
+    var inner = sil ? '#eef5fc' : '#f3f9ff';
+    var r1 = [[-3, 4], [-2, 6], [-1, 7], [0, 7], [1, 7], [2, 6], [3, 4]];
+    var r2 = [[-2, 4], [-1, 5], [0, 5], [1, 5], [2, 4]];
+    var r3 = [[-1, 3], [0, 4], [1, 3]];
+    r1.forEach(function (r) { rect(ctx, -r[1], r[0], r[1] * 2, 1, outer); });
+    r2.forEach(function (r) { rect(ctx, -r[1], r[0], r[1] * 2, 1, mid); });
+    r3.forEach(function (r) { rect(ctx, -r[1], r[0], r[1] * 2, 1, inner); });
+  }
+
+  /* renders the same pixel sprite big on a card canvas (integer-scaled, crisp edges) */
+  function renderDollCard(canvas, player, opts) {
+    opts = opts || {};
+    var c = canvas.getContext('2d');
+    var Wc = canvas.width, Hc = canvas.height;
+    c.clearRect(0, 0, Wc, Hc);
+    c.imageSmoothingEnabled = false;
+    var st = dollStyle(player);
+    var sil = !!opts.silhouette;
+    var scale = Math.max(3, Math.floor(Math.min(Wc / 17, Hc / 20)));
+    var bob = opts.bob ? 1 : 0;
+    var cx = Math.round(Wc / 2 / scale) * scale;
+    var baseY = Math.min(Math.round(Hc * 0.8 / scale) * scale, Hc - 4 * scale);
+    c.save();
+    c.translate(cx, baseY);
+    c.scale(scale, scale);
+    drawDollPedestal(c, sil);
+    var look = sil
+      ? { skin: '#dbe7f5', hair: '#9ab5d6', coat: '#b4cde9', pants: '#8aa7cb', hat: null, scarf: null, bag: false }
+      : dollLook(st);
+    drawPerson(c, 0, -bob, look, opts.dir || 'S', 0, false, sil ? {} : { player: st });
+    c.restore();
+    if (!sil && opts.sparkle !== false) {
+      // little gold pixel star floating beside the head
+      var sx0 = cx + 8 * scale, sy0 = baseY - 17 * scale;
+      c.fillStyle = '#f6c635';
+      c.fillRect(sx0 - scale, sy0, scale * 3, scale);
+      c.fillRect(sx0, sy0 - scale, scale, scale * 3);
+      c.fillStyle = '#ffffff';
+      c.fillRect(sx0, sy0, scale, scale);
+    }
   }
 
   /* ---------- the simulator ---------- */
@@ -1455,6 +1574,121 @@
       };
     }
 
+    /* ----- WONPICK player dolls walking the store ----- */
+    var playerEnts = [];
+    var playerTags = {};
+    var playersLayer = root.querySelector('.map-players');
+
+    function newPlayerEnt(player, idx) {
+      var st = dollStyle(player);
+      return {
+        id: 500 + idx, name: player.name, player: player, style: st, look: dollLook(st),
+        x: NODES.door.x, y: NODES.door.y, dir: 'S', path: [], node: 'door', timer: 0.4 + idx * 0.16,
+        moving: false, hops: idx, seed: idx + 1, phase: idx % 4, leaving: false, dead: false
+      };
+    }
+
+    function pickPlayerSpot(p) {
+      var idx = p.hops === 0
+        ? (p.seed * 4 + 2) % WANDER_SPOTS.length
+        : Math.floor(rand01(p.seed * 3.7 + p.hops * 5.3) * WANDER_SPOTS.length) % WANDER_SPOTS.length;
+      var spot = WANDER_SPOTS[idx];
+      p.hops += 1;
+      var from = p.node || nearestNode(p.x, p.y);
+      var pts = nodePoints(routeNodes(from, spot.node));
+      pts.push({ x: spot.x, y: spot.y });
+      p.path = cleanPath(pts, p.x, p.y);
+      p.node = spot.node;
+      p.moving = p.path.length > 0;
+      if (!p.moving) p.timer = 1.4 + rand01(p.id + p.hops) * 1.6;
+    }
+
+    function placePlayersStatic() {
+      playerEnts.forEach(function (p) {
+        var spot = WANDER_SPOTS[(p.seed * 2 + p.hops) % WANDER_SPOTS.length];
+        p.x = spot.x; p.y = spot.y; p.node = spot.node; p.dir = 'S';
+        p.path = []; p.moving = false; p.timer = 0; p.leaving = false;
+      });
+    }
+
+    function reconcilePlayers(sc) {
+      var active = (window.WON && WON.collection) ? WON.collection.active() : [];
+      playerEnts.forEach(function (p) {
+        if (active.indexOf(p.name) < 0 && !p.leaving) {
+          p.leaving = true;
+          var from = p.node || nearestNode(p.x, p.y);
+          var pts = nodePoints(routeNodes(from, 'door'));
+          pts.push({ x: NODES.door.x, y: NODES.door.y + 0.4 });
+          p.path = cleanPath(pts, p.x, p.y);
+          p.node = 'door'; p.moving = p.path.length > 0; p.timer = 0;
+        }
+      });
+      active.forEach(function (name, idx) {
+        var player = WON.playerByName(name);
+        if (!player) return;
+        var found = null;
+        for (var i = 0; i < playerEnts.length; i++) if (playerEnts[i].name === name) { found = playerEnts[i]; break; }
+        if (found) {
+          if (found.leaving) { found.leaving = false; found.timer = 0.3; }
+          return;
+        }
+        var ent = newPlayerEnt(player, idx);
+        if (reduced) {
+          var spot = WANDER_SPOTS[(idx * 2 + 1) % WANDER_SPOTS.length];
+          ent.x = spot.x; ent.y = spot.y; ent.node = spot.node; ent.dir = 'S';
+          ent.timer = 0; ent.path = []; ent.moving = false;
+        }
+        playerEnts.push(ent);
+      });
+    }
+
+    function updatePlayers(dt, sc) {
+      reconcilePlayers(sc);
+      if (!sc.open) return;
+      for (var i = playerEnts.length - 1; i >= 0; i--) {
+        var p = playerEnts[i];
+        if (p.dead) { playerEnts.splice(i, 1); continue; }
+        if (p.path.length) {
+          moveAlong(p, dt, p.leaving ? 2.1 : 1.5, function (ent) {
+            if (ent.leaving) { ent.dead = true; return; }
+            ent.timer = 1.5 + rand01(ent.id * 2.9 + ent.hops) * 2.2;
+            ent.dir = ['S', 'S', 'R', 'L', 'S', 'R'][Math.floor(rand01(ent.id + ent.hops * 3.3) * 6)];
+          });
+        } else if (!p.leaving && p.timer > 0) {
+          p.timer -= dt;
+          if (p.timer <= 0) { p.timer = 0; pickPlayerSpot(p); }
+        }
+      }
+    }
+
+    function syncPlayerTags() {
+      if (!playersLayer) return;
+      var sc = WON.currentScenario();
+      var seen = {};
+      playerEnts.forEach(function (p) {
+        if (p.leaving) return;
+        seen[p.name] = true;
+        var el = playerTags[p.name];
+        if (!el) {
+          el = document.createElement('span');
+          el.className = 'map-player-tag';
+          el.innerHTML = '<b>' + p.player.no + '</b>' + p.player.name;
+          playersLayer.appendChild(el);
+          playerTags[p.name] = el;
+        }
+        if (!sc.open) { el.style.display = 'none'; return; }
+        el.style.display = '';
+        var pos = iso(p.x, p.y);
+        el.style.left = Math.max(9, Math.min(91, pos.x / W * 100)).toFixed(2) + '%';
+        el.style.top = Math.max(5, (pos.y - 21) / H * 100).toFixed(2) + '%';
+      });
+      Object.keys(playerTags).forEach(function (name) {
+        if (!seen[name]) { playerTags[name].remove(); delete playerTags[name]; }
+      });
+      var cnt = root.querySelector('[data-map-players-count]');
+      if (cnt) cnt.textContent = sc.open ? playerEnts.filter(function (p) { return !p.leaving; }).length : 0;
+    }
+
     /* ----- spawning & reconciling ----- */
     function countKind(kind, zoneId) {
       var n = 0;
@@ -1683,6 +1917,31 @@
           }
         });
       });
+      playerEnts.forEach(function (p) {
+        if (p.dead) return;
+        items.push({
+          d: p.x + p.y + 0.02, draw: function (c) {
+            if (!sc.open) return;
+            var pos = iso(p.x, p.y);
+            var px = R(pos.x), py = R(pos.y);
+            var frame = (!reduced && p.moving) ? Math.floor(now / 140 + p.phase) % 2 : 0;
+            // team-blue ring under the player doll
+            c.fillStyle = 'rgba(47,124,246,0.20)';
+            c.fillRect(px - 4, py - 1, 9, 3);
+            c.fillStyle = 'rgba(47,124,246,0.45)';
+            c.fillRect(px - 2, py + 1, 5, 1);
+            drawPerson(c, px, py, p.look, p.dir, frame, p.moving, { player: p.style });
+            // twinkling pixel star above the head
+            var tw = reduced ? true : (Math.sin(now / 260 + p.id * 1.7) > -0.1);
+            if (tw) {
+              var sy = py - 19 - (reduced ? 0 : (Math.sin(now / 480 + p.id) > 0.4 ? 1 : 0));
+              rect(c, px + 3, sy, 1, 3, C.yellow);
+              rect(c, px + 2, sy + 1, 3, 1, C.yellow);
+              rect(c, px + 3, sy + 1, 1, 1, C.white);
+            }
+          }
+        });
+      });
       // guide
       items.push({
         d: state.guide.x + state.guide.y, draw: function (c) {
@@ -1753,6 +2012,7 @@
       var sc = WON.currentScenario();
       updateFans(dt, sc);
       updateGuide(dt);
+      updatePlayers(dt, sc);
       drawScene(sc, now);
       syncLive();
       if (state.visible && !reduced) state.raf = requestAnimationFrame(frame);
@@ -1809,6 +2069,7 @@
         state.guide.node = GEO[state.selected].queue.node;
         state.guide.dir = 'S';
       }
+      placePlayersStatic();
       drawScene(sc, 0);
       syncLive();
     }
@@ -1840,7 +2101,7 @@
         if (sc.id === 'after') return '직관가방과 윈터 콜렉션은 오늘 마감됐어요. 다음 경기로 예약할 수 있어요.';
         return '콜라보 존이에요. 무신사 윈터 콜렉션과 손그림 굿즈가 있어요.';
       }
-      if (zoneId === 'photo') return '포토존이에요. 12.23 한국전력전 프레임에서 사진 남기고 가세요.';
+      if (zoneId === 'photo') return '포토존이에요. 12.31 현대캐피탈전 프레임에서 사진 남기고 가세요.';
       return '구경하고 싶은 구역을 눌러 주세요.';
     }
 
@@ -1877,6 +2138,7 @@
       var sc = WON.currentScenario();
       var live = root.querySelector('[data-map-people]');
       if (live) live.textContent = state.fans.filter(function (f) { return f.state !== 'leave'; }).length;
+      syncPlayerTags();
       // header status string (cheap: only when changed)
       if (statusEl && state._statusKey !== (state.selected + '|' + sc.id + '|' + state.fans.length)) {
         state._statusKey = state.selected + '|' + sc.id + '|' + state.fans.length;
@@ -1968,7 +2230,7 @@
           '<dl class="zone-stats"><div><dt>대기</dt><dd>' + (sc.open ? '없음' : '운영 전') + '</dd></div>' +
           '<div><dt>진행</dt><dd>' + (sc.open ? '촬영 중' : '운영 전') + '</dd></div>' +
           '<div><dt>이용</dt><dd>무료</dd></div></dl>' +
-          '<div class="pickup-mini"><div class="pickup-mini-top"><span class="pickup-mini-code">12.23 포토 프레임</span><span class="tag tag-blue">FREE</span></div>' +
+          '<div class="pickup-mini"><div class="pickup-mini-top"><span class="pickup-mini-code">12.31 포토 프레임</span><span class="tag tag-blue">FREE</span></div>' +
           '<p>입구 옆 포토존에서 오늘 경기 프레임으로 사진을 남겨 보세요. 찍은 사진은 촬영을 도와드리는 링라이트 옆에 바로 보여 드려요.</p>' +
           '<a class="btn btn-primary btn-sm" href="goods.html">굿즈 보러 가기</a></div>';
         return;
@@ -2245,6 +2507,14 @@
       syncBubble();
     });
 
+    window.addEventListener('won:collection', function () {
+      var sc = WON.currentScenario();
+      reconcilePlayers(sc);
+      if (reduced) placePlayersStatic();
+      drawScene(sc, state.t || 0);
+      syncPlayerTags();
+    });
+
     window.addEventListener('resize', function () {
       if (state.popOpen && state.selected) positionPop(state.selected);
     });
@@ -2267,6 +2537,7 @@
     syncChips();
     setStatus();
     state.selected = null;
+    reconcilePlayers(WON.currentScenario());
     if (reduced) {
       snapshot(WON.currentScenario());
     } else {
@@ -2281,5 +2552,5 @@
     return { select: selectZone, reset: reset, tour: tour };
   }
 
-  window.WONZone = { mount: ZoneMap };
+  window.WONZone = { mount: ZoneMap, renderPlayerCard: renderDollCard, playerStyle: dollStyle };
 })();

@@ -118,7 +118,9 @@
       nextEl.hidden = !(nc > 0 || (selectedSlotData && selectedSlotData.next));
       if (!nextEl.hidden) {
         var slotIsNext = !!(selectedSlotData && selectedSlotData.next);
-        var nextLabel = (nc > 0 && !slotIsNext) ? '다음 홈경기(12.31 목 19:00)' : '다음 홈경기(12.23 수 19:00)';
+        var nextLabel = (nc > 0 && !slotIsNext)
+          ? '다음 홈경기(' + WON.NEXT_GAME.label + ')'
+          : '다음 홈경기(' + WON.HOME_GAMES[0].label + ')';
         nextEl.textContent = nextLabel + ' 수령 상품은 다음 경기일 픽업으로 접수돼요.';
       }
     }
@@ -170,14 +172,22 @@
       at: new Date().toISOString(),
       lines: lines
     };
+    // 픽업 예약 완료 보상: 기본 30코인 + 추가 상품당 5코인(최대 20코인)
+    var earned = 30 + Math.min(20, Math.max(0, order.items - 1) * 5);
+    order.earned = earned;
     try { localStorage.setItem('wonpick.order', JSON.stringify(order)); } catch (e) { /* private mode */ }
+    if (WON.coins) WON.coins.add(earned);
+    var earnedEl = document.querySelector('[data-ticket-earned]');
+    if (earnedEl) {
+      earnedEl.textContent = '+' + earned + '코인 · 잔액 ' + (WON.coins ? WON.coins.balance().toLocaleString('ko-KR') : '0') + '코인';
+    }
     document.querySelector('[data-ticket-slot]').textContent = selectedSlot;
     document.querySelector('[data-ticket-items]').textContent = order.items + '건';
     document.querySelector('[data-ticket-total]').textContent = WON.formatPrice(order.total);
     var lead = document.querySelector('[data-ticket-lead]');
     if (lead) {
       lead.textContent = isNext
-        ? '12월 23일 수요일 19:00, 장충체육관 1층 로비 픽업 데스크. 다음 홈경기 수령 예약으로 접수됐어요.'
+        ? WON.GAME.dateLabel + ' ' + WON.GAME.time + ', 장충체육관 1층 로비 픽업 데스크. 다음 홈경기 수령 예약으로 접수됐어요.'
         : WON.GAME.dateLabel + ' ' + WON.GAME.time + ', 장충체육관 1층 로비 픽업 데스크';
     }
     document.getElementById('ticketCode').textContent = order.code;

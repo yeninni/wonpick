@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마킹 진행 상태 | WONPICK</title>
 <meta name="description" content="마킹을 접수한 유니폼이 지금 어느 단계인지 확인하고, 수령 가능한 시간을 미리 볼 수 있어요.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7faff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="마킹 진행 상태 | WONPICK">
 <meta property="og:description" content="유니폼 마킹 작업 진행 단계를 실시간으로 확인하세요.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css">
-<link rel="stylesheet" href="assets/css/base.css?v=4">
-<link rel="stylesheet" href="assets/css/marking.css?v=3">
-<link rel="stylesheet" href="assets/css/theme.css?v=3">
+<link rel="stylesheet" href="assets/css/base.css?v=5">
+<link rel="stylesheet" href="assets/css/home.css?v=6">
+<link rel="stylesheet" href="assets/css/marking.css?v=4">
 </head>
 <body data-page="marking">
 
@@ -23,34 +23,40 @@
     <a class="brand" href="index.html" aria-label="WONPICK 홈">
       <img src="assets/images/wonpick-logo.png" alt="WONPICK" class="brand-logo">
     </a>
-    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="주 메뉴">
-      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
-    </button>
-    <span class="venue-badge"><span class="dot" aria-hidden="true"></span>서울 장충체육관</span>
+    <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
+      <a href="index.html">굿즈존</a>
+      <a href="goods.html">굿즈 목록</a>
+      <a href="pickup.html">장충 픽업</a>
+      <a href="marking.html" aria-current="page">마킹 진행</a>
+      <a href="index.html#collection">선수 컬렉션</a>
+      <a href="index.html#zone">굿즈존 지도</a>
+      <a class="nav-cta" href="pickup.html">장충 픽업 예약 <span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="header-actions">
+      <span class="venue-badge"><span class="dot" aria-hidden="true"></span>서울 장충체육관</span>
+      <a class="btn btn-primary btn-sm header-cta" href="pickup.html">픽업 예약 <span aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="주 메뉴">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
-
-<div class="storefront">
-<nav id="site-nav" class="site-nav" aria-label="주 메뉴">
-  <a href="index.html">굿즈존</a>
-  <a href="goods.html?v=3">굿즈 목록</a>
-  <a href="pickup.html">장충 픽업</a>
-  <a href="marking.html" aria-current="page">마킹 진행</a>
-  <a href="index.html#arrival">도착 시간 선택</a>
-  <a href="index.html#zone">굿즈존 지도</a>
-</nav>
+<div class="nav-scrim" hidden></div>
 
 <main>
-
-  <section class="wrap page-head">
-    <div class="page-head-row">
-      <div>
-        <p class="eyebrow">MARKING STATUS</p>
-        <h1>마킹 진행 상태</h1>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
+    <div class="wrap page-hero-inner">
+      <div class="page-hero-copy">
+        <span class="hero-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.3 6.2 6.3 1.9-6.3 1.9L12 18.6l-2.3-6.2-6.3-1.9 6.3-1.9L12 2.4Z"/></svg>
+          MARKING STATUS
+        </span>
+        <h1 id="page-title">마킹 진행 상태</h1>
         <p class="desc">마킹을 신청한 유니폼이 지금 어느 단계인지 확인해요. 데스크에서 기다리지 않고, 준비가 끝나면 바로 받아 가요.</p>
       </div>
       <div class="pickup-sim">
-        <span class="eyebrow">진행 시간</span>
+        <span class="pd-label">진행 시간</span>
         <div class="seg" role="group" aria-label="진행 시간 선택">
           <button type="button" data-clock="0" aria-pressed="true">접수 직후</button>
           <button type="button" data-clock="8" aria-pressed="false">8분 후</button>
@@ -60,7 +66,7 @@
     </div>
   </section>
 
-  <section class="wrap mk-summary" aria-label="작업 현황 요약">
+  <section class="wrap page-body mk-summary" aria-label="작업 현황 요약">
     <div class="mk-stat"><span class="mk-stat-label">작업 대기</span><strong data-stat="wait">0</strong><span class="mk-stat-unit">건</span></div>
     <div class="mk-stat"><span class="mk-stat-label">마킹 중</span><strong data-stat="doing">0</strong><span class="mk-stat-unit">건</span></div>
     <div class="mk-stat"><span class="mk-stat-label">수령 가능</span><strong data-stat="ready">0</strong><span class="mk-stat-unit">건</span></div>
@@ -77,9 +83,7 @@
       <li><b>03 수령 가능</b><span>준비가 끝나면 알림이 뜨고, 픽업 코드로 바로 받아 가요.</span></li>
     </ol>
   </section>
-
 </main>
-</div>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -92,8 +96,8 @@
 </footer>
 
 <script src="assets/js/navigation.js"></script>
-<script src="assets/js/store.js?v=2"></script>
+<script src="assets/js/store.js?v=3"></script>
 <script src="assets/js/product-art.js"></script>
-<script src="assets/js/marking.js?v=2"></script>
+<script src="assets/js/marking.js?v=3"></script>
 </body>
 </html>

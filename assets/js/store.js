@@ -6,29 +6,35 @@
   var CART_KEY = 'wonpick.cart';
   var ALERT_KEY = 'wonpick.alerts';
 
-  /* 다음 홈경기: 2026-27 V-리그 남자부 12월 23일(수) 19:00, 장충체육관, 한국전력 빅스톰전 */
+  /* 다음 홈경기: 2026-27 V-리그 남자부 12월 31일(목) 19:00, 장충체육관, 현대캐피탈 스카이워커스전 */
   var GAME = {
-    date: '2026-12-23',
-    dateLabel: '12월 23일 수요일',
-    shortDate: '12.23 WED',
+    date: '2026-12-31',
+    dateLabel: '12월 31일 목요일',
+    shortDate: '12.31 THU',
     time: '19:00',
     openTime: '17:00',
     orderClose: '18:30',
     venue: '서울 장충체육관',
     home: '우리카드 우리WON',
-    away: '수원 한국전력 빅스톰',
-    awayShort: '한국전력',
+    away: '현대캐피탈 스카이워커스',
+    awayShort: '현대캐피탈',
     round: '3라운드'
   };
 
   var HOME_GAMES = [
-    { date: '2026-12-23', label: '12.23 (수) 19:00', away: '한국전력 빅스톰', short: '한국전력' },
     { date: '2026-12-31', label: '12.31 (목) 19:00', away: '현대캐피탈 스카이워커스', short: '현대캐피탈' },
     { date: '2027-01-07', label: '1.7 (목) 19:00', away: 'KB손해보험 스타즈', short: 'KB손해보험' },
     { date: '2027-01-10', label: '1.10 (일) 14:00', away: '대한항공 점보스', short: '대한항공' }
   ];
 
-  var NEXT_GAME_LABEL = '12.31 (목) 19:00';
+  /* 12.31 경기 다음 홈경기(오늘 품절된 상품의 입고 예약 기준) */
+  var NEXT_GAME = {
+    date: '2027-01-07',
+    dateLabel: '1월 7일 목요일',
+    label: '1.7 (목) 19:00',
+    away: 'KB손해보험 스타즈'
+  };
+  var NEXT_GAME_LABEL = NEXT_GAME.label;
 
   /* 경기 당일 도착 시간대별 운영 시나리오 */
   var SCENARIOS = {
@@ -157,7 +163,7 @@
       id: 'closed', order: 5, phase: 'off', clock: '10:00', open: false,
       label: '비경기일', short: '비경기일', tag: '팝업 대기',
       avgWait: 0, level: 0,
-      summary: '비경기일에는 굿즈존을 운영하지 않아요. 다음 홈경기 12.23 17:00에 열려요.',
+      summary: '비경기일에는 굿즈존을 운영하지 않아요. 다음 홈경기 12.31 17:00에 열려요.',
       insight: '비경기일에도 온라인으로 미리 예약해 두면 다음 홈경기 당일 픽업 데스크에서 바로 받을 수 있어요.',
       zones: {
         uniform: { wait: 0, queue: 0 },
@@ -166,11 +172,11 @@
         pickup: { wait: 0, queue: 0 }
       },
       slots: [
-        { t: '12.23 17:30', left: 12, next: true, rec: true },
-        { t: '12.23 18:00', left: 10, next: true },
-        { t: '12.23 19:30', left: 14, next: true },
-        { t: '12.23 20:00', left: 12, next: true },
-        { t: '12.23 21:00', left: 10, next: true }
+        { t: '12.31 17:30', left: 12, next: true, rec: true },
+        { t: '12.31 18:00', left: 10, next: true },
+        { t: '12.31 19:30', left: 14, next: true },
+        { t: '12.31 20:00', left: 12, next: true },
+        { t: '12.31 21:00', left: 10, next: true }
       ]
     }
   };
@@ -622,6 +628,88 @@
     return isAlerted(id);
   }
 
+  /* ---------- WONPICK 코인 & 선수 픽셀 컬렉션 ---------- */
+
+  var COIN_KEY = 'wonpick.coins';
+  var COLL_KEY = 'wonpick.collection';
+  var DEFAULT_COINS = 120;
+
+  var DOLL_COST = {
+    '한태준': 100, '김지한': 120, '비예나': 120, '아라우조': 120, '박진우': 100,
+    '오재성': 80, '한성정': 100, '김동영': 100, '이승원': 120
+  };
+
+  var savedCoins = read(COIN_KEY, null);
+  var coins = (typeof savedCoins === 'number' && isFinite(savedCoins)) ? savedCoins : DEFAULT_COINS;
+  var savedColl = read(COLL_KEY, null);
+  var collection = {
+    unlocked: (savedColl && Array.isArray(savedColl.unlocked) ? savedColl.unlocked : []).filter(function (n) { return !!playerByName(n); }),
+    active: (savedColl && Array.isArray(savedColl.active) ? savedColl.active : []).filter(function (n) { return !!playerByName(n); })
+  };
+  collection.active = collection.active.filter(function (n) { return collection.unlocked.indexOf(n) >= 0; });
+
+  function syncCoinUI() {
+    document.querySelectorAll('[data-coin-balance]').forEach(function (el) {
+      el.textContent = Number(coins).toLocaleString('ko-KR');
+    });
+  }
+
+  function addCoins(n) {
+    coins = Math.max(0, coins + (Number(n) || 0));
+    write(COIN_KEY, coins);
+    syncCoinUI();
+    emit('won:coins', coins);
+    return coins;
+  }
+
+  function dollCost(name) {
+    return DOLL_COST[name] || 100;
+  }
+
+  function dollList() {
+    return PLAYERS.map(function (p, i) {
+      var unlocked = collection.unlocked.indexOf(p.name) >= 0;
+      return {
+        no: p.no, name: p.name, pos: p.pos, role: p.role || '', index: i,
+        cost: dollCost(p.name), unlocked: unlocked,
+        active: unlocked && collection.active.indexOf(p.name) >= 0
+      };
+    });
+  }
+
+  function unlockDoll(name) {
+    if (!playerByName(name)) return { ok: false, reason: 'missing' };
+    if (collection.unlocked.indexOf(name) >= 0) return { ok: false, reason: 'owned' };
+    var cost = dollCost(name);
+    if (coins < cost) return { ok: false, reason: 'coins', need: cost - coins, cost: cost };
+    coins -= cost;
+    collection.unlocked.push(name);
+    if (collection.active.indexOf(name) < 0) collection.active.push(name);
+    write(COIN_KEY, coins);
+    write(COLL_KEY, collection);
+    syncCoinUI();
+    emit('won:coins', coins);
+    emit('won:collection', collection);
+    return { ok: true, cost: cost, balance: coins };
+  }
+
+  function toggleDoll(name) {
+    if (collection.unlocked.indexOf(name) < 0) return false;
+    var i = collection.active.indexOf(name);
+    if (i >= 0) collection.active.splice(i, 1);
+    else collection.active.push(name);
+    write(COLL_KEY, collection);
+    emit('won:collection', collection);
+    return i < 0;
+  }
+
+  function activeDolls() {
+    return collection.active.slice();
+  }
+
+  function isDollUnlocked(name) { return collection.unlocked.indexOf(name) >= 0; }
+  function isDollActive(name) { return collection.unlocked.indexOf(name) >= 0 && collection.active.indexOf(name) >= 0; }
+
   var toastTimer = null;
   function toast(message) {
     var el = document.querySelector('.toast');
@@ -646,6 +734,7 @@
   window.WON = {
     GAME: GAME,
     HOME_GAMES: HOME_GAMES,
+    NEXT_GAME: NEXT_GAME,
     NEXT_GAME_LABEL: NEXT_GAME_LABEL,
     SCENARIOS: SCENARIOS,
     SCENARIO_ORDER: SCENARIO_ORDER,
@@ -677,7 +766,20 @@
       itemLabel: itemLabel
     },
     alerts: { isAlerted: isAlerted, toggle: toggleAlert },
+    coins: { balance: function () { return coins; }, add: addCoins, costOf: dollCost, syncUI: syncCoinUI, DEFAULT: DEFAULT_COINS },
+    collection: {
+      list: dollList,
+      active: activeDolls,
+      isUnlocked: isDollUnlocked,
+      isActive: isDollActive,
+      unlock: unlockDoll,
+      toggle: toggleDoll,
+      costOf: dollCost
+    },
     formatPrice: formatPrice,
     toast: toast
   };
+
+  window.addEventListener('won:coins', syncCoinUI);
+  syncCoinUI();
 })();

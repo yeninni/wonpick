@@ -9,9 +9,9 @@
 
   // 픽업 예약이 없을 때 보여 주는 예시 주문 큐
   var SEED = [
-    { code: 'WON-1223-2351', player: '한태준', no: 2, size: '95', qty: 1 },
-    { code: 'WON-1223-5101', player: '박진우', no: 7, size: '105', qty: 1 },
-    { code: 'WON-1223-7742', player: '이승원', no: 6, size: '100', qty: 2 }
+    { code: 'WON-1231-2351', player: '한태준', no: 2, size: '95', qty: 1 },
+    { code: 'WON-1231-5101', player: '박진우', no: 7, size: '105', qty: 1 },
+    { code: 'WON-1231-7742', player: '이승원', no: 6, size: '100', qty: 2 }
   ];
 
   var WORK_MIN = 15;   // 마킹 1건 작업 시간

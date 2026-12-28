@@ -106,7 +106,9 @@
       var alerted = WON.alerts.isAlerted(product.id);
       html += '<div class="opt-next">';
       html += '<div class="opt-next-copy"><strong>' + (outToday ? '다음 홈경기 입고 예약' : '비경기일 예약') + '</strong>';
-      html += '<span>' + WON.GAME.dateLabel + ' ' + WON.GAME.time + ', ' + WON.GAME.venue + ' ' + WON.GAME.away + '전</span></div>';
+      html += '<span>' + (outToday
+        ? WON.NEXT_GAME.dateLabel + ' ' + WON.GAME.time + ', ' + WON.GAME.venue + ' ' + WON.NEXT_GAME.away + '전'
+        : WON.GAME.dateLabel + ' ' + WON.GAME.time + ', ' + WON.GAME.venue + ' ' + WON.GAME.away + '전') + '</span></div>';
       html += '<button type="button" class="opt-alert" id="opt-alert" aria-pressed="' + (alerted ? 'true' : 'false') + '">' + (alerted ? '입고 알림 신청됨' : '입고 알림 받기') + '</button>';
       html += '</div>';
     }
