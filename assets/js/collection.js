@@ -4,7 +4,7 @@
   var grid = document.getElementById('cast'), dialog = document.getElementById('buyDialog'), target = null;
 
   function sprite(no, cls) {
-    return '<span class="cast-sprite ' + (cls || '') + '" role="img" aria-label="' + WON.playerByNo(no).name + ' 캐릭터" style="background-image:url(assets/images/cast/p' + no + '.webp)"></span>';
+    return '<span class="cast-sprite ' + (cls || '') + '" role="img" aria-label="' + WON.playerByNo(no).name + ' 캐릭터" style="background-image:url(assets/images/cast/pose/p' + no + '.webp)"></span>';
   }
   function render() {
     var coins = WON.wallet.coins(), n = WON.players.count(), all = WON.PLAYERS.length, price = WON.players.price;

@@ -507,7 +507,7 @@
   }
 
   /* ---------- people: 9-frame sheets (front, back, side x stand, step, step) ---------- */
-  var CELL_W = 288, CELL_H = 480, PERSON_H = 26, SHEETS = {};
+  var CELL_W = 300, CELL_H = 500, PERSON_H = 28, SHEETS = {};
   var FAN_SHEETS = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
   function sheet(id) {
     if (!SHEETS[id]) { SHEETS[id] = new Image(); SHEETS[id].onload = function () { artVersion++; }; SHEETS[id].src = 'assets/images/cast/' + id + '.webp'; }
