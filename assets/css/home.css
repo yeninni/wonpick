@@ -84,7 +84,8 @@
   .phone { --h:min(63svh,600px); top:auto; bottom:5svh; box-shadow:0 0 0 1.500px #45557f,0 20px 44px rgba(22,60,150,.26); transform:translate(-50%,var(--y,30svh)) scale(var(--s,.96)); }
   .story-steps li { left:20px; right:20px; top:calc(62px + 4.500svh); width:auto; text-align:center; transform:translateY(var(--y,50px)); }
   .story-steps h2 { font-size:clamp(38px,11vw,56px); } .story-steps p { margin-top:8px; }
-  .story-cast .cast-sprite { width:23vw; margin:0; }
+  .story-cast { width:100vw; }
+  .story-cast .cast-sprite { width:20vw; margin:0; }
 }
 @media (max-width:640px) {
   .story h1 { font-size:clamp(50px,15.600vw,72px); } .hero-desc { margin-top:12px; } .hero-actions { margin-top:18px; }
