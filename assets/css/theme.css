@@ -231,7 +231,7 @@ main { max-width:none; padding:0; margin:0; }
 .mk-number { background:var(--blue); }
 
 /* cast sprites (first frame of a 9-frame sheet) */
-.cast-sprite { display:block; width:144px; max-width:100%; aspect-ratio:144/240; background-size:900% 100%; background-position:0 0; image-rendering:pixelated; }
+.cast-sprite { display:block; width:144px; max-width:100%; aspect-ratio:144/240; background-size:900% 100%; background-position:0 0; }
 .wallet { display:grid; grid-template-columns:1.5fr 1fr; border-radius:30px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-md); }
 .wallet-main { padding:44px; background:linear-gradient(120deg,#1b56e0,#4a8dff); color:#fff; }
 .wallet h1 { color:#fff; font-size:clamp(28px,3.2vw,40px); letter-spacing:-.045em; }
@@ -296,3 +296,16 @@ main { max-width:none; padding:0; margin:0; }
   .coin-box .btn { width:100%; }
 }
 .header-inner .open-cart { margin-left:0; }
+
+/* motion: things slide up as they enter, dialogs rise like a phone sheet */
+.motion-ok .rise { opacity:0; transform:translateY(90px) scale(.965); }
+.motion-ok .rise.is-in { opacity:1; transform:none; transition:opacity .7s ease-out var(--d,0s),transform 1s cubic-bezier(.16,1,.3,1) var(--d,0s); }
+@keyframes sheet-up { from { transform:translateY(100vh); } }
+@keyframes veil { from { opacity:0; } }
+.motion-ok dialog[open] { animation:sheet-up .55s cubic-bezier(.16,1,.3,1); }
+.motion-ok dialog[open]::backdrop { animation:veil .35s ease-out; }
+@media (max-width:720px) {
+  .opt-dialog,.cart-panel,.buy-dialog { width:100%; max-width:none; margin:auto 0 0; border-radius:28px 28px 0 0; }
+  .opt-sheet { border-radius:28px 28px 0 0; }
+  .buy-dialog { padding-bottom:36px; }
+}

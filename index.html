@@ -14,10 +14,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/base.css?v=20261229">
-<link rel="stylesheet" href="assets/css/zone.css?v=20261229">
-<link rel="stylesheet" href="assets/css/home.css?v=20261229">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261229">
+<link rel="stylesheet" href="assets/css/base.css?v=20261229d">
+<link rel="stylesheet" href="assets/css/zone.css?v=20261229d">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229d">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261229d">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');</script>
 </head>
 <body data-page="zone">
 
@@ -40,55 +41,34 @@
 </header>
 
 <main>
-  <section class="top" aria-labelledby="hero-title">
-    <svg class="hero-curves" viewBox="0 0 1200 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs><linearGradient id="hc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3edff"/><stop offset="1" stop-color="#a9c9ff"/></linearGradient><linearGradient id="hc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d4ff"/><stop offset="1" stop-color="#5f9bff"/></linearGradient></defs>
-      <path fill="url(#hc1)" d="M1200 60C1080-20 860 10 800 150c-50 116 30 170-70 230-120 72-300 60-300 210 0 170 260 220 460 180 170-34 310-120 310-230Z"/>
-      <path fill="url(#hc2)" opacity=".85" d="M1200 170c-120-70-250 0-262 100-10 90 60 120 10 200-50 78-190 60-240 130-40 60 40 120 160 110 190-16 332-130 332-250Z"/>
-    </svg>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="hero-badge"><i aria-hidden="true"></i><span><span data-game="game-label"></span> <span data-game="game-away"></span>전</span></p>
-        <h1 id="hero-title">줄 서지 말고<br><em>굿즈만 받아 가세요</em></h1>
-        <p class="hero-desc">장충체육관에 도착할 시간을 고르고 굿즈를 담아 두세요. 픽업 데스크에서 QR만 보여 주면 끝나요.</p>
+  <section class="story" aria-labelledby="hero-title">
+    <div class="story-pin">
+      <div class="story-intro">
+        <p class="hero-badge"><span><span data-game="game-label"></span> <span data-game="game-away"></span>전</span></p>
+        <h1 id="hero-title">줄은 짧게,<br>응원은 길게.</h1>
+        <p class="hero-desc">굿즈는 미리 담고 장충에서 바로 받으세요.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="goods.html">굿즈 담으러 가기 <span aria-hidden="true">→</span></a>
-          <a class="hero-play" href="#zone"><i aria-hidden="true"></i>굿즈존 둘러보기</a>
+          <a class="btn btn-primary btn-lg" href="goods.html">굿즈 담기</a>
+          <a class="btn btn-lg btn-clear" href="#zone">굿즈존 보기</a>
         </div>
-        <p class="hero-check">픽업 수수료 없이 받아요</p>
       </div>
-      <div class="hero-stage">
-        <span class="tile tile-a"><img src="assets/images/goods/official-lightstick.webp" alt="" width="120" height="120"></span>
-        <span class="tile tile-b"><img src="assets/images/goods/stadium-bag.webp" alt="" width="120" height="120"></span>
-        <span class="tile tile-c"><img src="assets/images/goods/home-keyring.webp" alt="" width="120" height="120"></span>
-        <svg class="hero-link" viewBox="0 0 120 130" fill="none" stroke="#6ea4ff" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" aria-hidden="true"><path d="M4 10h54c22 0 26 18 22 40s6 30 2 74"/></svg>
-        <div class="board">
-          <div class="board-rail" aria-hidden="true"><b>W</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l1.500 4L7 9v12h10V9l2.500 1L21 6l-5-3a4 4 0 0 1-8 0Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><path d="M14 14h3v3M21 14v7h-7v-3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8Z"/></svg></div>
-          <div class="board-main">
-            <p class="board-hello">장충 굿즈존 현황</p>
-            <p class="board-sub"><span data-hero="clock"></span> 도착 기준이에요</p>
-            <dl class="board-stats">
-              <div><dt>평균 대기</dt><dd data-hero="wait"></dd></div>
-              <div><dt>추천 픽업</dt><dd data-hero="slot"></dd></div>
-              <div><dt>구매 가능</dt><dd data-hero="goods"></dd></div>
-            </dl>
-            <div class="board-row">
-              <div class="board-card"><h2>구역별 대기</h2><ul data-hero="zones"></ul></div>
-              <div class="board-card board-flow"><h2>받는 순서</h2><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l1.500 4L7 9v12h10V9l2.500 1L21 6l-5-3a4 4 0 0 1-8 0Z"/></svg>담기</span><i></i><span class="is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>시간 예약</span><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><path d="M14 14h3v3M21 14v7h-7v-3"/></svg>QR 픽업</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="mini-card"><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l1.500 4L7 9v12h10V9l2.500 1L21 6l-5-3a4 4 0 0 1-8 0Z"/></svg></span><div><strong>선수 마킹</strong><p>등번호 인쇄 중</p><span class="mini-bar"><i></i></span></div><b>78%</b></div>
-        <img class="hero-guide" src="assets/images/guide-hello.webp" alt="우리카드 유니폼을 입은 WONPICK 안내원 캐릭터" width="361" height="640">
-      </div>
-    </div>
-  </section>
 
-  <section class="wrap facts" aria-label="서비스 요약">
-    <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l1.500 4L7 9v12h10V9l2.500 1L21 6l-5-3a4 4 0 0 1-8 0Z"/></svg></span><strong>29종</strong><b>공식 굿즈</b><p>유니폼부터 응원봉까지 현장 재고를 미리 봐요.</p></div>
-    <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong>15분</strong><b>선수 마킹</b><p>등번호와 이름을 붙여 픽업 데스크에 둬요.</p></div>
-    <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><path d="M14 14h3v3M21 14v7h-7v-3"/></svg></span><strong>QR 하나</strong><b>장충 픽업</b><p>데스크에서 화면만 보여 주면 받아요.</p></div>
-    <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8Z"/></svg></span><strong>9명</strong><b>선수 컬렉션</b><p>픽업할 때마다 코인을 받아 선수를 모아요.</p></div>
+      <ol class="story-steps">
+        <li data-cap><h2>고르고 담고.</h2><p>사이즈와 선수 마킹까지 폰에서 끝내요.</p></li>
+        <li data-cap><h2>시간만 콕.</h2><p>덜 붐비는 시간을 먼저 추천해 드려요.</p></li>
+        <li data-cap><h2>QR 보여 주면 끝.</h2><p>픽업 데스크에서 바로 받아요.</p></li>
+        <li data-cap><h2>받을수록 모여요.</h2><p>픽업 코인으로 선수를 데려와요.</p></li>
+      </ol>
+
+      <div class="phone" aria-hidden="true"><div class="phone-screen">
+        <div class="scr scr-1" data-scr><div class="scr-bar"><b>굿즈</b><i>1</i></div><div class="scr-photo"><img src="assets/images/goods/authentic-home.webp" alt="" width="900" height="900"></div><b class="scr-name">26/27 어센틱 홈 유니폼</b><span class="scr-price">120,000원</span><div class="scr-chips"><span>95</span><span class="on">100</span><span>105</span></div><div class="scr-btn">장바구니 담기</div></div>
+        <div class="scr scr-2" data-scr><u></u><b class="scr-title">언제 받을까요?</b><span class="scr-sub"><span data-game="game-label"></span></span><div class="scr-slots" id="storySlots"></div><div class="scr-btn">예약 확정</div></div>
+        <div class="scr scr-3" data-scr><u></u><span class="scr-sub">PICKUP PASS</span><b class="scr-time" data-story="slot"></b><span class="scr-sub"><span data-game="game-away"></span>전, 장충체육관</span><div class="scr-qr" id="storyQr"></div><span class="scr-sub">데스크에 보여 주세요</span></div>
+        <div class="scr scr-4" data-scr><u></u><span class="scr-coin"><i class="coin"></i>300</span><span class="cast-sprite " style="background-image:url(assets/images/cast/p99.webp)"></span><b class="scr-title">김지한 영입 완료</b><span class="scr-sub">굿즈존에서 만나요</span></div>
+      </div></div>
+
+      <div class="story-cast" aria-hidden="true"><span class="cast-sprite " style="background-image:url(assets/images/cast/p7.webp)"></span><span class="cast-sprite " style="background-image:url(assets/images/cast/p2.webp)"></span><span class="cast-sprite " style="background-image:url(assets/images/cast/p5.webp)"></span><span class="cast-sprite " style="background-image:url(assets/images/cast/p11.webp)"></span><span class="cast-sprite " style="background-image:url(assets/images/cast/p20.webp)"></span></div>
+    </div>
   </section>
 
   <section class="wrap section peek-section" aria-labelledby="peek-title">
@@ -158,7 +138,7 @@
     <div class="section-head">
       <div>
         <h2 id="zone-title">장충체육관 굿즈존</h2>
-        <p class="desc">구역을 누르면 안내원이 걸어가서 대기 시간과 재고를 알려 줘요. 컬렉션에서 모은 선수도 여기서 만나요.</p>
+        <p class="desc">구역을 누르면 스태프가 걸어가서 대기 시간과 재고를 알려 줘요. 컬렉션에서 모은 선수도 여기서 만나요.</p>
       </div>
       <div class="zone-actions">
         <button type="button" class="btn btn-outline" data-reset>입구로</button>
@@ -201,16 +181,6 @@
     </div>
   </section>
 
-  <section class="wrap section flow-section" aria-labelledby="flow-title">
-    <div class="section-head"><div><h2 id="flow-title">경기일 이용 순서</h2></div><a class="text-link" href="pickup.html">픽업 예약 바로가기 <span class="arrow">→</span></a></div>
-    <ol class="flow-grid">
-      <li><a class="flow-link" href="#arrival"><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>도착 시간 고르기</h3><p>시간대별 대기와 재고를 미리 봐요.</p></a></li>
-      <li><a class="flow-link" href="goods.html"><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l1.500 4L7 9v12h10V9l2.500 1L21 6l-5-3a4 4 0 0 1-8 0Z"/></svg></span><h3>굿즈 담기</h3><p>사이즈와 선수 마킹을 골라 담아요.</p></a></li>
-      <li><a class="flow-link" href="pickup.html"><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><path d="M14 14h3v3M21 14v7h-7v-3"/></svg></span><h3>픽업 시간 예약</h3><p>시간을 고르면 QR 패스가 나와요.</p></a></li>
-      <li><a class="flow-link" href="collection.html"><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8Z"/></svg></span><h3>코인으로 선수 모으기</h3><p>픽업을 마치면 코인이 쌓여요.</p></a></li>
-    </ol>
-  </section>
-
   <section class="wrap schedule" aria-labelledby="sched-title">
     <h2 id="sched-title">다가오는 홈경기</h2>
     <ul id="schedule"></ul>
@@ -228,11 +198,13 @@
   </div>
 </footer>
 
-<script src="assets/js/navigation.js?v=20261229"></script>
-<script src="assets/js/store.js?v=20261229"></script>
-<script src="assets/js/product-art.js?v=20261229"></script>
-<script src="assets/js/option-dialog.js?v=20261229"></script>
-<script src="assets/js/zone-map.js?v=20261229"></script>
+<script src="assets/js/navigation.js?v=20261229d"></script>
+<script src="assets/js/store.js?v=20261229d"></script>
+<script src="assets/js/product-art.js?v=20261229d"></script>
+<script src="assets/js/option-dialog.js?v=20261229d"></script>
+<script src="assets/js/qrcode.min.js?v=20261229d"></script>
+<script src="assets/js/motion.js?v=20261229d"></script>
+<script src="assets/js/zone-map.js?v=20261229d"></script>
 <script>
 (function () {
   WONZone.mount(document.querySelector('.zone-layout'));
@@ -251,15 +223,9 @@
     document.querySelector('[data-stat="slot"]').textContent = rec ? rec.t : '없음';
     var insight = document.querySelector('[data-sim-insight]');
     if (insight) insight.textContent = sc.insight;
-    var hero = function (k) { return document.querySelector('[data-hero="' + k + '"]'); };
-    var ready = WON.PRODUCTS.filter(function (p) { return WON.stockFor(p, sc.id).state !== 'out'; }).length;
-    hero('clock').textContent = sc.open ? sc.clock : '비경기일';
-    hero('wait').textContent = sc.open ? sc.avgWait + '분' : '휴무';
-    hero('slot').textContent = rec ? rec.t : '없음';
-    hero('goods').textContent = ready + '종';
-    hero('zones').innerHTML = WON.ZONES.map(function (z) {
-      var st = WON.zoneState(z.id, sc);
-      return '<li><span>' + z.short + '</span><em data-level="' + st.level + '">' + (sc.open ? st.wait + '분' : '휴무') + '</em></li>';
+    document.querySelector('[data-story="slot"]').textContent = rec ? rec.t : sc.clock;
+    document.getElementById('storySlots').innerHTML = sc.slots.filter(function (x) { return x.left > 0; }).slice(0, 4).map(function (x) {
+      return '<span class="' + (x === rec ? 'on' : '') + '"><b>' + x.t + '</b>' + (x === rec ? '추천' : x.left + '자리') + '</span>';
     }).join('');
     var clock = document.querySelector('[data-map-clock]');
     clock.textContent = sc.open ? sc.clock + ' 운영 중' : '비경기일 휴무';
@@ -365,6 +331,10 @@
   document.getElementById('schedule').innerHTML = WON.UPCOMING.map(function (g, i) {
     return '<li' + (i ? '' : ' class="is-next"') + '><b>' + g.label + '</b><span>' + g.awayShort + '전</span>' + (i ? '' : '<em>다음 경기</em>') + '</li>';
   }).join('') || '<li>다음 홈경기 일정이 나오면 알려 드릴게요.</li>';
+
+  var qr = qrcode(0, 'L');
+  qr.addData(new URL('pickup.html', location.href).href); qr.make();
+  document.getElementById('storyQr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
 
   if (WON.SEASON_OVER) document.querySelector('.hero-badge').textContent = '다음 홈경기 일정 준비 중';
 

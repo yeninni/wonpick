@@ -507,14 +507,14 @@
   }
 
   /* ---------- people: 9-frame sheets (front, back, side x stand, step, step) ---------- */
-  var CELL_W = 144, CELL_H = 240, PERSON_H = 25.5, SHEETS = {};
+  var CELL_W = 288, CELL_H = 480, PERSON_H = 26, SHEETS = {};
   var FAN_SHEETS = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
   function sheet(id) {
     if (!SHEETS[id]) { SHEETS[id] = new Image(); SHEETS[id].onload = function () { artVersion++; }; SHEETS[id].src = 'assets/images/cast/' + id + '.webp'; }
     var im = SHEETS[id];
     return im.complete && im.naturalWidth ? im : null;
   }
-  FAN_SHEETS.concat(['guide', 's1', 's2']).forEach(sheet);
+  FAN_SHEETS.concat(['s1', 's2']).forEach(sheet);
 
   function drawPerson(ctx, sx, sy, look, dir, frameNo, moving, opts) {
     opts = opts || {};
@@ -1110,7 +1110,7 @@
       items.push({ d: state.guide.x + state.guide.y, draw: function (c) {
         var pos = iso(state.guide.x, state.guide.y);
         c.strokeStyle = 'rgba(47,115,245,0.55)'; c.lineWidth = 1; c.beginPath(); c.ellipse(pos.x, pos.y, 7.5, 3.6, 0, 0, 7); c.stroke();
-        drawPerson(c, pos.x, pos.y, 'guide', state.guide.dir, Math.floor(now / 150) % 2, !reduced && state.guide.moving, { scale: 1.12 });
+        drawPerson(c, pos.x, pos.y, 's2', state.guide.dir, Math.floor(now / 150) % 2, !reduced && state.guide.moving, { scale: 1.12 });
       } });
       items.sort(function (a, b) { return a.d - b.d; });
       for (var i = 0; i < items.length; i++) items[i].draw(ctx);
