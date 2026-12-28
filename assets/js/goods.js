@@ -272,8 +272,20 @@
     });
   }
 
+  // 첫 화면의 카테고리와 선수 바로가기
+  function fromHash() {
+    var c = location.hash.match(/^#cat-(\w+)$/), n = location.hash.match(/^#player-(\d+)$/);
+    if (!c && !n) return;
+    resetFilters();
+    if (c && CAT[c[1]]) document.querySelector('[data-filter="' + c[1] + '"]').click();
+    var pl = n && WON.playerByNo(Number(n[1]));
+    if (pl) { playerFilter = pl.name; document.getElementById('filterPlayer').value = pl.name; renderGoods(); }
+  }
+
   renderFilters();
   renderGoods();
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
   renderCart();
   renderPlayers();
 

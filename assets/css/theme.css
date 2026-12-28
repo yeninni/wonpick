@@ -1,15 +1,15 @@
-/* WONPICK shared look: soft blue canvas, white rounded cards */
+/* WONPICK shared look: white shop, one team blue */
 :root {
-  --ink:#0b1736; --ink-2:#33425f; --muted:#5a6a88; --muted-2:#66758f; --line:#e1eafa; --line-strong:#c3d4f0;
-  --surface:#edf3ff; --surface-2:#f6f9ff; --blue:#1f6bff; --blue-deep:#1454d8; --navy:#14265a; --blue-soft:#e9f1ff; --sky:#7fb2ff;
-  --radius:22px; --shadow-sm:none; --shadow-md:0 20px 50px rgba(30,86,200,.09);
+  --ink:#111318; --ink-2:#3a3f49; --muted:#646b78; --muted-2:#6c7380; --line:#e6e8ec; --line-strong:#cfd3da;
+  --surface:#f4f5f7; --surface-2:#fafbfc; --blue:#0b3bd0; --blue-deep:#0930ab; --navy:#111318; --blue-soft:#edf1fd; --sky:#7f9bf0;
+  --radius:12px; --shadow-sm:none; --shadow-md:none;
 }
-body { --wrap:1240px; background:#f6f9ff; font-size:16px; }
+body { --wrap:1240px; background:#fff; font-size:16px; }
 main { max-width:none; padding:0; margin:0; }
 .wrap { max-width:var(--wrap); }
 .eyebrow { font-size:12px; letter-spacing:.08em; }
 
-.site-header { background:rgba(246,249,255,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(195,212,240,.5); color:var(--ink); }
+.site-header { background:#fff; border-bottom:1px solid var(--line); color:var(--ink); }
 .site-header :focus-visible { outline-color:var(--blue); }
 .header-inner { height:72px; gap:14px; }
 .brand-logo { height:34px; }
@@ -309,3 +309,40 @@ main { max-width:none; padding:0; margin:0; }
   .opt-sheet { border-radius:28px 28px 0 0; }
   .buy-dialog { padding-bottom:36px; }
 }
+
+/* plain shop look */
+.btn,.btn-lg,.btn-sm { border-radius:8px; }
+.btn-primary { box-shadow:none; }
+.header-coins,.header-cart { border-radius:8px; }
+.header-cart { background:var(--ink); }
+.header-cart:hover { background:#2b2f38; }
+.header-cart b { color:var(--ink); }
+.site-nav a { font-weight:500; color:var(--ink); }
+.site-nav a:hover { background:none; color:var(--blue); }
+.site-nav a[aria-current] { color:var(--ink); font-weight:800; }
+.section { padding-block:56px; }
+.section + .section { padding-top:56px; }
+.arrival-section { padding-bottom:0; }
+.section-head h2,.sim-copy h2,.shop-heading h1 { font-size:26px; }
+.sim-console { padding:0; border:0; border-radius:0; }
+.timeline { border:0; padding-top:0; margin-top:20px; }
+.sim-console-foot { border:0; padding-top:0; }
+.tl-node { border-radius:10px; }
+.tl-node[aria-pressed='true'] { box-shadow:none; }
+.map-card,.zone-panel,.wallet,.pass,.cast-card,.player-card,.card { border-radius:12px; box-shadow:none; }
+.zone-tab,.zone-rec,.arrival-picker,.phase-bar,.coin-box { border-radius:10px; }
+.goods-art { border-radius:10px; background:var(--surface); box-shadow:none; }
+.goods-art img { mix-blend-mode:multiply; }
+.goods-body h3 { font-weight:500; }
+.filter-bar button[aria-pressed='true'],.phase-chips button[aria-pressed='true'] { background:var(--ink); border-color:var(--ink); }
+.filter-bar button[aria-pressed='true'] span { color:#fff; }
+.shop-heading form { border-radius:10px; }
+.shop-heading button { border-radius:7px; background:var(--ink); }
+.cast-card::before { border-radius:8px; background:var(--surface); }
+.cast-card.is-owned { box-shadow:none; border-color:var(--blue); }
+.cast-card.is-owned::before { background:#dbe4fd; }
+.wallet-main { background:var(--blue); }
+.site-footer { margin-top:0; }
+.motion-ok .rise { transform:translateY(64px); }
+@media (max-width:720px) { .section,.section + .section { padding-block:36px; } .arrival-section { padding-bottom:0; } }
+.footer-inner { padding-top:30px; padding-bottom:40px; }

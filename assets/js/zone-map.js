@@ -423,9 +423,8 @@
   /* ---------- room ---------- */
   function paintBackdrop(ctx) {
     var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#f6f9ff'); g.addColorStop(1, '#dce9ff');
+    g.addColorStop(0, '#f7f8fb'); g.addColorStop(1, '#eceff5');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    dot(ctx, 288, 40, 62, 'rgba(120,170,255,0.16)'); dot(ctx, 300, 30, 36, 'rgba(90,150,255,0.16)'); dot(ctx, 18, 214, 60, 'rgba(120,170,255,0.18)');
   }
   var MAT = {
     '-1': ['#e8edf6', '#d4dcea'], 0: ['#d3f3e6', '#8fdcbd'], 1: ['#d6e6ff', '#94bdff'],
