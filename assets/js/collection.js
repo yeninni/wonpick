@@ -50,13 +50,20 @@
     else act = no === fav ? '<p class="locker-now">지금 최애 선수예요</p>' : '<button type="button" class="btn btn-primary" data-fav="' + no + '">최애로 정하기</button>';
     pickBox.innerHTML = '<h2>' + (has ? '우리 라커룸 선수' : '다음에 데려올 선수') + '</h2><div>' + sprite(no) + '<p><strong>' + no + ' ' + p.name + '</strong><span>' + p.pos + (p.role ? ' / ' + p.role : '') + '</span>' + '</p></div>' + act;
   }
-  hits.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-locker]');
-    if (!b) return;
-    pick = Number(b.getAttribute('data-locker'));
-    if (LOCKER.owned().indexOf(pick) >= 0) LOCKER.hop(pick);
+  /* 선수 그림 위를 누르면 그 선수, 빈 곳이면 라커. 키보드로는 라커 버튼이 주인을 부른다. */
+  var room = document.querySelector('.locker-room');
+  function under(e) {
+    var r = room.getBoundingClientRect();
+    return LOCKER.hit((e.clientX - r.left) / r.width * LOCKER.W, (e.clientY - r.top) / r.height * LOCKER.H);
+  }
+  room.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-locker]'), no = (e.detail ? under(e) : null) || (b && Number(b.getAttribute('data-locker')));
+    if (!no) return;
+    pick = no;
+    if (LOCKER.owned().indexOf(no) >= 0) LOCKER.touch(no);
     renderLocker();
   });
+  room.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') room.style.cursor = under(e) ? 'pointer' : ''; });
   function renderDeco() {
     document.getElementById('decoTitle').textContent = WON.playerByNo(LOCKER.favorite()).name + ' 라커 꾸미기';
     document.getElementById('decoItems').innerHTML = LOCKER.ITEMS.map(function (t) { return '<button type="button" data-item="' + t.id + '" aria-pressed="' + (LOCKER.items().indexOf(t.id) >= 0) + '">' + t.name + '</button>'; }).join('');

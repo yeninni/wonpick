@@ -5,6 +5,7 @@
   var KEY = 'wonpick.locker', W = 800, H = 615, LW = 64, LH = 160;
   var LEFT = [2, 13, 99, 20, 11], RIGHT = [16, 7, 6, 5, 25];
   var SHEET = [2, 99, 13, 20, 7, 5, 11, 16, 6, 25];
+  var STATES = ['idle', 'action', 'touch', 'special', 'unlock'], LAST = { action: 2600, touch: 1500, special: 2400, unlock: 2600 }, CW = 112, CH = 124;
   /* 발이 닿는 자리. 가운데 앞쪽은 비워 둔다. */
   var SPOT = { 2: [164, 424], 13: [226, 456], 99: [294, 374], 20: [352, 334], 11: [402, 300], 16: [462, 320], 7: [492, 402], 6: [604, 446], 5: [586, 352], 25: [668, 398] };
   var ITEMS = [
@@ -158,10 +159,11 @@
   function shadow(b, x, y, s) {
     [[13, -3], [19, -2], [23, -1], [25, 0], [25, 1], [23, 2], [19, 3], [13, 4]].forEach(function (r) { b.r(x - r[0] * s | 0, y + r[1], r[0] * 2 * s | 0, 1, '#8798b8'); });
   }
-  function sprite(g, sheet, no, x, y, breath) {
-    var i = SHEET.indexOf(no) * 80;
-    if (!breath) { g.drawImage(sheet, i, 0, 80, 120, x - 40, y - 118, 80, 120); return; }
-    g.drawImage(sheet, i, 0, 80, 86, x - 40, y - 117, 80, 86); g.drawImage(sheet, i, 87, 80, 33, x - 40, y - 31, 80, 33);
+  /* 상태 그림은 10열(SHEET 순서) x 5행(STATES 순서), 한 칸 112 x 124, 발 기준선은 122 */
+  function sprite(g, sheet, no, x, y, state, breath) {
+    var i = SHEET.indexOf(no) * CW, r = STATES.indexOf(state) * CH;
+    if (!breath) { g.drawImage(sheet, i, r, CW, CH, x - CW / 2, y - 122, CW, CH); return; }
+    g.drawImage(sheet, i, r, CW, 88, x - CW / 2, y - 121, CW, 88); g.drawImage(sheet, i, r + 89, CW, 35, x - CW / 2, y - 33, CW, 35);
   }
 
   /* ---------- 저장 ---------- */
@@ -169,7 +171,8 @@
   try { var raw = JSON.parse(localStorage.getItem(KEY)); if (raw && Array.isArray(raw.items)) store = { fav: raw.fav, items: raw.items.filter(function (i) { return ITEMS.some(function (t) { return t.id === i; }); }) }; } catch (e) { /* 저장 공간을 못 쓰면 기본값 */ }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 이번 방문 동안만 유지 */ } }
 
-  var view = document.getElementById('lockerRoom'), demo = false, sheet = new Image(), bg = null, fresh = null, hop = null, timer = 0, tick = 0;
+  var view = document.getElementById('lockerRoom'), demo = false, sheet = new Image(), bg = null, timer = 0, drawn = '';
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), acts = {}, nextAction = {};
   function owned() { return demo ? [2, 99, 7, 5] : WON.PLAYERS.map(function (p) { return p.no; }).filter(WON.players.has); }
   function favorite() {
     if (demo) return 99;
@@ -179,40 +182,86 @@
   var room = canvas(W, H), still = null;
   function build() {
     if (!bg) bg = base();
-    still = canvas(W, H); var g = still.getContext('2d'), o = owned(), f = favorite();
+    drawn = ''; still = canvas(W, H); var g = still.getContext('2d'), o = owned(), f = favorite();
     g.drawImage(bg, 0, 0);
     LEFT.concat(RIGHT).forEach(function (no) {
       var at = place(no); shear(g, locker(no, { has: o.indexOf(no) >= 0, fav: no === f, items: items() }), at.x, at.y, at.right);
     });
   }
-  function paint() {
+
+  /* ---------- 선수 상태 ----------
+     첫 영입과 최애 인사는 끝까지 보여 주고, 터치는 개인 행동을 끊는다. 반응은 쌓아 두지 않는다. */
+  function stateOf(no) { return acts[no] ? acts[no].s : 'idle'; }
+  function play(no, s) {
+    var cur = stateOf(no);
+    if (owned().indexOf(no) < 0) return false;
+    if (s === 'touch' && (cur === 'touch' || cur === 'special' || cur === 'unlock')) return false;
+    if (s === 'action' && cur !== 'idle') return false;
+    if (s === 'special' && cur === 'unlock') return false;
+    acts[no] = { s: s, t: Date.now() };
+    return true;
+  }
+  function rest(no, now) { nextAction[no] = now + 5000 + Math.random() * 9000; }
+  function step(now) {
+    var o = owned(), busy = 0;
+    Object.keys(acts).forEach(function (k) {
+      if (o.indexOf(Number(k)) < 0 || now - acts[k].t >= LAST[acts[k].s]) { delete acts[k]; rest(k, now); } else if (acts[k].s === 'action') busy++;
+    });
+    if (calm.matches) return;
+    o.forEach(function (no, i) { if (!nextAction[no]) nextAction[no] = now + 1500 + i * 1700 + Math.random() * 2500; });
+    o.filter(function (no) { return !acts[no] && nextAction[no] <= now; }).sort(function (a, c) { return nextAction[a] - nextAction[c]; })
+      .forEach(function (no) { if (busy < 2 && play(no, 'action')) busy++; });
+  }
+  function crowd() { return owned().map(function (no) { return { no: no, x: SPOT[no][0], y: SPOT[no][1] }; }).sort(function (a, c) { return a.y - c.y; }); }
+  function jump(no, now) {
+    var a = acts[no], e = a ? now - a.t : 0;
+    return calm.matches || !a || a.s === 'action' || e > 380 ? 0 : Math.round(Math.sin(e / 380 * Math.PI) * (a.s === 'touch' ? 6 : 10));
+  }
+  function paint(now) {
     if (!still) build();
-    var b = brush(room), g = b.g, now = Date.now();
+    var list = crowd(), key = list.map(function (s) {
+      s.state = stateOf(s.no); s.j = jump(s.no, now);
+      s.breath = !calm.matches && s.state === 'idle' && Math.floor(now / 480 + s.no) % 4 < 2;
+      s.spark = s.state === 'unlock' ? 1 + Math.floor(now / 160) % 3 : 0;
+      return [s.no, s.state, s.j, s.breath, s.spark];
+    }).join('|') + (sheet.naturalWidth ? '+' : '');
+    if (key === drawn) return;
+    drawn = key;
+    var b = brush(room), g = b.g;
     g.drawImage(still, 0, 0);
-    var list = owned().map(function (no) { return { no: no, x: SPOT[no][0], y: SPOT[no][1] }; });
-    list.push({ bench: true, y: 392 });
-    list.sort(function (a, c) { return a.y - c.y; }).forEach(function (s) {
+    list.concat({ bench: true, y: 392 }).sort(function (a, c) { return a.y - c.y; }).forEach(function (s) {
       if (s.bench) { bench(b); return; }
       shadow(b, s.x, s.y, 1);
-      if (!sheet.naturalWidth) return;
-      var j = hop && hop.no === s.no ? Math.max(0, Math.round(Math.sin(Math.min(1, (now - hop.t) / 420) * Math.PI) * 12)) : 0;
-      sprite(g, sheet, s.no, s.x, s.y - j, !j && (tick + s.no) % 4 < 2);
+      if (sheet.naturalWidth) sprite(g, sheet, s.no, s.x, s.y - s.j, s.state, s.breath);
     });
-    if (fresh && now - fresh.t < 2600) {
-      var at = SPOT[fresh.no];
-      [[-42, -92], [44, -74], [38, -110]].forEach(function (d, i) {
-        var r = 2 + (Math.floor(now / 160) + i) % 3, x = at[0] + d[0], y = at[1] + d[1];
+    list.forEach(function (s) {
+      if (s.spark) [[-46, -96], [48, -78], [40, -114]].forEach(function (d, i) {
+        var r = 2 + (s.spark + i) % 3, x = s.x + d[0], y = s.y + d[1];
         b.r(x - r * 2, y, r * 4 + 1, 1, '#fff'); b.r(x, y - r * 2, 1, r * 4 + 1, '#fff'); b.r(x - 1, y - 1, 3, 3, '#fff');
       });
-    }
+    });
     var v = view.getContext('2d'); v.imageSmoothingEnabled = false; v.drawImage(room, 0, 0, view.width, view.height);
   }
   function loop() {
-    var quick = (hop && Date.now() - hop.t < 440) || (fresh && Date.now() - fresh.t < 2600);
-    if (!quick) tick++;
-    paint();
+    var now = Date.now(), quick;
     clearTimeout(timer);
-    if (quick || (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden)) timer = setTimeout(loop, quick ? 40 : 480);
+    step(now); paint(now);
+    quick = Object.keys(acts).some(function (k) { return acts[k].s !== 'action' && now - acts[k].t < 400; });
+    if (!document.hidden && (owned().length && !calm.matches || Object.keys(acts).length)) timer = setTimeout(loop, quick ? 40 : 160);
+  }
+  /* 화면에서 누른 점이 어느 선수 위인지 (앞에 선 선수 먼저) */
+  var alpha = null;
+  function hit(x, y) {
+    var list = crowd().reverse(), i, s, u, v, k;
+    if (!alpha && sheet.naturalWidth) { var c = canvas(CW * 10, CH * 5), g = c.getContext('2d'); g.drawImage(sheet, 0, 0); try { alpha = g.getImageData(0, 0, c.width, c.height).data; } catch (e) { alpha = null; } }
+    for (i = 0; i < list.length; i++) {
+      s = list[i]; u = Math.round(x - s.x + CW / 2); v = Math.round(y - s.y + 122);
+      if (u < 0 || v < 0 || u >= CW || v >= CH) continue;
+      if (!alpha) { if (Math.abs(x - s.x) < 28 && y > s.y - 112) return s.no; continue; }
+      k = ((STATES.indexOf(stateOf(s.no)) * CH + v) * CW * 10 + SHEET.indexOf(s.no) * CW + u) * 4 + 3;
+      if (alpha[k]) return s.no;
+    }
+    return null;
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) loop(); });
 
@@ -222,23 +271,24 @@
     var c = canvas(160, 200), b = brush(c), side = LEFT.indexOf(f) >= 0 ? LEFT : RIGHT, i = side.indexOf(f), o = owned();
     b.r(0, 0, 160, 200, '#e8f1ff'); b.r(0, 0, 160, 5, C.royal); b.r(0, 6, 160, 2, C.cyan);
     b.r(0, 170, 160, 30, '#c6d1e4'); b.r(0, 170, 160, 3, '#93a4c2'); b.r(0, 185, 160, 1, '#a9b8d1'); [20, 70, 120].forEach(function (x) { b.r(x, 173, 1, 12, '#a9b8d1'); b.r(x + 25, 186, 1, 14, '#a9b8d1'); });
-    [[side[i - 1], 16], [side[i + 1], 144]].forEach(function (n) { c.getContext('2d').drawImage(locker(n[0] || side[(i + 3) % 5], { has: o.indexOf(n[0]) >= 0, items: [] }), n[1], 12); });
+    [[side[i - 1], 16], [side[i + 1], 144]].forEach(function (n) { if (n[0]) c.getContext('2d').drawImage(locker(n[0], { has: o.indexOf(n[0]) >= 0, items: [] }), n[1], 12); });
     c.getContext('2d').drawImage(locker(f, { has: true, fav: true, items: items() }), 80, 12);
-    shadow(b, 41, 188, 1); if (sheet.naturalWidth) sprite(c.getContext('2d'), sheet, f, 41, 188);
+    shadow(b, 41, 188, 1); if (sheet.naturalWidth) sprite(c.getContext('2d'), sheet, f, 41, 188, 'idle');
     var v = cv.getContext('2d'); v.imageSmoothingEnabled = false; v.drawImage(c, 0, 0, cv.width, cv.height);
   }
 
   window.LOCKER = {
     ITEMS: ITEMS, ORDER: LEFT.concat(RIGHT), W: W, H: H, LW: LW, LH: LH, place: place, owned: owned, favorite: favorite, items: items, closeUp: close,
     isDemo: function () { return demo; },
-    setDemo: function (v) { demo = v; build(); loop(); },
-    setFavorite: function (no) { store.fav = no; save(); build(); loop(); },
+    stateOf: stateOf, hit: hit,
+    setDemo: function (v) { demo = v; acts = {}; nextAction = {}; build(); loop(); },
+    setFavorite: function (no) { if (no === favorite()) return; store.fav = no; save(); play(no, 'special'); build(); loop(); },
     toggleItem: function (id) { var i = store.items.indexOf(id); if (i < 0) store.items.push(id); else store.items.splice(i, 1); save(); build(); loop(); return i < 0; },
-    welcome: function (no) { fresh = { no: no, t: Date.now() }; hop = { no: no, t: Date.now() }; build(); loop(); },
-    hop: function (no) { hop = { no: no, t: Date.now() }; loop(); },
+    welcome: function (no) { play(no, 'unlock'); build(); loop(); },
+    touch: function (no) { var ok = play(no, 'touch'); loop(); return ok; },
     refresh: function () { build(); loop(); }
   };
   sheet.onload = loop;
-  sheet.src = 'assets/images/cast/room.webp?v=20261229q';
+  sheet.src = 'assets/images/cast/states.webp?v=20261229r';
   build(); loop();
 })();
