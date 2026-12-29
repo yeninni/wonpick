@@ -14,10 +14,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/base.css?v=20261229g">
-<link rel="stylesheet" href="assets/css/zone.css?v=20261229g">
-<link rel="stylesheet" href="assets/css/home.css?v=20261229g">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261229g">
+<link rel="stylesheet" href="assets/css/base.css?v=20261229m">
+<link rel="stylesheet" href="assets/css/zone.css?v=20261229m">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229m">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261229m">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');</script>
 </head>
 <body data-page="zone">
@@ -41,12 +41,12 @@
 </header>
 
 <main>
-  <section class="banner" aria-labelledby="hero-title">
-    <div class="wrap banner-in">
+  <section class="wrap banner-wrap" aria-labelledby="hero-title">
+    <div class="banner">
       <div class="banner-copy">
         <p class="hero-badge"><span data-game="game-label"></span> <span data-game="game-away"></span>전</p>
         <h1 id="hero-title">미리 담고<br>장충에서 픽업</h1>
-        <div class="banner-btns"><a class="btn btn-primary" href="goods.html">굿즈 보기</a><a class="btn btn-outline" href="pickup.html">픽업 예약</a></div>
+        <div class="banner-btns"><a class="btn btn-white" href="goods.html">굿즈 보기</a><a class="btn btn-ghost" href="pickup.html">픽업 예약</a></div>
       </div>
       <div class="banner-cast" aria-hidden="true"><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p20.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p2.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p99.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p13.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p25.webp)"></span></div>
     </div>
@@ -57,6 +57,30 @@
   <section class="wrap section peek-section" aria-labelledby="peek-title">
     <div class="row-head"><h2 id="peek-title">추천 굿즈</h2><a href="goods.html">전체 29종</a></div>
     <div class="peek-grid" id="peekGrid"></div>
+  </section>
+
+  <section class="story" aria-labelledby="story-title">
+    <div class="story-pin">
+      <div class="story-intro">
+        <h2 id="story-title">폰 하나면<br>줄 설 일 없어요</h2>
+        <p class="hero-desc">내려서 순서를 확인해 보세요.</p>
+      </div>
+
+      <ol class="story-steps">
+        <li data-cap><h3>고르고 담고.</h3><p>사이즈와 선수 마킹까지 폰에서 끝내요.</p></li>
+        <li data-cap><h3>시간만 콕.</h3><p>덜 붐비는 시간을 먼저 추천해 드려요.</p></li>
+        <li data-cap><h3>QR 보여 주면 끝.</h3><p>픽업 데스크에서 바로 받아요.</p></li>
+        <li data-cap><h3>받을수록 모여요.</h3><p>픽업 코인으로 선수를 데려와요.</p></li>
+      </ol>
+
+      <div class="phone" aria-hidden="true"><div class="phone-screen">
+        <div class="scr scr-1" data-scr><div class="scr-bar"><b>굿즈</b><i>1</i></div><div class="scr-photo"><img src="assets/images/goods/authentic-home.webp" alt="" width="900" height="900"></div><b class="scr-name">26/27 어센틱 홈 유니폼</b><span class="scr-price">120,000원</span><div class="scr-chips"><span>95</span><span class="on">100</span><span>105</span></div><div class="scr-btn">장바구니 담기</div></div>
+        <div class="scr scr-2" data-scr><u></u><b class="scr-title">언제 받을까요?</b><span class="scr-sub"><span data-game="game-label"></span></span><div class="scr-slots" id="storySlots"></div><div class="scr-btn">예약 확정</div></div>
+        <div class="scr scr-3" data-scr><u></u><span class="scr-sub">PICKUP PASS</span><b class="scr-time" data-story="slot"></b><span class="scr-sub"><span data-game="game-away"></span>전, 장충체육관</span><div class="scr-qr" id="storyQr"></div><span class="scr-sub">데스크에 보여 주세요</span></div>
+        <div class="scr scr-4" data-scr><u></u><span class="scr-coin"><i class="coin"></i>300</span><span class="cast-sprite " style="background-image:url(assets/images/cast/pose/p99.webp)"></span><b class="scr-title">김지한 영입 완료</b><span class="scr-sub">굿즈존에서 만나요</span></div>
+      </div></div>
+
+    </div>
   </section>
 
   <section class="section players-section" aria-labelledby="players-title">
@@ -136,11 +160,19 @@
     </div>
   </section>
 
+  <section class="wrap" aria-labelledby="band-title">
+    <div class="cast-band">
+      <div><h2 id="band-title">픽업하고 코인 받고,<br>좋아하는 선수를 모아요</h2>
+        <p>300코인이면 선수 한 명을 데려와요. 데려온 선수는 굿즈존을 돌아다녀요.</p>
+        <a class="btn btn-white" href="collection.html">선수 컬렉션 보기</a></div>
+      <div class="band-cast" aria-hidden="true"><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p7.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p16.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p5.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p11.webp)"></span><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p6.webp)"></span></div>
+    </div>
+  </section>
+
   <section class="info" aria-label="이용 안내">
     <div class="wrap info-in">
       <div><h2>장충 굿즈존</h2><p>경기 2시간 전에 열어요.<br>온라인 주문은 경기 30분 전에 마감해요.</p></div>
       <div><h2>다가오는 홈경기</h2><ul id="schedule"></ul></div>
-      <div><h2>픽업 코인</h2><p>굿즈를 받아 갈 때마다 코인이 쌓여요.<br>300코인이면 선수 한 명을 데려와요.</p><a href="collection.html">내 컬렉션 보기</a></div>
     </div>
   </section>
 </main>
@@ -155,12 +187,13 @@
   </div>
 </footer>
 
-<script src="assets/js/navigation.js?v=20261229g"></script>
-<script src="assets/js/store.js?v=20261229g"></script>
-<script src="assets/js/product-art.js?v=20261229g"></script>
-<script src="assets/js/option-dialog.js?v=20261229g"></script>
-<script src="assets/js/motion.js?v=20261229g"></script>
-<script src="assets/js/zone-map.js?v=20261229g"></script>
+<script src="assets/js/navigation.js?v=20261229m"></script>
+<script src="assets/js/store.js?v=20261229m"></script>
+<script src="assets/js/product-art.js?v=20261229m"></script>
+<script src="assets/js/option-dialog.js?v=20261229m"></script>
+<script src="assets/js/qrcode.min.js?v=20261229m"></script>
+<script src="assets/js/motion.js?v=20261229m"></script>
+<script src="assets/js/zone-map.js?v=20261229m"></script>
 <script>
 (function () {
   WONZone.mount(document.querySelector('.zone-layout'));
@@ -179,6 +212,10 @@
     document.querySelector('[data-stat="slot"]').textContent = rec ? rec.t : '없음';
     var insight = document.querySelector('[data-sim-insight]');
     if (insight) insight.textContent = sc.insight;
+    document.querySelector('[data-story="slot"]').textContent = rec ? rec.t : sc.clock;
+    document.getElementById('storySlots').innerHTML = sc.slots.filter(function (x) { return x.left > 0; }).slice(0, 4).map(function (x) {
+      return '<span class="' + (x === rec ? 'on' : '') + '"><b>' + x.t + '</b>' + (x === rec ? '추천' : x.left + '자리') + '</span>';
+    }).join('');
     var clock = document.querySelector('[data-map-clock]');
     clock.textContent = sc.open ? sc.clock + ' 운영 중' : '비경기일 휴무';
     if (slider && !sliding && ANCHOR[sc.id] != null) slider.value = ANCHOR[sc.id];
@@ -276,6 +313,10 @@
   document.getElementById('playersRow').innerHTML = WON.PLAYERS.map(function (p) {
     return '<li><a href="goods.html#player-' + p.no + '"><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p' + p.no + '.webp)"></span><b>' + p.no + '</b> ' + p.name + '</a></li>';
   }).join('');
+
+  var qr = qrcode(0, 'L');
+  qr.addData(new URL('pickup.html', location.href).href); qr.make();
+  document.getElementById('storyQr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
 
   if (WON.SEASON_OVER) document.querySelector('.hero-badge').textContent = '다음 홈경기 일정 준비 중';
 
