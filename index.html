@@ -14,10 +14,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/base.css?v=20261229m">
-<link rel="stylesheet" href="assets/css/zone.css?v=20261229m">
-<link rel="stylesheet" href="assets/css/home.css?v=20261229m">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261229m">
+<link rel="stylesheet" href="assets/css/base.css?v=20261229n">
+<link rel="stylesheet" href="assets/css/zone.css?v=20261229n">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229n">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261229n">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');</script>
 </head>
 <body data-page="zone">
@@ -86,6 +86,7 @@
   <section class="section players-section" aria-labelledby="players-title">
     <div class="wrap row-head"><h2 id="players-title">선수별 굿즈</h2><a href="collection.html">선수 모으기</a></div>
     <ul class="players-row" id="playersRow"></ul>
+    <div class="wrap players-bar"><div class="players-track" id="playersBar" role="scrollbar" tabindex="0" aria-controls="playersRow" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="선수 목록 옆으로 이동"><i></i></div></div>
   </section>
 
   <section class="wrap section arrival-section" id="arrival" aria-label="도착 예정 시간 선택">
@@ -187,13 +188,13 @@
   </div>
 </footer>
 
-<script src="assets/js/navigation.js?v=20261229m"></script>
-<script src="assets/js/store.js?v=20261229m"></script>
-<script src="assets/js/product-art.js?v=20261229m"></script>
-<script src="assets/js/option-dialog.js?v=20261229m"></script>
-<script src="assets/js/qrcode.min.js?v=20261229m"></script>
-<script src="assets/js/motion.js?v=20261229m"></script>
-<script src="assets/js/zone-map.js?v=20261229m"></script>
+<script src="assets/js/navigation.js?v=20261229n"></script>
+<script src="assets/js/store.js?v=20261229n"></script>
+<script src="assets/js/product-art.js?v=20261229n"></script>
+<script src="assets/js/option-dialog.js?v=20261229n"></script>
+<script src="assets/js/qrcode.min.js?v=20261229n"></script>
+<script src="assets/js/motion.js?v=20261229n"></script>
+<script src="assets/js/zone-map.js?v=20261229n"></script>
 <script>
 (function () {
   WONZone.mount(document.querySelector('.zone-layout'));
@@ -313,6 +314,47 @@
   document.getElementById('playersRow').innerHTML = WON.PLAYERS.map(function (p) {
     return '<li><a href="goods.html#player-' + p.no + '"><span class="cast-sprite" style="background-image:url(assets/images/cast/pose/p' + p.no + '.webp)"></span><b>' + p.no + '</b> ' + p.name + '</a></li>';
   }).join('');
+
+  (function () {
+    var row = document.getElementById('playersRow'), bar = document.getElementById('playersBar'), thumb = bar.firstElementChild, grab = null;
+    function room() { return row.scrollWidth - row.clientWidth; }
+    function travel() { return bar.clientWidth - thumb.offsetWidth; }
+    function sync() {
+      var r = room() > 0 ? Math.min(1, Math.max(0, row.scrollLeft / room())) : 0;
+      thumb.style.transform = 'translateX(' + r * travel() + 'px)';
+      bar.setAttribute('aria-valuenow', Math.round(r * 100));
+    }
+    function fit() {
+      bar.parentNode.hidden = room() < 2;
+      thumb.style.width = Math.max(56, bar.clientWidth * row.clientWidth / row.scrollWidth) + 'px';
+      sync();
+    }
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      var t = thumb.getBoundingClientRect();
+      row.classList.add('is-dragging'); bar.classList.add('is-dragging');
+      if (e.clientX < t.left || e.clientX > t.right) row.scrollLeft = (e.clientX - bar.getBoundingClientRect().left - t.width / 2) / travel() * room();
+      grab = { x: e.clientX, left: row.scrollLeft };
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (grab) row.scrollLeft = grab.left + (e.clientX - grab.x) / travel() * room();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) {
+      bar.addEventListener(n, function () { grab = null; row.classList.remove('is-dragging'); bar.classList.remove('is-dragging'); });
+    });
+    bar.addEventListener('keydown', function (e) {
+      var step = row.firstElementChild.offsetWidth + 12;
+      var d = { ArrowRight: step, ArrowLeft: -step, Home: -room(), End: room() }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      row.scrollBy({ left: d, behavior: 'smooth' });
+    });
+    row.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    fit();
+  })();
 
   var qr = qrcode(0, 'L');
   qr.addData(new URL('pickup.html', location.href).href); qr.make();
