@@ -14,8 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/base.css?v=20261229p">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261229p">
+<link rel="stylesheet" href="assets/css/base.css?v=20261229q">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261229q">
+<link rel="stylesheet" href="assets/css/locker.css?v=20261229q">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');</script>
 </head>
 <body data-page="collection">
@@ -40,18 +41,20 @@
 
 <div class="storefront">
 <main>
-  <section class="wallet">
-    <div class="wallet-main">
-      <h1>선수 컬렉션</h1>
-      <p>픽업을 마치면 코인을 받아요. 모은 코인으로 선수를 데려오면 굿즈존을 돌아다녀요.</p>
-      <div class="wallet-coins"><i class="coin coin-lg" aria-hidden="true"></i><strong data-coins>0</strong><span>코인</span></div>
-      <p class="wallet-goal" data-goal></p>
-      <div class="wallet-actions"><a class="btn btn-white" href="goods.html">굿즈 담고 코인 받기</a><a class="btn btn-ghost" href="index.html#zone">굿즈존에서 만나기</a></div>
+  <section class="locker" aria-labelledby="locker-title">
+    <div class="locker-head">
+      <h1 id="locker-title">MY LOCKER</h1>
+      <div class="locker-progress"><span>나의 선수 <b data-owned>0/10</b></span><i><em data-owned-bar></em></i></div>
     </div>
-    <div class="wallet-side">
-      <div class="wallet-progress"><span>모은 선수</span><b data-owned>0 / 10</b><i><em data-owned-bar></em></i></div>
-      <h2>코인 내역</h2>
-      <ul id="coinLog"></ul>
+    <div class="locker-room">
+      <canvas id="lockerRoom" width="1600" height="1230" role="img" aria-label="내가 모은 선수들이 모이는 라커룸. 데려온 선수의 라커는 열려 있고, 나머지는 자물쇠로 잠겨 있어요."></canvas>
+      <div class="locker-hits" id="lockerHits"></div>
+      <span class="locker-demo" id="demoTag" hidden>예시 화면</span>
+    </div>
+    <div class="locker-side">
+      <div class="locker-fav" id="lockerFav"></div>
+      <div class="locker-pick" id="lockerPick" aria-live="polite"></div>
+      <div class="locker-log"><h2>코인 내역</h2><p data-goal></p><ul id="coinLog"></ul><a href="goods.html">굿즈 담고 코인 받기</a></div>
     </div>
   </section>
   <section class="section" aria-labelledby="cast-title">
@@ -79,9 +82,20 @@
   <div><button type="button" class="btn btn-outline" id="buyNo">다음에</button><button type="button" class="btn btn-primary" id="buyYes">데려오기</button></div>
 </dialog>
 
-<script src="assets/js/navigation.js?v=20261229p"></script>
-<script src="assets/js/motion.js?v=20261229p"></script>
-<script src="assets/js/store.js?v=20261229p"></script>
-<script src="assets/js/collection.js?v=20261229p"></script>
+<dialog class="deco-dialog" id="decoDialog" aria-labelledby="decoTitle">
+  <canvas id="decoView" width="640" height="800" role="img" aria-label="최애 선수의 라커를 정면에서 본 모습"></canvas>
+  <div>
+    <h2 id="decoTitle"></h2>
+    <p>누르면 바로 라커에 걸려요.</p>
+    <div class="deco-items" id="decoItems"></div>
+    <button type="button" class="btn btn-primary btn-block" id="decoDone">다 꾸몄어요</button>
+  </div>
+</dialog>
+
+<script src="assets/js/navigation.js?v=20261229q"></script>
+<script src="assets/js/motion.js?v=20261229q"></script>
+<script src="assets/js/store.js?v=20261229q"></script>
+<script src="assets/js/locker.js?v=20261229q"></script>
+<script src="assets/js/collection.js?v=20261229q"></script>
 </body>
 </html>
