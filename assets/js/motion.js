@@ -60,8 +60,9 @@
       set(el, '--y', (1 - inn) * 100 + '%'); set(el, '--s', 1 - cover * 0.07); set(el, '--b', 1 - cover * 0.3);
     });
     caps.forEach(function (el, i) {
-      var inn = part(p, START[i], 0.07), gone = i < 3 ? part(p, START[i + 1] - 0.06, 0.06) : 0;
-      set(el, '--o', inn * (1 - gone)); set(el, '--y', (1 - inn) * 70 - gone * 50 + 'px');
+      // 글자는 짧게 나타나 바로 또렷해지고, 움직임만 조금 더 이어진다
+      var inn = part(p, START[i], 0.07), show = part(p, START[i], 0.02), gone = i < 3 ? part(p, START[i + 1] - 0.02, 0.02) : 0;
+      set(el, '--o', show * (1 - gone)); set(el, '--y', (1 - inn) * 36 - gone * 16 + 'px');
     });
     cast.forEach(function (el, i) {
       var away = part(p, 0.01 + Math.abs(i - 2) * 0.012, 0.11), back = small || i > 2 ? 0 : part(p, 0.84 + i * 0.012, 0.09);
