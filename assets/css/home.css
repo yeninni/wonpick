@@ -1,15 +1,100 @@
-/* WONPICK home (mix): soft blue banner, categories, goods, players, store map */
+/* Both banners use the original transparent player artwork on a shared court. */
+@font-face {
+  font-family: Galmuri11;
+  src: url('../fonts/Galmuri11-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
 .banner-wrap { padding-top:20px; }
-.banner { position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:460px; padding-left:clamp(24px,5vw,64px); padding-right:clamp(12px,2.500vw,32px); border-radius:32px; overflow:hidden; color:#fff; background:linear-gradient(115deg,#2f7bff,#6fabff 62%,#b4d5ff); }
-.banner::before,.banner::after { content:""; position:absolute; z-index:-1; border-radius:50%; background:rgba(255,255,255,.2); }
-.banner::before { width:560px; height:560px; right:-90px; top:-190px; }
-.banner::after { width:420px; height:420px; right:270px; bottom:-270px; }
-.banner-copy { flex:none; padding:44px 0; }
-.hero-badge { font-size:16px; font-weight:700; }
-.banner h1 { margin-top:12px; color:#fff; font-size:clamp(38px,4.500vw,58px); line-height:1.18; letter-spacing:-.045em; font-weight:800; }
-.banner-btns { display:flex; gap:10px; margin-top:28px; }
-.banner-cast { align-self:flex-end; display:flex; justify-content:flex-end; flex:1; min-width:0; padding:32px 0 24px; }
-.banner-cast .cast-sprite { flex:0 1 152px; width:auto; min-width:0; }
+.court-banner {
+  --cobalt:#0639bd;
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  container-type:inline-size;
+  grid-template-columns:36% 62%;
+  align-items:center;
+  color:#082d87;
+  border-radius:32px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 56%, #fff 0%, transparent 54%),
+    radial-gradient(ellipse at 70% 0%, #bfe5ff, transparent 50%),
+    linear-gradient(135deg,#cbeaff,#fafdff 46%,#bcdfff);
+}
+.court-banner::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,#519dd8 1.15px,transparent 1.6px) 0 0 / 6px 6px;
+  opacity:.52;
+  mask-image:linear-gradient(145deg,#0008, #0002 28%, #000 57%, #0002 87%);
+  pointer-events:none;
+}
+.banner { min-height:min(37vw,460px); }
+.banner-copy { position:relative; z-index:1; padding:36px 0 36px 14%; }
+.hero-badge { font-weight:800; font-size:clamp(14px,1.35vw,17px); }
+.court-banner :is(h1,h2,.btn) { font-family:Galmuri11,SUIT,sans-serif; font-weight:700; }
+.court-banner :is(h1,h2) {
+  color:var(--cobalt);
+  line-height:1.35;
+  letter-spacing:-.055em;
+  word-break:keep-all;
+  paint-order:stroke fill;
+  -webkit-text-stroke:.115em white;
+  filter:drop-shadow(.05em .09em #7fcaff);
+}
+.banner h1 { margin-top:14px; font-size:3.95cqw; }
+.banner h1::first-line { font-size:1.25em; }
+.banner-btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.court-banner .btn {
+  font-size:17px;
+  background:var(--cobalt);
+  color:white;
+  padding:0 17px;
+  border:1.5px solid var(--cobalt);
+}
+.court-banner .btn-outline { background:#fffd; color:var(--cobalt); }
+.court-banner .btn:hover { background:#002990; color:white; }
+.cast-band { min-height:min(32vw,384px); grid-template-columns:44% 53%; margin:12px 0 44px; }
+.cast-band .banner-copy { padding-left:9%; }
+.cast-band h2 { font-size:4.25cqw; }
+.cast-band p { margin:16px 0 20px; font-size:clamp(14px,1.5vw,18px); font-weight:700; line-height:1.6; text-wrap:balance; }
+
+/* Anchor the court to the players so the floor stays beneath their feet. */
+.court-cast {
+  position:relative;
+  align-self:end;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  margin-bottom:6%;
+}
+.court-cast::before {
+  content:"";
+  position:absolute;
+  width:140%;
+  height:134%;
+  bottom:-18%;
+  left:-19%;
+  z-index:-2;
+  background:url('../images/banner-court.svg') center / 100% 100% no-repeat;
+}
+@media (min-width:641px) {
+  .cast-band .court-cast { margin-bottom:9%; }
+  .cast-band .court-cast::before { width:168%; left:-40%; height:145%; bottom:-27%; }
+}
+.court-cast .cast-sprite { width:100%; position:relative; }
+.court-cast .cast-sprite::after {
+  content:"";
+  position:absolute;
+  left:14%;
+  bottom:0;
+  width:72%;
+  height:5%;
+  background:#3a86d799;
+  border-radius:50%;
+  z-index:-1;
+}
 
 /* how it works: pinned phone */
 .story { position:relative; height:440svh; background:var(--surface); }
@@ -86,13 +171,6 @@
 .players-track.is-dragging,.players-track.is-dragging i { cursor:grabbing; }
 .players-track:focus-visible { outline:2px solid var(--blue); outline-offset:-6px; border-radius:99px; }
 
-.cast-band { display:grid; grid-template-columns:1fr 1.2fr; align-items:end; gap:16px; margin:12px 0 44px; padding:0 clamp(24px,5vw,64px); border-radius:32px; color:#fff; background:linear-gradient(115deg,#1f5fe8,#5d9dff); overflow:hidden; }
-.cast-band > div:first-child { padding:48px 0; }
-.cast-band h2 { color:#fff; font-size:clamp(25px,2.700vw,34px); line-height:1.35; letter-spacing:-.04em; }
-.cast-band p { margin:12px 0 22px; font-size:15.500px; line-height:1.7; color:#fff; }
-.band-cast { display:flex; justify-content:flex-end; padding:28px 0 20px; }
-.band-cast .cast-sprite { flex:0 1 118px; width:auto; min-width:0; }
-
 .info { margin-top:0; border-top:1px solid var(--line); }
 .info-in { display:grid; grid-template-columns:1fr 1.2fr; gap:40px; padding-block:44px; }
 .info h2 { font-size:17px; margin-bottom:10px; }
@@ -102,13 +180,9 @@
 .info li em { margin-left:8px; font-style:normal; font-size:13px; font-weight:700; color:var(--blue); }
 
 @media (max-width:900px) {
-  .banner { flex-direction:column; align-items:stretch; gap:0; min-height:0; padding:0 16px; border-radius:26px; }
-  .banner-copy { padding:32px 8px 0; }
-  .banner-cast { width:100%; justify-content:center; padding:18px 0 16px; }
-  .banner-cast .cast-sprite { flex:1 1 0; max-width:130px; }
-  .cast-band { grid-template-columns:1fr; gap:0; border-radius:26px; }
-  .cast-band > div:first-child { padding:34px 0 0; }
-  .band-cast { justify-content:center; padding-top:20px; }
+  .banner { grid-template-columns:40% 58%; }
+  .banner h1 { font-size:4.3cqw; }
+  .banner-btns .btn { font-size:14px; padding:0 10px; }
   .peek-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .info-in { grid-template-columns:1fr; gap:26px; }
 }
@@ -118,9 +192,15 @@
   .story-steps h3 { font-size:clamp(34px,10vw,52px); } .story-steps p { margin-top:8px; }
 }
 @media (max-width:640px) {
-  .banner h1 { font-size:clamp(36px,11vw,46px); }
+  .court-banner { grid-template-columns:100%; min-height:0; border-radius:24px; }
+  .court-banner .banner-copy { padding:28px 6% 0; }
+  .court-banner :is(h1,h2) { font-size:min(9.7cqw,44px); }
+  .court-banner .btn { padding:0 14px; font-size:16px; }
+  .court-cast { margin:12% 3% 5.64%; }
+  .court-cast::before { width:160%; left:-36%; }
+  .cast-band p { margin:12px 0 16px; }
   .banner-btns { margin-top:20px; }
-  .banner-wrap { padding-top:10px; padding-inline:10px; }
+  .banner-wrap { padding-top:10px; }
   .cats { justify-content:space-between; gap:6px; padding-block:26px 0; }
   .cats a { gap:8px; font-size:13.5px; }
   .cats span { width:17vw; height:17vw; max-width:76px; max-height:76px; }

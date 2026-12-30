@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" preserveAspectRatio="none">
+  <defs>
+    <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#6aa8e8" stroke-width="1.8"/>
+    </pattern>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#c1e3ff"/>
+      <stop offset="1" stop-color="#90cfff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#fff" stroke-width="5" fill="none" opacity=".8">
+    <path d="M330 236H1170L1490 426H10Z" fill="url(#floor)"/>
+    <path d="M260 278H1240M155 340H1345"/>
+  </g>
+  <g opacity=".76">
+    <path fill="url(#mesh)" d="M328 32H1172V116H328Z"/>
+    <path stroke="white" stroke-width="6" d="M328 32H1172"/>
+    <path stroke="#81b8ea" stroke-width="2" d="M328 116H1172M328 29H1172"/>
+    <path stroke="#75afea" stroke-width="12" d="M328 20V238M1172 20V238"/>
+    <path stroke="#abd8ff" stroke-width="5" d="M326 22V236M1170 22V236"/>
+  </g>
+</svg>
